@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <script data-goatcounter="https://estifmaths.goatcounter.com/count" 
-        async src="//gc.zgo.at/count.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapitre 6 : Les équations - Maths 3ème</title>
@@ -2465,52 +2463,52 @@ Comme \(16>0\), l'équation admet deux solutions : \(-\sqrt{16}=-4\) et \(\sqrt{
     const sg = n => n < 0 ? '− ' + Math.abs(n) : '+ ' + n;
     const mn = n => n < 0 ? '−' + Math.abs(n) : String(n);
     const wrs = (good, c) => [...new Set(c)].filter(v => v !== good).slice(0, 3);
-    const mc = (q, good, bad) => ({ q, options: shuffleOptions([String(good), ...bad.map(String)], 0) });
+    const mc = (q, good, bad, exp = '') => ({ q, exp, options: shuffleOptions([String(good), ...bad.map(String)], 0) });
     const wr = (good, c) => [...new Set(c.map(String))].filter(v => v !== String(good)).slice(0, 3);
     const quizGenerators = {
         1: function () {
             const x0 = randInt(2, 9), a = randInt(2, 5), b = randInt(1, 6), y0 = randInt(1, 9), d = 2 - y0;
             return [
-                mc(`Quel nombre est solution de ${a}x + ${b} = ${a * x0 + b} ?`, x0, wr(x0, [x0 + 1, x0 - 1, -x0, x0 + 2])),
-                mc("Résoudre une équation, c'est…", "trouver toutes les valeurs de l'inconnue qui rendent l'égalité vraie", ["calculer la valeur du membre de gauche", "développer les deux membres", "vérifier que l'égalité est toujours fausse"]),
-                mc("Dans l'équation 3x + 2 = 4x − 3, le membre de droite est :", "4x − 3", ["3x + 2", "3x", "−3"]),
-                mc(`Lequel de ces nombres est solution de 3x + 2 = 4x ${sg(d)} ?`, y0, wr(y0, [y0 + 1, y0 + 2, y0 - 1, -y0]))
+                mc(`Quel nombre est solution de ${a}x + ${b} = ${a * x0 + b} ?`, x0, wr(x0, [x0 + 1, x0 - 1, -x0, x0 + 2]), `On remplace x par chaque nombre. Pour x = ${x0} : ${a} × ${x0} + ${b} = ${a * x0 + b}, les deux membres sont égaux.`),
+                mc("Résoudre une équation, c'est…", "trouver toutes les valeurs de l'inconnue qui rendent l'égalité vraie", ["calculer la valeur du membre de gauche", "développer les deux membres", "vérifier que l'égalité est toujours fausse"], "Résoudre, c'est trouver toutes les solutions, c'est-à-dire les valeurs de l'inconnue pour lesquelles l'égalité est vraie."),
+                mc("Dans l'équation 3x + 2 = 4x − 3, le membre de droite est :", "4x − 3", ["3x + 2", "3x", "−3"], "Le membre de droite est ce qui se trouve à droite du signe « = » : 4x − 3."),
+                mc(`Lequel de ces nombres est solution de 3x + 2 = 4x ${sg(d)} ?`, y0, wr(y0, [y0 + 1, y0 + 2, y0 - 1, -y0]), `Étape 1 : membre de gauche = 3 × ${y0} + 2 = ${3 * y0 + 2}. Étape 2 : membre de droite = 4 × ${y0} ${sg(d)} = ${4 * y0 + d}. Étape 3 : les deux résultats sont égaux, donc ${y0} est solution.`)
             ];
         },
         2: function () {
             const a = randInt(2, 6), x0 = randInt(-6, 6) || 3, b = randInt(1, 9), c2 = a + randInt(1, 3), b2 = randInt(-6, 6), d = (a - c2) * x0 + b2;
             return [
-                mc(`Résoudre ${a}x = ${a * x0} :`, x0, wr(x0, [-x0, a * x0, x0 + 1, x0 - 1])),
-                mc(`Résoudre ${a}x + ${b} = ${a * x0 + b} :`, x0, wr(x0, [-x0, x0 + 1, x0 - 1, a * x0 + b])),
-                mc("Quelle opération conserve l'égalité ?", "Ajouter le même nombre aux deux membres", ["Ajouter un nombre à un seul membre", "Diviser un seul membre par 2", "Multiplier un membre par 0 et l'autre par 1"]),
-                mc(`Résoudre ${a}x ${sg(b2)} = ${c2}x ${sg(d)} :`, x0, wr(x0, [-x0, x0 + 1, x0 - 1, d]))
+                mc(`Résoudre ${a}x = ${a * x0} :`, x0, wr(x0, [-x0, a * x0, x0 + 1, x0 - 1]), `On divise les deux membres par ${a} : x = ${a * x0} ÷ ${a} = ${x0}.`),
+                mc(`Résoudre ${a}x + ${b} = ${a * x0 + b} :`, x0, wr(x0, [-x0, x0 + 1, x0 - 1, a * x0 + b]), `Étape 1 : on retire ${b} aux deux membres : ${a}x = ${a * x0}. Étape 2 : on divise par ${a} : x = ${x0}.`),
+                mc("Quelle opération conserve l'égalité ?", "Ajouter le même nombre aux deux membres", ["Ajouter un nombre à un seul membre", "Diviser un seul membre par 2", "Multiplier un membre par 0 et l'autre par 1"], "Une égalité reste vraie si l'on fait la même opération sur chacun des deux membres."),
+                mc(`Résoudre ${a}x ${sg(b2)} = ${c2}x ${sg(d)} :`, x0, wr(x0, [-x0, x0 + 1, x0 - 1, d]), `Étape 1 : on regroupe : (${a} − ${c2})x = ${mn(d)} − (${mn(b2)}). Étape 2 : ${mn(a - c2)}x = ${mn(d - b2)}. Étape 3 : x = ${mn(d - b2)} ÷ (${mn(a - c2)}) = ${x0}.`)
             ];
         },
         3: function () {
             const p = randInt(1, 7), q = randInt(1, 7), k = randInt(1, 6);
             return [
-                mc(`Solutions de (x − ${p})(x + ${q}) = 0 :`, `${p} et ${mn(-q)}`, [`${mn(-p)} et ${q}`, `${p} et ${q}`, `${mn(-p)} et ${mn(-q)}`]),
-                mc("Un produit de facteurs est nul si et seulement si…", "au moins l'un des facteurs est nul", ["tous les facteurs sont égaux", "la somme des facteurs est nulle", "le premier facteur est nul"]),
-                mc("Solutions de 5x(2x + 7) = 0 :", "0 et −3,5", ["0 et 3,5", "−3,5 seulement", "5 et −7"]),
-                mc(`Solutions de (2x − ${2 * k})(x + ${p}) = 0 :`, `${k} et ${mn(-p)}`, [`${-k} et ${p}`, `${2 * k} et ${mn(-p)}`, `${k} et ${p}`])
+                mc(`Solutions de (x − ${p})(x + ${q}) = 0 :`, `${p} et ${mn(-q)}`, [`${mn(-p)} et ${q}`, `${p} et ${q}`, `${mn(-p)} et ${mn(-q)}`], `Un produit est nul si un facteur est nul. x − ${p} = 0 donne x = ${p}. x + ${q} = 0 donne x = ${mn(-q)}.`),
+                mc("Un produit de facteurs est nul si et seulement si…", "au moins l'un des facteurs est nul", ["tous les facteurs sont égaux", "la somme des facteurs est nulle", "le premier facteur est nul"], "Propriété du produit nul : A × B = 0 équivaut à A = 0 ou B = 0."),
+                mc("Solutions de 5x(2x + 7) = 0 :", "0 et −3,5", ["0 et 3,5", "−3,5 seulement", "5 et −7"], "5x = 0 donne x = 0. 2x + 7 = 0 donne 2x = −7, donc x = −3,5."),
+                mc(`Solutions de (2x − ${2 * k})(x + ${p}) = 0 :`, `${k} et ${mn(-p)}`, [`${-k} et ${p}`, `${2 * k} et ${mn(-p)}`, `${k} et ${p}`], `2x − ${2 * k} = 0 donne 2x = ${2 * k}, donc x = ${k}. x + ${p} = 0 donne x = ${mn(-p)}.`)
             ];
         },
         4: function () {
             const n = randInt(2, 9), k = randInt(2, 5), j = randInt(1, 20);
             return [
-                mc(`Solutions de x² = ${n * n} :`, `${n} et −${n}`, [`${n} seulement`, `${n * n} et −${n * n}`, "aucune solution"]),
-                mc(`Solutions de x² = −${j} :`, "aucune solution", [`${j}`, `√${j} et −√${j}`, `−${j} seulement`]),
-                mc("L'équation x² = 0 a :", "une seule solution : 0", ["deux solutions : 0 et 1", "aucune solution", "deux solutions opposées"]),
-                mc(`Solutions de ${k}x² = ${k * n * n} :`, `${n} et −${n}`, wrs(`${n} et −${n}`, [`${n * n} et −${n * n}`, `${k * n} et −${k * n}`, `${n + 1} et −${n + 1}`, "aucune solution"]))
+                mc(`Solutions de x² = ${n * n} :`, `${n} et −${n}`, [`${n} seulement`, `${n * n} et −${n * n}`, "aucune solution"], `${n * n} > 0 : deux solutions opposées, x = √${n * n} = ${n} ou x = −${n}.`),
+                mc(`Solutions de x² = −${j} :`, "aucune solution", [`${j}`, `√${j} et −√${j}`, `−${j} seulement`], "Un carré est toujours positif ou nul : x² ne peut pas être négatif."),
+                mc("L'équation x² = 0 a :", "une seule solution : 0", ["deux solutions : 0 et 1", "aucune solution", "deux solutions opposées"], "Seul le nombre 0 a un carré égal à 0."),
+                mc(`Solutions de ${k}x² = ${k * n * n} :`, `${n} et −${n}`, wrs(`${n} et −${n}`, [`${n * n} et −${n * n}`, `${k * n} et −${k * n}`, `${n + 1} et −${n + 1}`, "aucune solution"]), `Étape 1 : on isole x² : x² = ${k * n * n} ÷ ${k} = ${n * n}. Étape 2 : ${n * n} > 0, donc x = ${n} ou x = −${n}.`)
             ];
         },
         5: function () {
             const t = randInt(100, 300), n = randInt(10, 90);
             return [
-                mc("Quelle est la première étape pour résoudre un problème avec une équation ?", "Choisir l'inconnue", ["Résoudre l'équation", "Rédiger la conclusion", "Vérifier la solution"]),
-                mc(`Pierre a x €, Juliette a 15 € de plus que lui. À deux, ils ont ${t} €. Quelle équation ?`, `x + (x + 15) = ${t}`, [`x + 15 = ${t}`, `x + (x − 15) = ${t}`, `2x − 15 = ${t}`]),
-                mc("Un rectangle a pour longueur 2x + 3 et pour largeur x − 1. Son périmètre vaut :", "2 × [(2x + 3) + (x − 1)]", ["(2x + 3) × (x − 1)", "(2x + 3) + (x − 1)", "2 × (2x + 3) × (x − 1)"]),
-                mc(`La somme de trois entiers consécutifs vaut ${3 * n + 3}. Le plus petit est :`, n, wr(n, [n + 1, n - 1, n + 2, 3 * n]))
+                mc("Quelle est la première étape pour résoudre un problème avec une équation ?", "Choisir l'inconnue", ["Résoudre l'équation", "Rédiger la conclusion", "Vérifier la solution"], "Les 5 étapes : choisir l'inconnue, mettre en équation, résoudre, vérifier, conclure."),
+                mc(`Pierre a x €, Juliette a 15 € de plus que lui. À deux, ils ont ${t} €. Quelle équation ?`, `x + (x + 15) = ${t}`, [`x + 15 = ${t}`, `x + (x − 15) = ${t}`, `2x − 15 = ${t}`], `Pierre : x. Juliette : x + 15. Le total est ${t}, donc x + (x + 15) = ${t}.`),
+                mc("Un rectangle a pour longueur 2x + 3 et pour largeur x − 1. Son périmètre vaut :", "2 × [(2x + 3) + (x − 1)]", ["(2x + 3) × (x − 1)", "(2x + 3) + (x − 1)", "2 × (2x + 3) × (x − 1)"], "Périmètre d'un rectangle = 2 × (longueur + largeur)."),
+                mc(`La somme de trois entiers consécutifs vaut ${3 * n + 3}. Le plus petit est :`, n, wr(n, [n + 1, n - 1, n + 2, 3 * n]), `Étape 1 : x + (x + 1) + (x + 2) = ${3 * n + 3}. Étape 2 : 3x + 3 = ${3 * n + 3}. Étape 3 : x = ${3 * n} ÷ 3 = ${n}.`)
             ];
         }
     };
@@ -2531,6 +2529,19 @@ Comme \(16>0\), l'équation admet deux solutions : \(-\sqrt{16}=-4\) et \(\sqrt{
         html += `<div class="quiz-actions" style="display:flex; gap:10px;"><button class="quiz-submit-btn" onclick="validateQuiz(${n})">✔️ Valider</button><button class="quiz-submit-btn" type="button" style="background:#5c677d;" onclick="renderQuiz(${n})">🔄 Nouvelles questions</button></div>`;
         html += `<div class="quiz-result" id="quiz-result-${n}"></div>`;
         container.innerHTML = html;
+    }
+
+    const quizFails = {};
+    function showQuizSolution6(n) {
+        const box = document.getElementById('quiz-solution-' + n);
+        let h = '';
+        quizData[n].forEach((item, qi) => {
+            const sel = document.querySelector(`input[name="q${n}_${qi}"]:checked`);
+            const ok = sel && parseInt(sel.value, 10) === item.options.correct;
+            const mine = sel ? item.options.options[parseInt(sel.value, 10)] : 'aucune réponse';
+            h += `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid ${ok ? '#16a34a' : '#dc2626'};border-radius:10px;padding:10px 14px;margin-bottom:8px;"><strong>${qi + 1}. ${item.q}</strong><br>${ok ? '✔️' : '❌'} Ta réponse : ${mine}<br>✅ Bonne réponse : <strong>${item.options.options[item.options.correct]}</strong><br><em>${item.exp || ''}</em></div>`;
+        });
+        box.innerHTML = '<strong>📖 Correction détaillée de ce quiz</strong><br>' + h;
     }
 
     function validateQuiz(n) {
@@ -2561,6 +2572,8 @@ Comme \(16>0\), l'équation admet deux solutions : \(-\sqrt{16}=-4\) et \(\sqrt{
         } else {
             res.className = 'quiz-result fail';
             res.innerHTML = `${score}/${questions.length} (${pct}%). Il faut 75% pour débloquer la suite. Réessaie ou clique sur Nouvelles questions.`;
+            quizFails[n] = (quizFails[n] || 0) + 1;
+            if (quizFails[n] >= 2) res.innerHTML += `<div style="margin-top:10px;"><button type="button" class="quiz-submit-btn" onclick="showQuizSolution6(${n})">📖 Voir la correction détaillée étape par étape</button></div><div id="quiz-solution-${n}" style="margin-top:10px;"></div>`;
         }
     }
 
@@ -3064,14 +3077,41 @@ Comme \(16>0\), l'équation admet deux solutions : \(-\sqrt{16}=-4\) et \(\sqrt{
     function detailHTML6(key) {
         const D = DETAILS6[key];
         if (!D) return '';
-        return D.l + '<br>✅ <strong>' + D.a + '</strong>';
+        return stepsHTML6(key);
+    }
+
+    function typeset6(el) {
+        if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([el]).catch(() => {});
+    }
+
+    function stepsHTML6(key) {
+        const D = DETAILS6[key];
+        if (!D) return '';
+        const BR = '\\)<br>\\(\\Rightarrow\\ ';
+        let steps;
+        if (D.l.includes('\\(')) steps = D.l.split(/\.\s+(?=[A-ZÉÈÀÂ\\])/).map(s => s.replace(/\.$/, '').replace(/\\Rightarrow\s*/g, BR));
+        else steps = D.l.split(/\\Rightarrow|\\ ;\\ /).map(s => '\\(' + s.trim() + '\\)');
+        return '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #4361ee;border-radius:10px;padding:12px 16px;"><strong>📖 Solution détaillée, étape par étape</strong>' +
+            '<ol style="margin:8px 0 8px 22px;">' + steps.map(s => '<li style="margin:6px 0;">' + s + '</li>').join('') + '</ol>' +
+            '<div>✅ <strong>Conclusion : ' + D.a + '</strong></div></div>';
     }
 
     const _processAnswer6 = processAnswer6;
     processAnswer6 = function(isCorrect, solId, key, tab, detailMsg, inputElement, specificMsg = null) {
+        const had = scoreTracker[tab][key] !== undefined;
         if (DETAILS6[key]) detailMsg = detailHTML6(key);
         _processAnswer6(isCorrect, solId, key, tab, detailMsg, inputElement, specificMsg);
+        const sd = document.getElementById(solId);
+        if (!had && !isCorrect && DETAILS6[key] && scoreTracker[tab][key] === false) {
+            sd.innerHTML = `<div class="feedback-wrong">❌ Réponse incorrecte après 2 essais.</div><div style="margin-top:10px;"><button type="button" class="verify" onclick="showSteps6('${solId}','${key}')">📖 Voir la solution détaillée étape par étape</button></div><div id="steps6-${solId}" style="margin-top:10px;"></div>`;
+        }
+        typeset6(sd);
     };
+    function showSteps6(solId, key) {
+        const t = document.getElementById('steps6-' + solId);
+        t.innerHTML = stepsHTML6(key);
+        typeset6(t);
+    }
 
     /* ==================== WIDGETS DU COURS ==================== */
     (function () {
