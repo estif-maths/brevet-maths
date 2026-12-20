@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMCTN4CZ"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMCTN4CZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -9,6 +9,7 @@
 </script>
  <script data-goatcounter="https://estifmaths.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapitre 1 : Nombres Entiers - Maths 3ème</title>
@@ -527,6 +528,15 @@
         .cb-q { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: #fff; }
         .cb-q.ok { border-color: #86efac; background: #f0fdf4; }
         .cb-q.ko { border-color: #fecaca; background: #fff7f7; }
+        .errors-inline { background: #fff; border: 2px solid #fecaca; border-radius: 15px; padding: 14px 18px; margin-bottom: 18px; }
+        .errors-inline[hidden] { display: none; }
+        .errors-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 10px; }
+        .errors-close { border: none; background: #f1f3f5; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-family: 'Sora', sans-serif; font-weight: 600; }
+        .err-item { border-top: 1px solid #f1f1f1; padding: 10px 0; }
+        .err-src { font-weight: 700; color: #a61e1e; font-size: 0.85rem; }
+        .err-ans { margin: 6px 0; font-size: 0.93rem; line-height: 1.6; }
+        .err-links { font-size: 0.88rem; }
+        .err-links a { margin-right: 14px; }
         .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 9999; max-width: 90vw; font-size: 0.9rem; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
         .content-section.panel-locked > *:not(.panel-lock-msg) { display: none !important; }
         .mistake-box { background: #fff7ed; border-left: 5px solid #f97316; border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 0.92rem; }
@@ -573,6 +583,7 @@
     <a href="index.html" class="back-link">← Retour au menu principal</a>
 
     <div class="mastery-strip" id="mastery-strip" aria-label="Tableau de bord de maîtrise"></div>
+    <div class="errors-inline" id="errors-panel" hidden></div>
 
     <div class="tabs" role="tablist" aria-label="Rubriques du chapitre">
         <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="cours" onclick="showSection('cours', event)">📖 Cours Détaillé</button>
@@ -2189,15 +2200,25 @@
         <h3>📊 Ma maîtrise par notion</h3>
         <div id="mastery-detail"></div>
 
-        <h3 id="errors-anchor">🔍 Revoir mes erreurs</h3>
-        <div id="errors-panel"></div>
-
         <h3>📝 Contrôle blanc chronométré</h3>
         <div id="cb-zone"></div>
+
+        <div style="text-align:center; margin-top:34px;">
+            <button type="button" class="auto-btn secondary" onclick="resetEverything()">🗑️ Réinitialiser tout mon bilan (repartir de zéro)</button>
+        </div>
     </div>
 </div>
 
 <script>
+    // Remise à zéro rapide : ouvrir la page avec ?reset=1 efface toutes les données du chapitre enregistrées dans ce navigateur.
+    (function () {
+        try {
+            if (/[?&]reset=1(&|$)/.test(location.search)) {
+                Object.keys(localStorage).filter(k => k.indexOf('chapitre1_') === 0).forEach(k => localStorage.removeItem(k));
+                history.replaceState(null, '', location.pathname + location.hash);
+            }
+        } catch (e) { /* ignore */ }
+    })();
     function showSection(id, evt) {
         evt = evt || window.event;
         document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
@@ -2286,6 +2307,7 @@
                 (n === MAX_TRIES - 1 ? '<div class="feedback-info">💡 Indice : ' + hintFor(content, key) + '</div>' : '');
         } else {
             solDiv.innerHTML = BADGE_KO + stepsHTML(content, ans, true, attemptLog[key]);
+            saveExError(key, content, ans);
             recordScore(tab, key, false);
         }
     }
@@ -3463,7 +3485,7 @@
        1. Revoir mes erreurs   2. Lien « Revoir le cours » dans les exercices   3. Contrôle blanc chronométré
        4. Variantes à nombres aléatoires   5. Tableau de bord de maîtrise                                  */
     const NOTION_ICONS = { 1: '🔎', 2: '➗', 3: '🔢', 4: '🧩', 5: '🤝', 6: '🔁' };
-    const LS = { quiz: 'chapitre1_quiz_last', variants: 'chapitre1_variants', cb: 'chapitre1_cb', cbh: 'chapitre1_cb_hist', pass: 'chapitre1_quiz_pass' };
+    const LS = { quiz: 'chapitre1_quiz_last', variants: 'chapitre1_variants', cb: 'chapitre1_cb', cbh: 'chapitre1_cb_hist', pass: 'chapitre1_quiz_pass', qerr: 'chapitre1_quiz_err', exerr: 'chapitre1_ex_err' };
     // notion principale de chaque question d'exercice (1 divisibilité … 6 PPCM)
     const KEY_NOTIONS = {
         q1: 1, q2: 2, q3: 3, q4: 4, q5: 6,
@@ -3486,7 +3508,9 @@
     function plainText(h) { const t = document.createElement('div'); t.innerHTML = h; return (t.textContent || '').replace(/\s+/g, ' ').trim(); }
     function answerOfButton(b) {
         const g = b.closest('.input-group') || b.parentElement; if (!g) return '';
-        return Array.from(g.querySelectorAll('input[type="text"], input[type="number"], input:not([type]), select, textarea')).map(x => String(x.value || '').trim()).filter(v => v !== '').join(' / ');
+        const vals = Array.from(g.querySelectorAll('input[type="text"], input[type="number"], input:not([type]), select, textarea')).map(x => String(x.value || '').trim()).filter(v => v !== '');
+        if (vals.length) return vals.join(' / ');
+        const lab = g.querySelector('label'); return lab ? lab.textContent.trim() : '';   // QCM : l'option choisie
     }
     // mémorise ce que l'élève vient d'écrire (avant que la correction ne s'exécute)
     document.addEventListener('click', ev => {
@@ -3646,16 +3670,19 @@
         setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     }
     function openBilan(what) {
+        if (what === 'errors') { showErrors(); return; }
         openTab('bilan');
-        const el = document.getElementById(what === 'errors' ? 'errors-anchor' : 'cb-zone');
+        const el = document.getElementById('cb-zone');
         if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     }
+    function showErrors() { const p = document.getElementById('errors-panel'); if (!p || !p.innerHTML) return; p.hidden = false; p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function toggleErrors() { const p = document.getElementById('errors-panel'); if (!p || !p.innerHTML) return; if (p.hidden) showErrors(); else p.hidden = true; }
+    function hideErrors() { const p = document.getElementById('errors-panel'); if (p) p.hidden = true; }
 
     /* ---------- 2. lien « Revoir le cours » après une erreur ---------- */
     function reviewLinkByNotion(n) {
         if (!n) return '';
-        return '<div class="review-link">📖 Besoin d\'un rappel ? <a onclick="goToSection(' + n + ')">Revoir la section ' + n + ' : ' + sectionNames[n] +
-               '</a> · <a onclick="goToVariant(' + n + ')">🎲 S\'entraîner avec une variante</a></div>';
+        return '<div class="review-link">📖 Besoin d\'un rappel ? <a onclick="goToSection(' + n + ')">Revoir la section ' + n + ' : ' + sectionNames[n] + '</a></div>';
     }
     function reviewLinkHTML(key) { return reviewLinkByNotion(notionOfKey(key)); }
     (function () {
@@ -3671,9 +3698,12 @@
     /* ---------- 5. tableau de bord de maîtrise ---------- */
     function masteryData() {
         const quiz = lsGet(LS.quiz, {}), vars = lsGet(LS.variants, {}), cb = lsGet(LS.cb, null), out = {};
+        const full = passedQuizCount() === 6;
         for (let n = 1; n <= 6; n++) {
-            const comps = [], d = { quiz: null, ex: null, vr: null, cb: null };
+            const comps = [], d = { quiz: null, ex: null, vr: null, cb: null, pct: null };
+            if (!progress.unlocked.includes(n)) { out[n] = d; continue; }   // section pas encore atteinte : pas de score
             if (quiz[n] != null) { d.quiz = quiz[n]; comps.push(quiz[n]); }
+            if (!full) { d.pct = d.quiz == null ? null : d.quiz; out[n] = d; continue; }   // avant la fin du cours : seuls les quiz comptent
             let ok = 0, tot = 0;
             ['interactifs', 'brevet'].forEach(tab => Object.keys(scoreTracker[tab]).forEach(k => {
                 if (notionOfKey(k) === n) { tot++; if (scoreTracker[tab][k] === true) ok++; }
@@ -3696,18 +3726,25 @@
         return map;
     }
     function collectErrors() {
-        const out = [], k2d = keyToDiv();
-        ['interactifs', 'brevet'].forEach(tab => Object.keys(scoreTracker[tab]).forEach(k => {
+        const out = [], k2d = keyToDiv(), det = lsGet(LS.exerr, {});
+        const full = passedQuizCount() === 6;
+        if (full) ['interactifs', 'brevet'].forEach(tab => Object.keys(scoreTracker[tab]).forEach(k => {
             if (scoreTracker[tab][k] === true) return;
             const divId = k2d[k]; let label = k;
             if (divId) { const sol = document.getElementById(divId), card = sol && sol.closest('.exercice-card-import'); if (card) label = card.querySelector('h4').textContent.trim(); }
-            out.push({ notion: notionOfKey(k) || 0, label, divId });
+            out.push({ notion: notionOfKey(k) || 0, label, divId, det: det[k] || null });
         }));
+        const qe = lsGet(LS.qerr, {});
+        Object.keys(qe).forEach(n => (qe[n] || []).forEach(e => out.push({ notion: parseInt(n, 10), label: 'Quiz du cours', quiz: e })));
         const cb = lsGet(LS.cb, null);
-        if (cb && cb.errors) cb.errors.forEach(e => out.push({ notion: e.n, label: 'Contrôle blanc', cb: e }));
-        return out;
+        if (full && cb && cb.errors) cb.errors.forEach(e => out.push({ notion: e.n, label: 'Contrôle blanc', cb: e }));
+        return out.sort((x, y) => (x.notion || 99) - (y.notion || 99));
     }
-
+    // mémorise (sur l'appareil) la réponse fausse et la bonne réponse d'un exercice raté
+    function saveExError(key, content, ans) {
+        const P = parseSolution(content), good = P.finals.length ? P.finals.map(f => plainText(f).replace(/^✅\s*/, '')).join(' — ').replace(/^La bonne réponse est /, '') : '';
+        const all = lsGet(LS.exerr, {}); all[key] = { ans: ans || '', good }; lsSet(LS.exerr, all);
+    }
 
     /* ---------- verrouillage : exercices interactifs (quiz du cours réussis) et Brevet (50 % des exercices interactifs) ---------- */
     const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet' };
@@ -3747,28 +3784,29 @@
                 msg.innerHTML = lockMessage(id, L);
             } else if (msg) msg.remove();
         });
+        const cz = document.getElementById('cb-zone');
+        if (cz && cz.dataset.mode === 'idle') cbIdle();
     }
 
     function renderMastery() {
         const M = masteryData(), errs = collectErrors();
-        const ev = [1, 2, 3, 4, 5, 6].filter(n => M[n].pct != null);
-        const weak = ev.filter(n => M[n].pct < 75).sort((a, b) => M[a].pct - M[b].pct);
-        const none = [1, 2, 3, 4, 5, 6].filter(n => M[n].pct == null);
+        const eff = n => (M[n].pct == null ? 0 : M[n].pct);
+        const order = [1, 2, 3, 4, 5, 6].filter(n => progress.unlocked.includes(n)).sort((x, y) => (eff(x) - eff(y)) || (x - y));
+        const first = order[0];
         let adv;
-        if (!ev.length) adv = '👉 Fais les quiz du cours et quelques exercices : ton bilan apparaîtra ici.';
-        else if (weak.length) adv = '👉 Conseil : commence par <b>' + sectionNames[weak[0]] + '</b> (' + M[weak[0]].pct + ' %) — <a onclick="goToSection(' + weak[0] + ')">revoir la section</a> · <a onclick="goToVariant(' + weak[0] + ')">🎲 une variante</a>';
-        else if (none.length) adv = '✅ Bien joué ! Il te reste à évaluer : ' + none.map(n => sectionNames[n]).join(', ') + '.';
-        else adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !';
+        if (eff(first) >= 75 && order.length === 6) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !';
+        else if (eff(first) >= 75) adv = '✅ Bien joué ! Passe à la suite du cours.';
+        else if (M[first].pct == null) adv = '👉 Conseil : commence par la section <b>' + first + ' – ' + sectionNames[first] + '</b> — <a onclick="goToSection(' + first + ')">ouvrir le cours</a>';
+        else adv = '👉 Conseil : commence par <b>' + sectionNames[first] + '</b> (' + M[first].pct + ' %) — <a onclick="goToSection(' + first + ')">revoir la section</a>';
         const nErr = errs.length;
         let chips = '';
         for (let n = 1; n <= 6; n++) {
             const p = M[n].pct;
-            chips += '<button type="button" class="m-chip ' + lvl(p) + '" onclick="goToSection(' + n + ')" title="Aller à la section ' + n + '">' + NOTION_ICONS[n] + ' ' + sectionNames[n] + ' <b>' + (p == null ? '—' : p + ' %') + '</b></button>';
+            chips += '<button type="button" class="m-chip ' + lvl(p) + '" onclick="goToSection(' + n + ')" title="' + (!progress.unlocked.includes(n) ? 'Section pas encore débloquée : ' : '') + 'Aller à la section ' + n + '">' + NOTION_ICONS[n] + ' ' + sectionNames[n] + ' <b>' + (p == null ? 0 : p) + ' %</b></button>';
         }
         const strip = document.getElementById('mastery-strip');
         if (strip) strip.innerHTML = '<div class="m-title">🎯 Ma maîtrise du chapitre</div><div class="m-chips">' + chips + '</div><div class="m-advice">' + adv + '</div>' +
-            '<div class="m-actions"><button type="button" class="auto-btn" onclick="openBilan(\'errors\')">🔍 Revoir mes erreurs' + (nErr ? ' (' + nErr + ')' : '') + '</button> ' +
-            '<button type="button" class="auto-btn secondary" onclick="openBilan(\'cb\')">📝 Contrôle blanc</button></div>';
+            (nErr ? '<div class="m-actions"><button type="button" class="auto-btn" onclick="toggleErrors()">🔍 Mes erreurs (' + nErr + ')</button></div>' : '');
         const det = document.getElementById('mastery-detail');
         if (det) {
             let rows = '';
@@ -3777,7 +3815,7 @@
                 rows += '<tr><td>' + NOTION_ICONS[n] + ' <a onclick="goToSection(' + n + ')">' + n + '. ' + sectionNames[n] + '</a></td>' +
                     '<td>' + (d.quiz == null ? '—' : d.quiz + ' %') + '</td><td>' + (d.ex ? d.ex.ok + ' / ' + d.ex.tot : '—') + '</td>' +
                     '<td>' + (d.vr ? d.vr.ok + ' / ' + d.vr.tot : '—') + '</td><td>' + (d.cb ? d.cb[0] + ' / ' + d.cb[1] : '—') + '</td>' +
-                    '<td><div class="mbar"><i style="width:' + (p || 0) + '%; background:' + lvlColor(p) + ';"></i></div><small>' + (p == null ? 'pas encore évalué' : p + ' %') + '</small></td></tr>';
+                    '<td><div class="mbar"><i style="width:' + (p || 0) + '%; background:' + lvlColor(p) + ';"></i></div><small>' + (p == null ? '0 % (pas encore évalué)' : p + ' %') + '</small></td></tr>';
             }
             det.innerHTML = '<div class="m-advice" style="text-align:left; margin-bottom:10px;">' + adv + '</div><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Dernier quiz</th><th>Exercices</th><th>Variantes (10 dernières)</th><th>Contrôle blanc</th><th>Maîtrise</th></tr>' + rows + '</table></div>' +
                 '<p style="font-size:0.85rem; color:#6c757d;">La maîtrise est la moyenne des résultats disponibles pour la notion. 🟢 75 % et plus · 🟠 50 à 74 % · 🔴 moins de 50 %.</p>';
@@ -3790,24 +3828,18 @@
     function renderErrors(errs) {
         const el = document.getElementById('errors-panel'); if (!el) return;
         errs = errs || collectErrors();
-        if (!errs.length) { el.innerHTML = '<div class="feedback-info">🎉 Aucune erreur enregistrée pour l\'instant. Continue les exercices ou lance un contrôle blanc !</div>'; return; }
-        const by = {};
-        errs.forEach(e => { (by[e.notion] = by[e.notion] || []).push(e); });
-        let html = '<p style="margin-bottom:12px;">Voici tes erreurs, classées par notion. Pour chacune : relis le cours, regarde la correction, puis refais une variante.</p>';
-        Object.keys(by).sort().forEach(n => {
-            const list = by[n], nn = parseInt(n, 10), items = [], seen = {};
-            list.forEach(e => {
-                if (e.cb) { items.push('<li><em>Contrôle blanc</em> — ' + e.cb.q + '<br><small>Ta réponse : ' + (e.cb.given == null ? '<em>aucune</em>' : e.cb.given) + ' · Bonne réponse : <b>' + e.cb.good + '</b></small></li>'); return; }
-                const id = e.divId || e.label;
-                if (seen[id]) { seen[id].c++; return; }
-                seen[id] = { c: 1, e };
-            });
-            Object.keys(seen).forEach(id => {
-                const s = seen[id];
-                items.push('<li>' + s.e.label + (s.c > 1 ? ' <small>(' + s.c + ' questions)</small>' : '') + (s.e.divId ? ' — <a onclick="goToCard(\'' + s.e.divId + '\')">voir la correction</a>' : '') + '</li>');
-            });
-            html += '<div class="err-group"><h4>' + (nn ? NOTION_ICONS[nn] + ' ' + nn + '. ' + sectionNames[nn] : '📌 Autres') + ' — ' + list.length + ' erreur(s)</h4><ul>' + items.join('') + '</ul>' +
-                (nn ? '<div class="err-actions"><button type="button" class="auto-btn" onclick="goToSection(' + nn + ')">📖 Revoir la section ' + nn + '</button><button type="button" class="auto-btn secondary" onclick="goToVariant(' + nn + ')">🎲 Variante</button></div>' : '') + '</div>';
+        if (!errs.length) { el.hidden = true; el.innerHTML = ''; return; }
+        let html = '<div class="errors-head"><strong>🔍 Mes erreurs (' + errs.length + ')</strong><button type="button" class="errors-close" onclick="hideErrors()">✖ Fermer</button></div>';
+        errs.forEach(e => {
+            const n = e.notion, d = e.quiz || e.cb || e.det;
+            const src = e.quiz ? 'Quiz — section ' + n + ' : ' + sectionNames[n] : (e.cb ? 'Contrôle blanc' : e.label);
+            html += '<div class="err-item"><div class="err-src">' + src + '</div>';
+            if (e.quiz || e.cb) html += '<div>' + d.q + '</div>';
+            if (d) {
+                const given = (d.given != null ? d.given : d.ans);
+                html += '<div class="err-ans">❌ Ta réponse : <b>' + (given ? given : '<em>aucune</em>') + '</b>' + (d.good ? '<br>✅ Bonne réponse : <b>' + d.good + '</b>' : '') + '</div>';
+            }
+            html += '<div class="err-links">' + (e.divId ? '<a onclick="goToCard(\'' + e.divId + '\')">👁️ Voir la correction</a>' : '') + (n ? '<a onclick="goToSection(' + n + ')">📖 Revoir la section ' + n + '</a>' : '') + '</div></div>';
         });
         el.innerHTML = html;
     }
@@ -3818,13 +3850,23 @@
         validateQuiz = function (n) {
             const qs = quizData[n]; let s = 0;
             qs.forEach((it, qi) => { const sel = document.querySelector('input[name="q' + n + '_' + qi + '"]:checked'); if (sel && parseInt(sel.value, 10) === it.correct) s++; });
+            const wrongList = [];
+            qs.forEach((it, qi) => {
+                const sel = document.querySelector('input[name="q' + n + '_' + qi + '"]:checked'), g = sel ? parseInt(sel.value, 10) : null;
+                if (g !== it.correct) wrongList.push({ q: it.q, good: it.options[it.correct], given: g == null ? null : it.options[g] });
+            });
+            const qe = lsGet(LS.qerr, {}); qe[n] = wrongList; lsSet(LS.qerr, qe);   // erreurs du dernier essai de ce quiz
             const pct = Math.round(100 * s / qs.length);
             const q = lsGet(LS.quiz, {}); q[n] = pct; lsSet(LS.quiz, q);
             if (pct >= 75) { const ps = lsGet(LS.pass, {}); ps[n] = Math.max(ps[n] || 0, pct); lsSet(LS.pass, ps); }   // score exact du quiz réussi (pour le certificat)
             _vq(n); renderMastery();
         };
-        const _rc = resetCoursProgress;
-        resetCoursProgress = function () { try { localStorage.removeItem(LS.quiz); localStorage.removeItem(LS.pass); } catch (e) { /* ignore */ } _rc(); renderMastery(); };
+        // « Réinitialiser ma progression du cours » remet aussi tous les scores à 0 %
+        resetCoursProgress = function () {
+            if (!confirm("Réinitialiser ta progression du cours ?\nTes scores seront aussi remis à 0 % (quiz, exercices, variantes, contrôles blancs) et les exercices seront de nouveau verrouillés.")) return;
+            try { Object.keys(localStorage).filter(k => k.indexOf('chapitre1_') === 0 && k !== 'chapitre1_auto_best').forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+            location.reload();
+        };
         const _rs = recordScore;
         recordScore = function (tab, key, ok) { _rs(tab, key, ok); renderMastery(); };
     })();
@@ -3834,6 +3876,12 @@
     let cbState = null;
     function cbIdle() {
         const z = document.getElementById('cb-zone'); if (!z) return;
+        z.dataset.mode = 'idle';
+        if (passedQuizCount() < 6) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les 6 quiz du cours</strong>, dans l\'ordre.</p>' +
+                '<div class="lock-bar"><i style="width:' + Math.round(100 * passedQuizCount() / 6) + '%;"></i></div><p>Quiz réussis : <strong>' + passedQuizCount() + ' / 6</strong></p></div>';
+            return;
+        }
         const last = lsGet(LS.cb, null), hist = lsGet(LS.cbh, []);
         let prev = '';
         if (last) {
@@ -3844,6 +3892,8 @@
             '<button type="button" class="auto-btn" onclick="startCB()">▶️ Commencer le contrôle blanc</button>';
     }
     function startCB() {
+        if (passedQuizCount() < 6) { cbIdle(); return; }
+        document.getElementById('cb-zone').dataset.mode = 'run';
         const qs = [];
         for (let n = 1; n <= 6; n++) shuffleArray(quizGenerators[n]()).slice(0, 2).forEach(q => qs.push(Object.assign({ n }, q)));
         cbState = { qs: shuffleArray(qs), start: Date.now(), end: Date.now() + CB_SECONDS * 1000, done: false, timer: null };
@@ -3899,8 +3949,9 @@
             h += '<div class="cb-q ' + (r.ok ? 'ok' : 'ko') + '"><p><strong>' + (i + 1) + '. ' + (r.ok ? '✅' : '❌') + '</strong> ' + r.it.q + '</p>' +
                 (r.ok ? '<small>Bonne réponse : <b>' + r.it.options[r.it.correct] + '</b></small>' : '<small>Ta réponse : ' + (r.given == null ? '<em>aucune</em>' : r.it.options[r.given]) + ' · Bonne réponse : <b>' + r.it.options[r.it.correct] + '</b></small>' + reviewLinkByNotion(r.it.n)) + '</div>';
         });
-        h += '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;"><button type="button" class="auto-btn" onclick="startCB()">🔄 Refaire un contrôle (nouvelles questions)</button><button type="button" class="auto-btn secondary" onclick="openBilan(\'errors\')">🔍 Revoir mes erreurs</button></div>';
+        h += '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;"><button type="button" class="auto-btn" onclick="startCB()">🔄 Refaire un contrôle (nouvelles questions)</button><button type="button" class="auto-btn secondary" onclick="showErrors()">🔍 Mes erreurs</button></div>';
         document.getElementById('cb-zone').innerHTML = h;
+        document.getElementById('cb-zone').dataset.mode = 'result';
     }
 
     /* ---------- 4. variantes à nombres aléatoires ---------- */
@@ -4075,6 +4126,14 @@
         z.innerHTML = Object.keys(VARIANTS).map(variantShell).join('');
         Object.keys(VARIANTS).forEach(newVariant);
     })();
+
+    function resetEverything() {
+        if (!confirm("Tout effacer et repartir de zéro ? Tes quiz, exercices, variantes, contrôles blancs et ta progression dans le cours seront supprimés.")) return;
+        try {
+            Object.keys(localStorage).filter(k => k.indexOf('chapitre1_') === 0).forEach(k => localStorage.removeItem(k));
+        } catch (e) { /* ignore */ }
+        location.reload();
+    }
 
     cbIdle();
     renderMastery();
