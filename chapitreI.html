@@ -4061,8 +4061,8 @@
         const cb = lsGet(LS.cb, null);
         const lines = [
             ['Quiz du cours réussis', passedQuizCount() + ' / ' + NSEC],
-            ['Exercices interactifs', interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length],
-            ['Exercices type Brevet', brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' bonnes réponses sur ' + brevetKeys.length],
+            ['Exercices interactifs', interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' (' + attemptedCount('interactifs') + ' tentés)'],
+            ['Exercices type Brevet', brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' bonnes réponses sur ' + brevetKeys.length + ' (' + attemptedCount('brevet') + ' tentés)'],
             ['Contrôle blanc', cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'],
             ['Erreurs à revoir', String(collectErrors().length)]
         ];
@@ -4073,8 +4073,10 @@
         });
         y += 4; doc.setFont('helvetica', 'bold'); doc.setTextColor(...dark); doc.text('À retravailler :', M, y); y += 6;
         doc.setFont('helvetica', 'normal');
-        const todo = weak.length ? weak.join(' ; ') : 'Rien de particulier : toutes les notions sont maîtrisées.';
+        const pn = partialNote();
+        const todo = weak.length ? weak.join(' ; ') : (pn ? 'Impossible de conclure pour l\u2019instant.' : 'Rien de particulier : toutes les notions sont maîtrisées.');
         doc.splitTextToSize(todo, W - 2 * M).forEach(t => { doc.text(t, M, y); y += 6; });
+        if (pn) { y += 2; doc.setTextColor(180, 83, 9); doc.setFont('helvetica', 'bold'); doc.splitTextToSize(pn, W - 2 * M).forEach(t => { doc.text(t, M, y); y += 6; }); doc.setFont('helvetica', 'normal'); }
         doc.setFontSize(8.5); doc.setTextColor(...mut);
         doc.text('Maîtrise : vert = 75 % ou plus, orange = 50 à 74 %, rouge = moins de 50 %. Document généré automatiquement par la page d\u2019entraînement.', M, 287);
         doc.save('Bilan_Chapitre1_' + name.replace(/[^A-Za-zÀ-ÿ0-9]+/g, '_') + '.pdf');
@@ -4101,7 +4103,9 @@
         L.push('Quiz du cours réussis : ' + passedQuizCount() + ' / ' + NSEC);
         L.push('Exercices interactifs : ' + interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' — exercices type Brevet : ' + brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' sur ' + brevetKeys.length);
         L.push('Erreurs à revoir : ' + collectErrors().length);
-        L.push('À retravailler : ' + (weak.length ? weak.join(' ; ') : 'rien de particulier'));
+        const pn = partialNote();
+        L.push('À retravailler : ' + (weak.length ? weak.join(' ; ') : (pn ? 'impossible à dire pour l\'instant' : 'rien de particulier')));
+        if (pn) L.push(pn);
         return L.join('\n');
     }
     async function copyBilan() {
@@ -4167,7 +4171,16 @@
     }
 
     /* ---------- verrouillage : exercices interactifs (quiz du cours réussis) et Brevet (50 % des exercices interactifs) ---------- */
-    const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet' };
+    const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
+    // « Mon bilan » s'ouvre quand l'élève a tenté au moins la moitié des exercices interactifs ET la moitié des exercices type Brevet
+    const attemptedCount = tab => (tab === 'interactifs' ? interactifsKeys : brevetKeys).filter(k => scoreTracker[tab][k] !== undefined).length;
+    const bilanNeeded = tab => Math.ceil((tab === 'interactifs' ? interactifsKeys : brevetKeys).length * 0.5);
+    const bilanReady = () => attemptedCount('interactifs') >= bilanNeeded('interactifs') && attemptedCount('brevet') >= bilanNeeded('brevet');
+    function partialNote() {
+        const ai = attemptedCount('interactifs'), ab = attemptedCount('brevet');
+        if (ai >= interactifsKeys.length && ab >= brevetKeys.length) return '';
+        return 'Bilan partiel : seulement ' + ai + ' / ' + interactifsKeys.length + ' exercices interactifs et ' + ab + ' / ' + brevetKeys.length + ' exercices type Brevet tentés. Termine-les pour obtenir un bilan complet et fiable.';
+    }
     function passedQuizCount() {
         let c = 0;
         for (let n = 1; n <= 6; n++) { if (n < 6 ? progress.unlocked.includes(n + 1) : isCourseComplete()) c++; }
@@ -4176,7 +4189,17 @@
     const interactifsCorrect = () => interactifsKeys.filter(k => scoreTracker.interactifs[k] === true).length;
     const interactifsNeeded = () => Math.ceil(interactifsKeys.length * 0.5);
     function lockMessage(id, L) {
-        const bar = (v, max) => '<div class="lock-bar"><i style="width:' + Math.round(100 * v / max) + '%;"></i></div>';
+        const bar = (v, max) => '<div class="lock-bar"><i style="width:' + Math.min(100, Math.round(100 * v / max)) + '%;"></i></div>';
+        if (id === 'bilan') {
+            const ai = attemptedCount('interactifs'), ab = attemptedCount('brevet'), ni = bilanNeeded('interactifs'), nb = bilanNeeded('brevet');
+            let h = '<h3>🔒 Mon bilan verrouillé</h3><p>Pour que ton bilan soit juste, tu dois d\'abord <strong>t\'entraîner</strong> : tente au moins la moitié des exercices interactifs et la moitié des exercices type Brevet.</p>' +
+                '<p>Exercices interactifs tentés : <strong>' + Math.min(ai, ni) + ' / ' + ni + '</strong></p>' + bar(ai, ni) +
+                '<p>Exercices type Brevet tentés : <strong>' + Math.min(ab, nb) + ' / ' + nb + '</strong></p>' + bar(ab, nb);
+            if (L.exercices) h += '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(6, L.passed + 1) + ')">📖 Aller au cours</button>';
+            else if (ai < ni) h += '<button type="button" class="auto-btn" onclick="openTab(\'exercices\')">📝 Aller aux exercices interactifs</button>';
+            else h += '<button type="button" class="auto-btn" onclick="openTab(\'brevet\')">🎓 Aller aux exercices type Brevet</button>';
+            return h;
+        }
         if (id === 'exercices') {
             return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Pour t\'entraîner avec les exercices interactifs, tu dois d\'abord <strong>réussir les 6 quiz du cours détaillé</strong> (75 % minimum à chacun).</p>' +
                 bar(L.passed, 6) + '<p>Quiz réussis : <strong>' + L.passed + ' / 6</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(6, L.passed + 1) + ')">📖 Aller au cours</button>';
@@ -4193,7 +4216,8 @@
         const passed = passedQuizCount(), ok = interactifsCorrect();
         const L = { passed, ok, exercices: passed < 6 };
         L.brevet = L.exercices || ok < interactifsNeeded();
-        ['exercices', 'brevet'].forEach(id => {
+        L.bilan = L.exercices || !bilanReady();
+        ['exercices', 'brevet', 'bilan'].forEach(id => {
             const locked = L[id], panel = document.getElementById(id), btn = document.querySelector('.tab-btn[aria-controls="' + id + '"]');
             if (!panel || !btn) return;
             btn.textContent = (locked ? '🔒 ' : '') + LOCK_LABELS[id];
@@ -4214,7 +4238,8 @@
         const order = [1, 2, 3, 4, 5, 6].filter(n => progress.unlocked.includes(n)).sort((x, y) => (eff(x) - eff(y)) || (x - y));
         const first = order[0];
         let adv;
-        if (eff(first) >= 75 && order.length === 6) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !<div class="m-cb-link"><button type="button" class="auto-btn cb-go" onclick="openCB()">📝 Contrôle blanc chronométré</button></div>';
+        if (eff(first) >= 75 && order.length === 6 && !bilanReady()) adv = '✅ Cours terminé. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
+        else if (eff(first) >= 75 && order.length === 6) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !<div class="m-cb-link"><button type="button" class="auto-btn cb-go" onclick="openCB()">📝 Contrôle blanc chronométré</button></div>';
         else if (eff(first) >= 75) adv = '✅ Bien joué ! Passe à la suite du cours.';
         else if (M[first].pct == null) adv = '👉 Conseil : commence par la section <b>' + first + ' – ' + sectionNames[first] + '</b> — <a onclick="goToSection(' + first + ')">ouvrir le cours</a>';
         else adv = '👉 Conseil : commence par <b>' + sectionNames[first] + '</b> (' + M[first].pct + ' %) — <a onclick="goToSection(' + first + ')">revoir la section</a>';
@@ -4299,8 +4324,13 @@
         const z = document.getElementById('cb-zone'); if (!z) return;
         z.dataset.mode = 'idle';
         if (passedQuizCount() < 6) {
-            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les 6 quiz du cours</strong>, dans l\'ordre.</p>' +
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les 6 quiz du cours</strong>, dans l\'ordre, puis t\'es entraîné(e) avec les exercices.</p>' +
                 '<div class="lock-bar"><i style="width:' + Math.round(100 * passedQuizCount() / 6) + '%;"></i></div><p>Quiz réussis : <strong>' + passedQuizCount() + ' / 6</strong></p></div>';
+            return;
+        }
+        if (!bilanReady()) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Entraîne-toi d\'abord : tente au moins la moitié des <strong>exercices interactifs</strong> (' + Math.min(attemptedCount('interactifs'), bilanNeeded('interactifs')) + ' / ' + bilanNeeded('interactifs') + ') et la moitié des <strong>exercices type Brevet</strong> (' + Math.min(attemptedCount('brevet'), bilanNeeded('brevet')) + ' / ' + bilanNeeded('brevet') + ').</p>' +
+                '<button type="button" class="auto-btn" onclick="closeCB(); openTab(\'' + (attemptedCount('interactifs') < bilanNeeded('interactifs') ? 'exercices' : 'brevet') + '\')">Aller m\'entraîner</button></div>';
             return;
         }
         const last = lsGet(LS.cb, null), hist = lsGet(LS.cbh, []);
