@@ -568,6 +568,28 @@
         .lock-bar > i { display: block; height: 100%; background: #f59f00; }
         @media print { .mastery-strip, #bilan, .toast, .panel-lock-msg, .back-top-row { display: none !important; } }
     </style>
+<style id="student-ui">
+.cb-panel{background:#fff;border:2px solid #c7d2fe;border-radius:15px;padding:14px 18px;margin-bottom:18px}
+.cb-panel[hidden]{display:none}
+.cb-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cb-panel-head h3{margin:0}
+.m-cb-link{margin-top:10px}
+.m-cb-link .auto-btn{background:linear-gradient(135deg,#ffb347,#ff7a45);color:#2a1200;font-size:1rem;padding:12px 22px}
+.m-who{font-size:.9rem;color:#475569;margin-bottom:6px}
+.m-who b{color:#1e293b}
+.m-who a{cursor:pointer;color:#b91c1c;text-decoration:underline;margin-left:8px;font-size:.82rem}
+#name-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#name-modal .nm-box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:94vh;overflow:auto}
+#name-modal h2{margin:0 0 6px;font-size:1.3rem}
+#name-modal p{margin:0 0 12px;color:#475569;font-size:.95rem}
+#name-modal label{display:block;font-weight:700;font-size:.9rem;margin:8px 0 3px}
+#name-modal input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px}
+#name-modal input:focus{outline:3px solid #a5b4fc;border-color:#6366f1}
+#name-modal .nm-err{color:#b91c1c;font-weight:600;min-height:1.3em;margin-top:8px;font-size:.9rem}
+#name-modal .nm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#name-modal .nm-confirm{font-size:1.15rem;font-weight:800;text-align:center;padding:12px;background:#eef2ff;border-radius:10px;margin:8px 0}
+</style>
+
 <style id="anim-fit">
 /* Animations : tout doit tenir dans un seul écran (pas de défilement pendant l'animation) */
 :root{--vh:1vh}
@@ -701,6 +723,10 @@
 
     <div class="mastery-strip" id="mastery-strip" aria-label="Tableau de bord de maîtrise"></div>
     <div class="errors-inline" id="errors-panel" hidden></div>
+    <div class="cb-panel" id="cb-panel" hidden>
+        <div class="cb-panel-head"><h3>📝 Contrôle blanc chronométré</h3><button type="button" class="auto-btn secondary" onclick="closeCB()">✖ Fermer</button></div>
+        <div id="cb-zone"></div>
+    </div>
 
     <div class="tabs" role="tablist" aria-label="Rubriques du chapitre">
         <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="cours" onclick="showSection('cours', event)">📖 Cours Détaillé</button>
@@ -1755,7 +1781,7 @@
             <div class="score-display">Tu as validé les 6 sections avec au moins 75% de réussite à chaque quiz. Télécharge ton certificat de réussite. Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
                 <button class="download-cert-btn" id="download-cours" onclick="downloadCoursCompletion()">🏆 Télécharger mon certificat du cours</button>
-                <a class="download-cert-btn" id="download-cours-complet-pdf" href="OGD%201%20Proportionnalit%C3%A9%20Cours%20Complet.pdf" download="OGD 1 Proportionnalité Cours Complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « OGD 1 Proportionnalité Cours Complet.pdf »</a>
+                <a class="download-cert-btn" id="download-cours-complet-pdf" href="N1%20-%20Arithm%C3%A9tique%20-%20Cours%20Complet.pdf" download="N1 - Arithmétique - Cours Complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N1 - Arithmétique - Cours Complet.pdf »</a>
             </p>
         </div>
     </div>
@@ -2347,17 +2373,17 @@
 
     <div id="bilan" role="tabpanel" class="content-section">
         <h2>🎯 Mon bilan de révision</h2>
-        <p style="margin-bottom: 20px;">Ici, tu vois où tu en es dans le chapitre, tes erreurs à reprendre et tu peux te tester en conditions d'examen. Ton bilan se met à jour tout seul à chaque quiz, exercice, variante ou contrôle.</p>
+        <p style="margin-bottom: 20px;">Ici, tu vois où tu en es dans le chapitre et tes erreurs à reprendre. Ton bilan se met à jour tout seul à chaque quiz, exercice, variante ou contrôle blanc.</p>
 
         <h3>📊 Ma maîtrise par notion</h3>
         <div id="mastery-detail"></div>
 
-        <h3>📝 Contrôle blanc chronométré</h3>
-        <div id="cb-zone"></div>
-
         <h3>📋 Envoyer mon bilan à mon professeur</h3>
-        <p>Clique sur le bouton : ton bilan (notions, scores, erreurs à revoir) est copié. Colle-le ensuite dans un message à ton professeur.</p>
-        <button type="button" class="auto-btn" onclick="copyBilan()">📋 Copier mon bilan</button>
+        <p>Clique sur le bouton : ton bilan (notions, scores, erreurs à revoir) est téléchargé en PDF, à ton nom. Envoie ensuite ce fichier à ton professeur.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="auto-btn" onclick="downloadBilanPDF()">📄 Télécharger mon bilan en PDF</button>
+            <button type="button" class="auto-btn secondary" onclick="copyBilan()">📋 Copier le texte du bilan</button>
+        </div>
         <div id="bilan-copy-msg" class="m-advice" style="text-align:left;" role="status"></div>
         <textarea id="bilan-text" class="bilan-text" rows="12" readonly hidden aria-label="Texte du bilan à copier"></textarea>
 
@@ -2377,6 +2403,7 @@
         try {
             if (/[?&]reset=1(&|$)/.test(location.search)) {
                 Object.keys(localStorage).filter(k => k.indexOf('chapitre1_') === 0).forEach(k => localStorage.removeItem(k));
+                localStorage.removeItem('estif_eleve_nom');
                 history.replaceState(null, '', location.pathname + location.hash);
             }
         } catch (e) { /* ignore */ }
@@ -3399,7 +3426,7 @@
     }
     // Ne renvoie jamais un prénom vide, injurieux, raciste, violent ou à caractère sexuel :
     // après 3 saisies refusées (ou en cas d'annulation), on utilise « Élève ».
-    function askForCertificateName(label) {
+    function askNameLegacy(label) {
         for (let attempt = 1; attempt <= 3; attempt++) {
             let raw;
             try { raw = prompt(label || 'Ton prénom pour le certificat :', ''); } catch (e) { return 'Élève'; }
@@ -3907,9 +3934,7 @@
     }
     function openBilan(what) {
         if (what === 'errors') { showErrors(); return; }
-        openTab('bilan');
-        const el = document.getElementById('cb-zone');
-        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        openCB();
     }
     function showErrors() { const p = document.getElementById('errors-panel'); if (!p || !p.innerHTML) return; p.hidden = false; p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     function toggleErrors() { const p = document.getElementById('errors-panel'); if (!p || !p.innerHTML) return; if (p.hidden) showErrors(); else p.hidden = true; }
@@ -3931,6 +3956,129 @@
         };
     })();
 
+
+
+    /* ================= NOM DE L'ÉLÈVE : saisi une seule fois, utilisé partout ================= */
+    const NAME_KEY = 'estif_eleve_nom';
+    function getStudent() {
+        try { const o = JSON.parse(localStorage.getItem(NAME_KEY) || 'null'); if (o && o.first && o.last) return o; } catch (e) { /* ignore */ }
+        return null;
+    }
+    function studentFullName() { const o = getStudent(); return o ? o.first + ' ' + o.last : null; }
+    function whoBadgeHTML() {
+        const n = studentFullName();
+        return n ? '<div class="m-who">👤 <b>' + n.replace(/[<>&]/g, '') + '</b><a onclick="resetEverything()">Ce n\u2019est pas toi ? Changer d\u2019élève</a></div>' : '';
+    }
+    // Le nom est mémorisé : certificats et bilan utilisent TOUJOURS le même, impossible d'en saisir un autre.
+    function askForCertificateName() {
+        const n = studentFullName();
+        return n || askNameLegacy('Ton prénom et ton nom :');
+    }
+    function showNameModal() {
+        if (getStudent() || document.getElementById('name-modal')) return;
+        const m = document.createElement('div'); m.id = 'name-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'nm-title');
+        m.innerHTML = '<div class="nm-box"><h2 id="nm-title">👋 Bienvenue !</h2><p>Avant de commencer, écris ton <strong>prénom</strong> et ton <strong>nom</strong>. Ils apparaîtront automatiquement sur tes certificats et sur ton bilan.</p>' +
+            '<div id="nm-form"><label for="nm-first">Prénom</label><input id="nm-first" autocomplete="given-name" maxlength="25"><label for="nm-last">Nom de famille</label><input id="nm-last" autocomplete="family-name" maxlength="25">' +
+            '<div class="nm-err" id="nm-err" role="alert"></div><div class="nm-actions"><button type="button" class="auto-btn" id="nm-ok">Continuer</button></div></div>' +
+            '<div id="nm-conf" hidden><div class="nm-confirm" id="nm-who"></div><p>Vérifie bien : ce nom ne pourra plus être modifié sans effacer toute ta progression.</p><div class="nm-actions"><button type="button" class="auto-btn" id="nm-yes">✅ C\u2019est correct, je commence</button><button type="button" class="auto-btn secondary" id="nm-back">✏️ Corriger</button></div></div></div>';
+        document.body.appendChild(m);
+        const $ = id => document.getElementById(id), err = t => { $('nm-err').textContent = t || ''; };
+        let cand = null;
+        function validate() {
+            const f = $('nm-first').value.trim().replace(/\s+/g, ' '), l = $('nm-last').value.trim().replace(/\s+/g, ' ');
+            if (!f || !l) { err('Merci de remplir ton prénom ET ton nom.'); return; }
+            if (containsBlockedWord(f) || containsBlockedWord(l) || containsBlockedWord(f + l)) { err("Ce nom n'est pas accepté. Merci de saisir ton vrai prénom et ton vrai nom, sans mot injurieux, violent, raciste ou à caractère sexuel."); return; }
+            if (!isNameFormatValid(f) || !isNameFormatValid(l)) { err("Utilise uniquement des lettres (pas de chiffres ni de symboles), 25 caractères maximum par champ."); return; }
+            err(''); cand = { first: capitalizeName(f), last: l.replace(/\s+/g, ' ').toLocaleUpperCase('fr-FR') };
+            $('nm-who').textContent = cand.first + ' ' + cand.last; $('nm-form').hidden = true; $('nm-conf').hidden = false; $('nm-yes').focus();
+        }
+        $('nm-ok').onclick = validate;
+        [$('nm-first'), $('nm-last')].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') validate(); }));
+        $('nm-back').onclick = () => { $('nm-conf').hidden = true; $('nm-form').hidden = false; $('nm-first').focus(); };
+        $('nm-yes').onclick = () => {
+            if (!cand) return;
+            try { localStorage.setItem(NAME_KEY, JSON.stringify({ first: cand.first, last: cand.last, t: Date.now() })); } catch (e) { /* ignore */ }
+            m.remove(); renderMastery();
+        };
+        setTimeout(() => $('nm-first').focus(), 50);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showNameModal); else showNameModal();
+
+    /* ================= CONTRÔLE BLANC : panneau sous « Ma maîtrise du chapitre » ================= */
+    function openCB() {
+        const p = document.getElementById('cb-panel'); if (!p) return;
+        p.hidden = false;
+        const z = document.getElementById('cb-zone');
+        if (z && z.dataset.mode !== 'run') cbIdle();
+        setTimeout(() => p.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+    }
+    function closeCB() {
+        const z = document.getElementById('cb-zone');
+        if (z && z.dataset.mode === 'run') { cbAbort(); if (z.dataset.mode === 'run') return; }
+        const p = document.getElementById('cb-panel'); if (p) p.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= BILAN EN PDF (au nom de l'élève) ================= */
+    function downloadBilanPDF() {
+        if (!window.jspdf) { alert("Le générateur de PDF n'a pas pu se charger (connexion internet requise)."); return; }
+        const name = askForCertificateName();
+        const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const W = 210, M = 14, M_ = masteryData(), dark = [30, 41, 59], mut = [100, 116, 139];
+        const pct = n => (M_[n].pct == null ? 0 : M_[n].pct);
+        const f = o => o ? o.ok + '/' + o.tot : '-';
+        doc.setFillColor(15, 14, 23); doc.rect(0, 0, W, 34, 'F');
+        try { const lg = getCertLogo(); if (lg) { let h = 24, w = h / lg.ratio; if (w > 60) { w = 60; h = w * lg.ratio; } doc.addImage(lg.data, lg.fmt, W - M - w, (34 - h) / 2, w, h); } } catch (e) { /* ignore */ }
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.setTextColor(255, 255, 255);
+        doc.text('BILAN DE RÉVISION', M, 15);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(220, 226, 240);
+        doc.text(CHAP_TITLE, M, 23);
+        doc.text('Estif-Maths', M, 29);
+        let y = 46;
+        doc.setTextColor(...dark); doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+        doc.text(name, M, y);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...mut);
+        doc.text('Date : ' + new Date().toLocaleDateString('fr-FR'), W - M, y, { align: 'right' });
+        y += 10;
+        const cols = [['Notion', 56], ['Dernier quiz', 20], ['Interactifs', 22], ['Brevet', 20], ['Variantes', 22], ['Contrôle', 20], ['Maîtrise', 22]];
+        doc.setFillColor(30, 41, 59); doc.rect(M, y, W - 2 * M, 8, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(255, 255, 255);
+        let x = M; cols.forEach(c => { doc.text(c[0], x + 2, y + 5.4); x += c[1]; });
+        y += 8; const weak = [];
+        for (let n = 1; n <= NSEC; n++) {
+            const d = M_[n], p = pct(n);
+            if (p < 75) weak.push(sectionNames[n] + ' (' + p + ' %)');
+            doc.setFillColor(n % 2 ? 245 : 255, n % 2 ? 247 : 255, n % 2 ? 250 : 255); doc.rect(M, y, W - 2 * M, 8, 'F');
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...dark);
+            const vals = [n + '. ' + sectionNames[n], d.quiz == null ? '-' : d.quiz + ' %', f(d.exI), f(d.exB), f(d.vr), d.cb ? d.cb[0] + '/' + d.cb[1] : '-'];
+            x = M; vals.forEach((v, i) => { doc.text(String(v), x + 2, y + 5.4); x += cols[i][1]; });
+            doc.setFont('helvetica', 'bold'); doc.setTextColor(...(p >= 75 ? [22, 128, 61] : p >= 50 ? [180, 83, 9] : [185, 28, 28]));
+            doc.text(p + ' %', x + 2, y + 5.4);
+            y += 8;
+        }
+        doc.setDrawColor(203, 213, 225); doc.rect(M, y - 8 * NSEC - 8, W - 2 * M, 8 * NSEC + 8);
+        y += 10;
+        const cb = lsGet(LS.cb, null);
+        const lines = [
+            ['Quiz du cours réussis', passedQuizCount() + ' / ' + NSEC],
+            ['Exercices interactifs', interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length],
+            ['Exercices type Brevet', brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' bonnes réponses sur ' + brevetKeys.length],
+            ['Contrôle blanc', cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'],
+            ['Erreurs à revoir', String(collectErrors().length)]
+        ];
+        doc.setFontSize(11);
+        lines.forEach(l => {
+            doc.setFont('helvetica', 'bold'); doc.setTextColor(...dark); doc.text(l[0] + ' :', M, y);
+            doc.setFont('helvetica', 'normal'); doc.text(l[1], M + 58, y); y += 7;
+        });
+        y += 4; doc.setFont('helvetica', 'bold'); doc.setTextColor(...dark); doc.text('À retravailler :', M, y); y += 6;
+        doc.setFont('helvetica', 'normal');
+        const todo = weak.length ? weak.join(' ; ') : 'Rien de particulier : toutes les notions sont maîtrisées.';
+        doc.splitTextToSize(todo, W - 2 * M).forEach(t => { doc.text(t, M, y); y += 6; });
+        doc.setFontSize(8.5); doc.setTextColor(...mut);
+        doc.text('Maîtrise : vert = 75 % ou plus, orange = 50 à 74 %, rouge = moins de 50 %. Document généré automatiquement par la page d\u2019entraînement.', M, 287);
+        doc.save('Bilan_Chapitre1_' + name.replace(/[^A-Za-zÀ-ÿ0-9]+/g, '_') + '.pdf');
+    }
 
     /* ---------- bilan à copier pour le professeur ---------- */
     const CHAP_TITLE = 'Chapitre 1 : Nombres Entiers';
@@ -3957,7 +4105,7 @@
         return L.join('\n');
     }
     async function copyBilan() {
-        const name = askForCertificateName('Ton prénom pour ton bilan :');
+        const name = askForCertificateName();
         const txt = buildBilanText(name), area = document.getElementById('bilan-text'), msg = document.getElementById('bilan-copy-msg');
         area.value = txt; area.hidden = false;
         let ok = false;
@@ -4066,7 +4214,7 @@
         const order = [1, 2, 3, 4, 5, 6].filter(n => progress.unlocked.includes(n)).sort((x, y) => (eff(x) - eff(y)) || (x - y));
         const first = order[0];
         let adv;
-        if (eff(first) >= 75 && order.length === 6) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !';
+        if (eff(first) >= 75 && order.length === 6) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !<div class="m-cb-link"><button type="button" class="auto-btn cb-go" onclick="openCB()">📝 Contrôle blanc chronométré</button></div>';
         else if (eff(first) >= 75) adv = '✅ Bien joué ! Passe à la suite du cours.';
         else if (M[first].pct == null) adv = '👉 Conseil : commence par la section <b>' + first + ' – ' + sectionNames[first] + '</b> — <a onclick="goToSection(' + first + ')">ouvrir le cours</a>';
         else adv = '👉 Conseil : commence par <b>' + sectionNames[first] + '</b> (' + M[first].pct + ' %) — <a onclick="goToSection(' + first + ')">revoir la section</a>';
@@ -4077,7 +4225,7 @@
             chips += '<button type="button" class="m-chip ' + lvl(p) + '" onclick="goToSection(' + n + ')" title="' + (!progress.unlocked.includes(n) ? 'Section pas encore débloquée : ' : '') + 'Aller à la section ' + n + '">' + NOTION_ICONS[n] + ' ' + sectionNames[n] + ' <b>' + (p == null ? 0 : p) + ' %</b></button>';
         }
         const strip = document.getElementById('mastery-strip');
-        if (strip) strip.innerHTML = '<div class="m-title">🎯 Ma maîtrise du chapitre</div><div class="m-chips">' + chips + '</div><div class="m-advice">' + adv + '</div>' +
+        if (strip) strip.innerHTML = whoBadgeHTML() + '<div class="m-title">🎯 Ma maîtrise du chapitre</div><div class="m-chips">' + chips + '</div><div class="m-advice">' + adv + '</div>' +
             (nErr ? '<div class="m-actions"><button type="button" class="auto-btn" onclick="toggleErrors()">🔍 Mes erreurs (' + nErr + ')</button></div>' : '');
         const det = document.getElementById('mastery-detail');
         if (det) {
@@ -4401,9 +4549,10 @@
     })();
 
     function resetEverything() {
-        if (!confirm("Tout effacer et repartir de zéro ? Tes quiz, exercices, variantes, contrôles blancs et ta progression dans le cours seront supprimés.")) return;
+        if (!confirm("Tout effacer et repartir de zéro ? Ton nom, tes quiz, exercices, variantes, contrôles blancs et ta progression dans le cours seront supprimés.")) return;
         try {
             Object.keys(localStorage).filter(k => k.indexOf('chapitre1_') === 0).forEach(k => localStorage.removeItem(k));
+            localStorage.removeItem('estif_eleve_nom');
         } catch (e) { /* ignore */ }
         location.reload();
     }
