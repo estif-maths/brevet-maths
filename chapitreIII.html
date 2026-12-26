@@ -718,6 +718,20 @@
         .vfrac .fraction-input input { width: 56px; }
         .input-group .fraction-input input, .vfrac .fraction-input input { width: 72px; min-width: 0; padding: 4px 6px; }
         .input-group .fraction-input .fraction-bar { width: 72px; }
+        .frac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 16px; margin: 14px 0 6px; }
+        .frac-item { background: #fff; border: 1.5px solid #d9d4f2; border-radius: 12px; padding: 14px 10px; text-align: center; font-size: 1.15rem; line-height: 2.2; overflow-x: auto; }
+        @media (max-width: 560px) { .frac-grid { grid-template-columns: repeat(2, 1fr); } }
+        /* ===== Lisibilité des fractions dans tout le cours ===== */
+        .course-section .section-inner { line-height: 1.9; }
+        .course-section .section-inner li { line-height: 1.9; margin-bottom: 10px; }
+        .course-section .step-list li { padding: 6px 0; }
+        .course-section .definition-box, .course-section .property-box, .course-section .method-box,
+        .course-section .remark-box, .course-section .example-box, .course-section .warning-box,
+        .course-section .redaction-box, .course-section .utilite-box { line-height: 1.9; padding-top: 18px; padding-bottom: 18px; }
+        .course-section mjx-container[jax] { margin: 0.4em 0.25em !important; }
+        .course-section mjx-container[jax][display="true"] { margin: 14px 0 !important; }
+        .course-section table.recap-table td, .course-section table.recap-table th { padding: 14px 12px; line-height: 1.9; }
+        .course-section .formula-line { text-align: center; font-size: 1.15rem; margin: 12px 0; padding: 10px 8px; background: rgba(255,255,255,0.75); border-radius: 10px; overflow-x: auto; line-height: 2.2; }
 </style>
 </head>
 <body>
@@ -818,11 +832,7 @@ Pour obtenir l'écriture décimale d'une fraction, on <strong>effectue la divisi
 <ul class="step-list"><li>Étape 1 : \(\dfrac{3}{4}=3\div 4=0{,}75\).</li><li>Étape 2 : \(\dfrac{7}{2}=7\div 2=3{,}5\).</li><li>Étape 3 : \(\dfrac{9}{5}=9\div 5=1{,}8\).</li><li>Étape 4 : \(\dfrac{1}{3}=1\div 3=0{,}333\ldots\) : l'écriture décimale ne s'arrête jamais ; la fraction est la <strong>valeur exacte</strong>.</li><li><strong>Conclusion : une fraction est parfois un décimal, parfois un nombre à écriture décimale infinie.</strong></li></ul>
 </div><div class="remark-box">
 <strong>Fractions à connaître par cœur :</strong>
-<ul>
-<li>\(\dfrac{1}{2}=0{,}5\) ; \(\dfrac{1}{4}=0{,}25\) ; \(\dfrac{3}{4}=0{,}75\) ;</li>
-<li>\(\dfrac{1}{5}=0{,}2\) ; \(\dfrac{1}{10}=0{,}1\) ; \(\dfrac{1}{100}=0{,}01\) ;</li>
-<li>\(\dfrac{a}{1}=a\) ; \(\dfrac{a}{a}=1\) ; \(\dfrac{0}{b}=0\).</li>
-</ul>
+<div class="frac-grid"><div class="frac-item">\(\displaystyle \dfrac{1}{2}=0{,}5\)</div><div class="frac-item">\(\displaystyle \dfrac{1}{4}=0{,}25\)</div><div class="frac-item">\(\displaystyle \dfrac{3}{4}=0{,}75\)</div><div class="frac-item">\(\displaystyle \dfrac{1}{5}=0{,}2\)</div><div class="frac-item">\(\displaystyle \dfrac{1}{10}=0{,}1\)</div><div class="frac-item">\(\displaystyle \dfrac{1}{100}=0{,}01\)</div><div class="frac-item">\(\displaystyle \dfrac{a}{1}=a\)</div><div class="frac-item">\(\displaystyle \dfrac{a}{a}=1\)</div><div class="frac-item">\(\displaystyle \dfrac{0}{b}=0\)</div></div>
 </div><h3>B. Fraction inférieure ou supérieure à 1</h3><div class="property-box">
 <strong>Propriété :</strong>
 <ul>
@@ -855,8 +865,7 @@ Pour obtenir l'écriture décimale d'une fraction, on <strong>effectue la divisi
 <div class="utilite-box">
 <strong>💡 Ça sert à quoi ?</strong><br>Simplifier une fraction permet de donner un <strong>résultat lisible</strong> : on écrit \(\dfrac{3}{4}\) plutôt que \(\dfrac{18}{24}\).<br>Trouver des fractions égales est aussi la clé pour <strong>comparer</strong>, <strong>additionner</strong> et <strong>soustraire</strong>.
 </div><div class="property-box">
-<strong>Propriété (fractions égales) :</strong> on ne change pas la valeur d'une fraction quand on <strong>multiplie</strong> (ou <strong>divise</strong>) son numérateur <strong>et</strong> son dénominateur par un <strong>même nombre non nul</strong>.<br>
-\(\dfrac{a}{b}=\dfrac{a\times k}{b\times k}\) et \(\dfrac{a}{b}=\dfrac{a\div k}{b\div k}\) (k ≠ 0).
+<strong>Propriété (fractions égales) :</strong> on ne change pas la valeur d'une fraction quand on <strong>multiplie</strong> (ou <strong>divise</strong>) son numérateur <strong>et</strong> son dénominateur par un <strong>même nombre non nul</strong>.<div class="formula-line">\(\dfrac{a}{b}=\dfrac{a\times k}{b\times k}\) et \(\dfrac{a}{b}=\dfrac{a\div k}{b\div k}\) (k ≠ 0).</div>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : compléter \(\dfrac{3}{5}=\dfrac{\ldots}{20}\)</strong><br>
 <ul class="step-list"><li>Étape 1 : on compare les dénominateurs : 5 × 4 = 20, donc on multiplie par <strong>4</strong>.</li><li>Étape 2 : on multiplie aussi le numérateur par 4 : 3 × 4 = 12.</li><li><strong>Conclusion : \(\dfrac{3}{5}=\dfrac{3\times 4}{5\times 4}=\dfrac{12}{20}\).</strong></li></ul>
@@ -974,8 +983,7 @@ Une fraction est <strong>irréductible</strong> quand on ne peut plus la simplif
 <div class="utilite-box">
 <strong>💡 Ça sert à quoi ?</strong><br>Additionner et soustraire des fractions sert à <strong>cumuler des parts</strong> :<br>la part d'un trajet parcourue en deux étapes, la part d'un budget dépensée, la part de gâteau restante. 
 </div><h3>A. Même dénominateur</h3><div class="property-box">
-<strong>Propriété :</strong> pour additionner (ou soustraire) deux fractions de <strong>même dénominateur</strong>, on additionne (ou soustrait) les <strong>numérateurs</strong> et on <strong>garde le dénominateur</strong>.<br>
-\(\dfrac{a}{c}+\dfrac{b}{c}=\dfrac{a+b}{c}\) et \(\dfrac{a}{c}-\dfrac{b}{c}=\dfrac{a-b}{c}\).
+<strong>Propriété :</strong> pour additionner (ou soustraire) deux fractions de <strong>même dénominateur</strong>, on additionne (ou soustrait) les <strong>numérateurs</strong> et on <strong>garde le dénominateur</strong>.<div class="formula-line">\(\dfrac{a}{c}+\dfrac{b}{c}=\dfrac{a+b}{c}\) et \(\dfrac{a}{c}-\dfrac{b}{c}=\dfrac{a-b}{c}\).</div>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : calculer \(\dfrac{3}{7}+\dfrac{2}{7}\)</strong><br>
 <ul class="step-list"><li>Étape 1 : les dénominateurs sont égaux : on additionne les numérateurs et on garde le dénominateur.</li><li>Étape 2 : \(\dfrac{3}{7}+\dfrac{2}{7}=\dfrac{3 + 2}{7}=\dfrac{5}{7}\).</li><li><strong>Conclusion : \(\dfrac{3}{7}+\dfrac{2}{7}=\dfrac{5}{7}\).</strong></li></ul>
@@ -1030,8 +1038,7 @@ Une fraction est <strong>irréductible</strong> quand on ne peut plus la simplif
 <div class="utilite-box">
 <strong>💡 Ça sert à quoi ?</strong><br>Multiplier des fractions sert à calculer <strong>une fraction d'une fraction</strong> (la moitié du tiers d'un gâteau), une <strong>fraction d'une quantité</strong> (les \(\dfrac{3}{4}\) de 60 €) ou un <strong>pourcentage</strong>.
 </div><div class="property-box">
-<strong>Propriété :</strong> pour <strong>multiplier</strong> deux fractions, on multiplie les <strong>numérateurs</strong> entre eux et les <strong>dénominateurs</strong> entre eux.<br>
-\(\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}\) (b ≠ 0 et d ≠ 0).<br>
+<strong>Propriété :</strong> pour <strong>multiplier</strong> deux fractions, on multiplie les <strong>numérateurs</strong> entre eux et les <strong>dénominateurs</strong> entre eux.<div class="formula-line">\(\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}\) (b ≠ 0 et d ≠ 0).</div>
 <strong>Aucun dénominateur commun n'est nécessaire.</strong>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : calculer \(\dfrac{2}{3}\times\dfrac{5}{7}\)</strong><br>
@@ -1089,8 +1096,7 @@ Le produit d'une fraction par son inverse vaut <strong>1</strong> : \(\dfrac{a}{
 <strong>📌 Exemple détaillé : trouver des inverses</strong><br>
 <ul class="step-list"><li>Étape 1 : l'inverse de \(\dfrac{3}{7}\) est \(\dfrac{7}{3}\) (on échange numérateur et dénominateur).</li><li>Étape 2 : l'inverse de 5 = \(\dfrac{5}{1}\) est \(\dfrac{1}{5}\).</li><li>Étape 3 : l'inverse de \(\dfrac{1}{4}\) est 4.</li><li><strong>Conclusion : \(\dfrac{3}{7}\times\dfrac{7}{3}=\dfrac{21}{21}=1\).</strong></li></ul>
 </div><div class="property-box">
-<strong>Propriété :</strong> <strong>diviser</strong> par une fraction, c'est <strong>multiplier</strong> par son <strong>inverse</strong>.<br>
-\(\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\times\dfrac{d}{c}=\dfrac{a\times d}{b\times c}\) (a, b, c, d non nuls).
+<strong>Propriété :</strong> <strong>diviser</strong> par une fraction, c'est <strong>multiplier</strong> par son <strong>inverse</strong>.<div class="formula-line">\(\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\times\dfrac{d}{c}=\dfrac{a\times d}{b\times c}\) (a, b, c, d non nuls).</div>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : calculer \(\dfrac{3}{4}\div\dfrac{5}{7}\)</strong><br>
 <ul class="step-list"><li>Étape 1 : diviser par \(\dfrac{5}{7}\), c'est multiplier par son inverse \(\dfrac{7}{5}\).</li><li>Étape 2 : \(\dfrac{3}{4}\div\dfrac{5}{7}=\dfrac{3}{4}\times\dfrac{7}{5}=\dfrac{21}{20}\).</li><li><strong>Conclusion : \(\dfrac{3}{4}\div\dfrac{5}{7}=\dfrac{21}{20}\).</strong></li></ul>
