@@ -1790,6 +1790,7 @@
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
                 <button class="download-cert-btn" id="download-cours" onclick="downloadCoursCompletion()">🏆 Télécharger mon certificat du cours</button>
                 <a class="download-cert-btn" id="download-cours-complet-pdf" href="N1%20-%20Arithm%C3%A9tique%20-%20Cours%20Complet.pdf" download="N1 - Arithmétique - Cours Complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N1 - Arithmétique - Cours Complet.pdf »</a>
+                <a class="download-cert-btn" id="download-fiche-recap-end" href="N1%20Nombres%20entiers%20fiche%20recapitulative.pdf" download="N1 Nombres entiers fiche recapitulative.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger la fiche récapitulative (1 page)</a>
             </p>
         </div>
     </div>
@@ -2382,6 +2383,12 @@
     <div id="bilan" role="tabpanel" class="content-section">
         <h2>🎯 Mon bilan de révision</h2>
         <p style="margin-bottom: 20px;">Ici, tu vois où tu en es dans le chapitre et tes erreurs à reprendre. Ton bilan se met à jour tout seul à chaque quiz, exercice, variante ou contrôle blanc.</p>
+
+        <div class="scoreboard" id="fiche-recap-box" style="text-align:center;">
+            <h3>📄 Avant le contrôle blanc : relis la fiche récapitulative</h3>
+            <div class="score-display">Tout l'essentiel du chapitre sur <strong>une seule page</strong> : les règles, un exemple de chaque notion, les erreurs à éviter et les points à connaître par cœur. À imprimer ou à relire sur ton téléphone.</div>
+            <p style="margin-top:12px;"><a class="download-cert-btn" id="download-fiche-recap" href="N1%20Nombres%20entiers%20fiche%20recapitulative.pdf" download="N1 Nombres entiers fiche recapitulative.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger la fiche récapitulative (PDF)</a></p>
+        </div>
 
         <h3>📊 Ma maîtrise par notion</h3>
         <div id="mastery-detail"></div>
