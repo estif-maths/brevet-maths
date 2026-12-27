@@ -697,6 +697,16 @@
 
 
 
+<style id="rw-auto">
+.rw { background: #f4f6ff; border: 2px solid #c9d3ff; border-radius: 14px; padding: 14px 16px; margin: 18px 0; }
+.rw-title { font-weight: 700; color: var(--secondary); margin-bottom: 8px; }
+.rw-ctl { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 10px 0 4px; font-weight: 600; }
+.rw-ctl input[type=range] { vertical-align: middle; width: 210px; max-width: 60vw; }
+.rw-ctl input[type=number] { width: 120px; padding: 5px 8px; border: 2px solid #c9d3ff; border-radius: 8px; font: inherit; }
+.rw-ctl output { display: inline-block; min-width: 3em; font-family: 'JetBrains Mono', monospace; color: var(--primary); }
+.rw-txt { margin-top: 8px; font-size: 0.95rem; line-height: 1.7; }
+.rw-txt > div { margin: 3px 0; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#cours">Aller au contenu</a>
@@ -755,7 +765,8 @@
         </div>
 
         <div class="utilite-box" id="cours-completion-box">
-            <strong>🏆 Un certificat t'attend !</strong> Termine les 6 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page. Réussir ces quiz débloque aussi les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent ensuite dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
+            <strong>🏆 Un certificat t'attend !</strong> Termine les 6 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page.<br>
+Réussir ces quiz débloque aussi les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent ensuite dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
         </div>
 
         <div class="course-section" id="section-1" data-section="1">
@@ -775,11 +786,13 @@
                 </div>
 
                 <div class="utilite-box">
-                    <strong>💡 À quoi ça sert ?</strong> L'arithmétique permet de <strong>partager équitablement</strong> (PGCD), de repérer des <strong>cycles qui se répètent</strong> (PPCM), de <strong>simplifier des fractions</strong> et même de <strong>sécuriser un paiement en ligne</strong> (nombres premiers). On construit le chapitre pas à pas : divisibilité, division euclidienne, nombres premiers, décomposition en facteurs premiers, puis PGCD et PPCM.
+                    <strong>💡 Ça sert à quoi ?</strong> L'arithmétique permet de <strong>partager équitablement</strong> (PGCD), de repérer des <strong>cycles qui se répètent</strong> (PPCM), de <strong>simplifier des fractions</strong> et même de <strong>sécuriser un paiement en ligne</strong> (nombres premiers).<br>
+On construit le chapitre pas à pas : divisibilité, division euclidienne, nombres premiers, décomposition en facteurs premiers, puis PGCD et PPCM.
                 </div>
 
         <div class="definition-box">
-            <strong>Définition :</strong> Un entier naturel est <strong>divisible</strong> par un autre entier lorsque leur division euclidienne donne un reste nul. Il existe des critères qui permettent de le vérifier rapidement, sans poser la division.<br><br>
+            <strong>Définition :</strong> Un entier naturel est <strong>divisible</strong> par un autre entier lorsque leur division euclidienne donne un reste nul.<br>
+Il existe des critères qui permettent de le vérifier rapidement, sans poser la division.<br><br>
             Un entier naturel est <strong>divisible</strong> par :
             <ul>
                 <li><strong>2</strong> si son chiffre des unités est 0, 2, 4, 6 ou 8 ;</li>
@@ -820,11 +833,13 @@
                 <li>Étape 1 : 733 se termine par 3 (impair, ni 0 ni 5) → il n'est divisible ni par 2, ni par 5, ni par 10.</li>
                 <li>Étape 2 : La somme de ses chiffres vaut 7+3+3 = 13, qui n'est multiple ni de 3 ni de 9 → il n'est divisible ni par 3, ni par 9.</li>
                 <li>Étape 3 : Les deux derniers chiffres forment 33, qui n'est pas un multiple de 4 → il n'est pas divisible par 4.</li>
-                <li><strong>Conclusion : 733 n'est divisible par aucun de ces nombres (2, 3, 4, 5, 9, 10).</strong> Attention : cela ne suffit pas pour affirmer qu'il est premier ! Il faut aussi tester 7, 11, 13, 17, 19 et 23 (les nombres premiers jusqu'à √733 ≈ 27, méthode de la section 3). Aucun ne divise 733 : c'est donc bien un nombre premier.</li>
+                <li><strong>Conclusion : 733 n'est divisible par aucun de ces nombres (2, 3, 4, 5, 9, 10).</strong> Attention : cela ne suffit pas pour affirmer qu'il est premier ! Il faut aussi tester 7, 11, 13, 17, 19 et 23 (les nombres premiers jusqu'à √733 ≈ 27, méthode de la section 3).<br>
+Aucun ne divise 733 : c'est donc bien un nombre premier.</li>
             </ul>
         </div>
         <div class="utilite-box">
-            <strong>💡 Ça sert à quoi ?</strong> Les critères de divisibilité permettent de tester très rapidement, sans poser de division, si un nombre est divisible par un autre. C'est très utile pour simplifier des fractions ou repérer des diviseurs communs.
+            <strong>💡 Ça sert à quoi ?</strong> Les critères de divisibilité permettent de tester très rapidement, sans poser de division, si un nombre est divisible par un autre.<br>
+C'est très utile pour simplifier des fractions ou repérer des diviseurs communs.
         </div>
 
         <div class="warning-box">
@@ -848,6 +863,9 @@
             <div class="lock-overlay"><i class="fas fa-lock"></i> Termine le quiz précédent avec au moins 75% pour débloquer.</div>
             <div class="section-inner">
 <h2>2. Division euclidienne</h2>
+<div class="utilite-box">
+<strong>💡 Ça sert à quoi ?</strong><br>La division euclidienne sert à <strong>partager équitablement</strong> (des bonbons, des places, des élèves par groupe) et à connaître ce qui <strong>reste</strong>.<br>Elle permet aussi de trouver le jour de la semaine ou l'heure dans quelques jours (le reste d'une division par 7 ou par 24) et c'est la base de l'<strong>algorithme d'Euclide</strong> pour le PGCD.
+</div>
         <div class="definition-box">
             <strong>Définition :</strong> Effectuer la division euclidienne de \(a\) par \(b\), c'est trouver \(q\) et \(r\) tels que :<br>
             <center><strong>\(a = b \times q + r\) avec \(0 \le r < b\)</strong></center>
@@ -923,16 +941,19 @@
         <div class="example-box">
             <strong>📌 Exemple détaillé : Vérifier si 13 est premier</strong><br>
             <ul class="step-list">
-                <li>Étape 1 : On cherche les diviseurs de 13. On teste les nombres de 2 jusqu'à √13 ≈ 3,6.</li>
+                <li>Étape 1 : On cherche les diviseurs de 13.<br>
+On teste les nombres de 2 jusqu'à √13 ≈ 3,6.</li>
                 <li>Étape 2 : 13 n'est pas divisible par 2 (car il est impair).</li>
                 <li>Étape 3 : 13 n'est pas divisible par 3 (car 1+3=4 non multiple de 3).</li>
-                <li>Étape 4 : On a testé tous les diviseurs possibles. Aucun diviseur autre que 1 et 13.</li>
+                <li>Étape 4 : On a testé tous les diviseurs possibles.<br>
+Aucun diviseur autre que 1 et 13.</li>
                 <li><strong>Conclusion : 13 est un nombre premier.</strong></li>
             </ul>
             <br>
             <strong>📌 Exemple détaillé : Vérifier si 21 est premier</strong><br>
             <ul class="step-list">
-                <li>Étape 1 : On cherche les diviseurs de 21. On teste les nombres de 2 jusqu'à √21 ≈ 4,5.</li>
+                <li>Étape 1 : On cherche les diviseurs de 21.<br>
+On teste les nombres de 2 jusqu'à √21 ≈ 4,5.</li>
                 <li>Étape 2 : 21 n'est pas divisible par 2 (impair).</li>
                 <li>Étape 3 : 21 est divisible par 3 car 2+1=3 (multiple de 3). 21 ÷ 3 = 7.</li>
                 <li>Étape 4 : On a trouvé un diviseur autre que 1 et 21 (c'est 3).</li>
@@ -941,7 +962,8 @@
             <br>
             <strong>📌 Exemple détaillé : Vérifier si 29 est premier</strong><br>
             <ul class="step-list">
-                <li>Étape 1 : On cherche les diviseurs de 29. On teste les nombres de 2 jusqu'à √29 ≈ 5,4, donc jusqu'à 5.</li>
+                <li>Étape 1 : On cherche les diviseurs de 29.<br>
+On teste les nombres de 2 jusqu'à √29 ≈ 5,4, donc jusqu'à 5.</li>
                 <li>Étape 2 : 29 n'est pas divisible par 2 (impair), ni par 3 (2+9=11, non multiple de 3).</li>
                 <li>Étape 3 : 29 n'est pas divisible par 4, ni par 5 (ne se termine pas par 0 ou 5).</li>
                 <li>Étape 4 : On a testé tous les entiers de 2 à 5, aucun ne divise 29.</li>
@@ -950,7 +972,8 @@
         </div>
         <div id="crible">
     <h2>🧮 Le crible d'Ératosthène</h2>
-    <p class="sub">Trouve tous les nombres premiers jusqu'à 100. À chaque étape, clique sur le <strong>plus petit nombre non barré</strong> : tous ses multiples seront barrés.</p>
+    <p class="sub">Trouve tous les nombres premiers jusqu'à 100.<br>
+À chaque étape, clique sur le <strong>plus petit nombre non barré</strong> : tous ses multiples seront barrés.</p>
     <div class="cr-legend">
       <span><i style="--c:#7d8ba0"></i>1 : ni premier ni composé</span><span><i style="--c:#ff5d62"></i>multiples de 2</span><span><i style="--c:#4aa8ff"></i>multiples de 3</span><span><i style="--c:#ffb347"></i>multiples de 5</span><span><i style="--c:#b388ff"></i>multiples de 7</span><span><i style="--c:#3ddc97"></i>nombres premiers</span>
     </div>
@@ -1035,6 +1058,9 @@
             <div class="lock-overlay"><i class="fas fa-lock"></i> Termine le quiz précédent avec au moins 75% pour débloquer.</div>
             <div class="section-inner">
 <h2>4. Décomposition en facteurs premiers</h2>
+<div class="utilite-box">
+<strong>💡 Ça sert à quoi ?</strong><br>Décomposer un nombre en facteurs premiers sert à <strong>simplifier des fractions</strong>, à calculer un <strong>PGCD</strong> ou un <strong>PPCM</strong> et à comprendre la « carte d'identité » d'un entier.<br>C'est aussi le principe qui protège les <strong>paiements en ligne</strong> : il est facile de multiplier deux grands nombres premiers, mais très long de retrouver les facteurs.
+</div>
         <p>Tout entier supérieur ou égal à 2 s'écrit comme un produit de nombres premiers, et cette écriture est unique (à l'ordre des facteurs près).</p>
         <div class="method-box">
             <strong>Méthode en colonne :</strong> On divise successivement le nombre par les nombres premiers dans l'ordre.
@@ -1066,7 +1092,8 @@
                 <p class="col-result">150 = 2 × 3 × 5 × 5<br><strong>= 2 × 3 × 5²</strong></p>
             </div>
             </div>
-            <figcaption>À gauche, le nombre qui reste à décomposer ; à droite, le plus petit nombre premier qui le divise. On s'arrête quand on arrive à <strong>1</strong>, puis on lit la colonne de droite. <br>👉 Remarque que le même nombre premier peut revenir plusieurs fois (2 deux fois pour 84 et 60, 5 deux fois pour 150) : on le regroupe avec un <strong>exposant</strong>.</figcaption>
+            <figcaption>À gauche, le nombre qui reste à décomposer ; à droite, le plus petit nombre premier qui le divise.<br>
+On s'arrête quand on arrive à <strong>1</strong>, puis on lit la colonne de droite. <br>👉 Remarque que le même nombre premier peut revenir plusieurs fois (2 deux fois pour 84 et 60, 5 deux fois pour 150) : on le regroupe avec un <strong>exposant</strong>.</figcaption>
         </figure>
         <div class="example-box">
 			<div style="max-width: 800px; margin: auto;">
@@ -1078,8 +1105,10 @@
             <ul class="step-list">
                 <li>Étape 1 : 84 est pair → on divise par 2 → 84 ÷ 2 = 42.</li>
                 <li>Étape 2 : 42 est pair → on divise par 2 → 42 ÷ 2 = 21.</li>
-                <li>Étape 3 : 21 n'est pas pair. La somme des chiffres 2+1=3 est multiple de 3 → on divise par 3 → 21 ÷ 3 = 7.</li>
-                <li>Étape 4 : 7 est un nombre premier → on divise par 7 → 7 ÷ 7 = 1. On s'arrête.</li>
+                <li>Étape 3 : 21 n'est pas pair.<br>
+La somme des chiffres 2+1=3 est multiple de 3 → on divise par 3 → 21 ÷ 3 = 7.</li>
+                <li>Étape 4 : 7 est un nombre premier → on divise par 7 → 7 ÷ 7 = 1.<br>
+On s'arrête.</li>
                 <li><strong>Résultat : 84 = 2 × 2 × 3 × 7 = 2² × 3 × 7.</strong></li>
             </ul>
             <br>
@@ -1089,7 +1118,8 @@
                 <li>Étape 1 : 60 est pair → 60 ÷ 2 = 30.</li>
                 <li>Étape 2 : 30 est pair → 30 ÷ 2 = 15.</li>
                 <li>Étape 3 : 15 n'est pas pair → 1+5=6 multiple de 3 → 15 ÷ 3 = 5.</li>
-                <li>Étape 4 : 5 est premier → 5 ÷ 5 = 1. Terminé.</li>
+                <li>Étape 4 : 5 est premier → 5 ÷ 5 = 1.<br>
+Terminé.</li>
                 <li><strong>Résultat : 60 = 2² × 3 × 5.</strong></li>
             </ul>
             <br>
@@ -1098,7 +1128,8 @@
                 <li>Étape 1 : 150 est pair → 150 ÷ 2 = 75.</li>
                 <li>Étape 2 : 75 n'est pas pair. 7+5=12, multiple de 3 → 75 ÷ 3 = 25.</li>
                 <li>Étape 3 : 25 n'est pas multiple de 3. 25 se termine par 5 → 25 ÷ 5 = 5.</li>
-                <li>Étape 4 : 5 est premier → 5 ÷ 5 = 1. Terminé.</li>
+                <li>Étape 4 : 5 est premier → 5 ÷ 5 = 1.<br>
+Terminé.</li>
                 <li><strong>Résultat : 150 = 2 × 3 × 5².</strong></li>
             </ul>
 			
@@ -1111,7 +1142,8 @@
 <h3>Application : simplifier une fraction grâce aux facteurs premiers</h3>
 
         <div class="definition-box">
-            <strong>Définition :</strong> Simplifier une fraction, c'est trouver une fraction <strong>égale</strong> dont le numérateur et le dénominateur sont plus petits, en divisant les deux par un même nombre. La méthode la plus fiable consiste à <strong>décomposer le numérateur et le dénominateur en facteurs premiers</strong>, puis à <strong>supprimer les facteurs communs</strong>.
+            <strong>Définition :</strong> Simplifier une fraction, c'est trouver une fraction <strong>égale</strong> dont le numérateur et le dénominateur sont plus petits, en divisant les deux par un même nombre.<br>
+La méthode la plus fiable consiste à <strong>décomposer le numérateur et le dénominateur en facteurs premiers</strong>, puis à <strong>supprimer les facteurs communs</strong>.
         </div>
 
         <div class="method-box">
@@ -1136,8 +1168,10 @@
         <div class="example-box">
             <strong>📌 Exemple détaillé : simplifier la fraction \(\dfrac{84}{126}\)</strong><br>
             <ul class="step-list">
-                <li>Étape 1 : décomposer 84 → 84 = 2 × 42 ; 42 = 2 × 21 ; 21 = 3 × 7. Donc <strong>84 = 2 × 2 × 3 × 7</strong>.</li>
-                <li>Étape 2 : décomposer 126 → 126 = 2 × 63 ; 63 = 3 × 21 ; 21 = 3 × 7. Donc <strong>126 = 2 × 3 × 3 × 7</strong>.</li>
+                <li>Étape 1 : décomposer 84 → 84 = 2 × 42 ; 42 = 2 × 21 ; 21 = 3 × 7.<br>
+Donc <strong>84 = 2 × 2 × 3 × 7</strong>.</li>
+                <li>Étape 2 : décomposer 126 → 126 = 2 × 63 ; 63 = 3 × 21 ; 21 = 3 × 7.<br>
+Donc <strong>126 = 2 × 3 × 3 × 7</strong>.</li>
                 <li>Étape 3 : écrire la fraction avec les décompositions : \(\dfrac{84}{126}\) = \(\dfrac{2 \times 2 \times 3 \times 7}{2 \times 3 \times 3 \times 7}\)</li>
                 <li>Étape 4 : supprimer les facteurs communs (2, 3 et 7) : \(\dfrac{84}{126}\) = \(\dfrac{\cancel{2} \times 2 \times \cancel{3} \times \cancel{7}}{\cancel{2} \times 3 \times \cancel{3} \times \cancel{7}}\)</li>
                 <li>Étape 5 : multiplier les facteurs restants : \(\dfrac{2}{3}\) → fraction irréductible.</li>
@@ -1146,8 +1180,10 @@
             <br>
             <strong>📌 Deuxième exemple : simplifier \(\dfrac{180}{240}\)</strong><br>
             <ul class="step-list">
-                <li>Étape 1 : décomposer 180 → 180 = 2 × 90 = 2 × 2 × 45 = 2 × 2 × 3 × 15. Donc <strong>180 = 2² × 3² × 5</strong>.</li>
-                <li>Étape 2 : décomposer 240 → 240 = 2 × 120 = 2 × 2 × 60 = 2 × 2 × 2 × 30 = 2 × 2 × 2 × 2 × 15. Donc <strong>240 = 2⁴ × 3 × 5</strong>.</li>
+                <li>Étape 1 : décomposer 180 → 180 = 2 × 90 = 2 × 2 × 45 = 2 × 2 × 3 × 15.<br>
+Donc <strong>180 = 2² × 3² × 5</strong>.</li>
+                <li>Étape 2 : décomposer 240 → 240 = 2 × 120 = 2 × 2 × 60 = 2 × 2 × 2 × 30 = 2 × 2 × 2 × 2 × 15.<br>
+Donc <strong>240 = 2⁴ × 3 × 5</strong>.</li>
                 <li>Étape 3 : écrire la fraction : \(\dfrac{180}{240}\) = \(\dfrac{2 \times 2 \times 3 \times 3 \times 5}{2 \times 2 \times 2 \times 2 \times 3 \times 5}\)</li>
                 <li>Étape 4 : supprimer les facteurs communs (2 × 2 × 3 × 5) : \(\dfrac{180}{240}\) = \(\dfrac{\cancel{2 \times 2} \times 3 \times \cancel{3} \times \cancel{5}}{\cancel{2 \times 2} \times 2 \times 2 \times \cancel{3} \times \cancel{5}}\) = \(\dfrac{3}{2 \times 2}\) = \(\dfrac{3}{4}\)</li>
                 <li><strong>Résultat : \(\dfrac{180}{240}\) = \(\dfrac{3}{4}\)</strong></li>
@@ -1186,14 +1222,18 @@
 <h2>5. Plus Grand Commun Diviseur (PGCD)</h2>
         <div class="definition-box">
             <strong>Définition :</strong> Le <strong>PGCD</strong> de deux entiers naturels non nuls \(a\) et \(b\) est le <strong>plus grand entier qui divise à la fois \(a\) et \(b\)</strong>. On le note PGCD(\(a\) ; \(b\)).<br>
-            <em>Exemple rapide :</em> diviseurs de 12 : 1, 2, 3, 4, 6, 12 ; diviseurs de 18 : 1, 2, 3, 6, 9, 18. Les diviseurs communs sont 1, 2, 3 et 6, donc PGCD(12 ; 18) = 6.<br>
+            <em>Exemple rapide :</em> diviseurs de 12 : 1, 2, 3, 4, 6, 12 ; diviseurs de 18 : 1, 2, 3, 6, 9, 18.<br>
+Les diviseurs communs sont 1, 2, 3 et 6, donc PGCD(12 ; 18) = 6.<br>
             Si PGCD(\(a\) ; \(b\)) = 1, on dit que \(a\) et \(b\) sont <strong>premiers entre eux</strong> (par exemple 21 et 10).
         </div>
-        <div style="margin:18px 0 10px"><strong>🟦 À toi de jouer :</strong> on veut recouvrir un rectangle avec des carrés identiques, sans reste. Le plus grand carré possible a pour côté le PGCD des deux dimensions. Essaie avec 12 et 18.</div>
+        <div style="margin:18px 0 10px"><strong>🟦 À toi de jouer :</strong> on veut recouvrir un rectangle avec des carrés identiques, sans reste.<br>
+Le plus grand carré possible a pour côté le PGCD des deux dimensions.<br>
+Essaie avec 12 et 18.</div>
 <div id="pgcd">
   <div class="top">
     <div><h2>🟦 Le plus grand carré : PGCD</h2>
-    <p class="sub">On veut recouvrir un rectangle avec des carrés identiques, sans aucun reste. Quel est le plus grand carré possible ?</p></div>
+    <p class="sub">On veut recouvrir un rectangle avec des carrés identiques, sans aucun reste.<br>
+Quel est le plus grand carré possible ?</p></div>
     <select id="pgcd-ex" aria-label="Exemples">
       <option value="">💡 Exemples à découvrir…</option>
       <option value="7,9">7 et 9 : aucun diviseur commun (sauf 1)</option>
@@ -1382,8 +1422,10 @@
         <div class="method-box">
             <strong>🚀 Aller plus loin : l'algorithme d'Euclide</strong><br>
             Sans décomposer, on enchaîne des divisions euclidiennes : le PGCD est le <strong>dernier reste non nul</strong>.<br>
-            Pour PGCD(84 ; 60) : 84 = 60 × 1 + 24 ; 60 = 24 × 2 + 12 ; 24 = 12 × 2 + 0. Le dernier reste non nul est 12, donc PGCD(84 ; 60) = 12 (même résultat qu'avec les facteurs premiers).<br>
-            <strong>Relation utile :</strong> PGCD(a ; b) × PPCM(a ; b) = a × b. Par exemple : 60 × 84 = 5 040, donc PPCM(60 ; 84) = 5 040 ÷ 12 = 420.
+            Pour PGCD(84 ; 60) : 84 = 60 × 1 + 24 ; 60 = 24 × 2 + 12 ; 24 = 12 × 2 + 0.<br>
+Le dernier reste non nul est 12, donc PGCD(84 ; 60) = 12 (même résultat qu'avec les facteurs premiers).<br>
+            <strong>Relation utile :</strong> PGCD(a ; b) × PPCM(a ; b) = a × b.<br>
+Par exemple : 60 × 84 = 5 040, donc PPCM(60 ; 84) = 5 040 ÷ 12 = 420.
         </div>
 
         <div class="warning-box">
@@ -1410,11 +1452,14 @@
             <strong>Définition :</strong> Le <strong>PPCM</strong> de deux entiers naturels non nuls \(a\) et \(b\) est le <strong>plus petit entier strictement positif qui est à la fois un multiple de \(a\) et un multiple de \(b\)</strong>. On le note PPCM(\(a\) ; \(b\)).<br>
             <em>Exemple rapide :</em> multiples de 6 : 6, 12, 18, <strong>24</strong>, 30… ; multiples de 8 : 8, 16, <strong>24</strong>, 32… Le premier multiple commun est 24, donc PPCM(6 ; 8) = 24.
         </div>
-        <div style="margin:18px 0 10px"><strong>⚙️ À toi de jouer :</strong> deux engrenages tournent en même temps. La dent colorée de chacun est son point de départ. Essaie avec 6 et 8 : tu retrouveras l'exemple ci-dessus.</div>
+        <div style="margin:18px 0 10px"><strong>⚙️ À toi de jouer :</strong> deux engrenages tournent en même temps.<br>
+La dent colorée de chacun est son point de départ.<br>
+Essaie avec 6 et 8 : tu retrouveras l'exemple ci-dessus.</div>
 <div id="ppmc">
   <div class="top">
     <div><h2>⚙️ Deux engrenages, un PPCM</h2>
-    <p class="sub">La dent colorée marque le point de départ de chaque engrenage. Après combien de tours se retrouvent-elles ?</p></div>
+    <p class="sub">La dent colorée marque le point de départ de chaque engrenage.<br>
+Après combien de tours se retrouvent-elles ?</p></div>
     <select id="ppmc-ex" aria-label="Exemples">
       <option value="">💡 Exemples à découvrir…</option>
       <option value="7,9">7 et 9 : premiers entre eux</option>
@@ -1690,7 +1735,8 @@
             <em>Exemple : Savoir quand deux bus se retrouveront ensemble à l'arrêt de départ s'ils ont des durées de trajets différentes.</em><br>
             <strong>📌 Étapes détaillées :</strong><br>
             <ul class="step-list">
-                <li>Étape 1 : Bus A fait un trajet toutes les 18 minutes. Bus B toutes les 24 minutes.</li>
+                <li>Étape 1 : Bus A fait un trajet toutes les 18 minutes.<br>
+Bus B toutes les 24 minutes.</li>
                 <li>Étape 2 : On cherche le PPCM(18 ; 24) car c'est le premier instant où les deux cycles coïncident.</li>
                 <li>Étape 3 : Décomposer 18 → \(18 = 2 × 3^2\)</li>
                 <li>Étape 4 : Décomposer 24 → \(24 = 2^3 × 3\)</li>
@@ -1699,7 +1745,9 @@
                 <li><strong>Conclusion : Les deux bus se retrouveront ensemble toutes les 72 minutes (1 h 12 min).</strong></li>
             </ul>
             <br>
-            <strong>Autre exemple concret détaillé :</strong> Dans une course à pied, Pierre fait un tour en 12 min et Paul en 16 min. Ils partent ensemble. Quand se retrouveront-ils ensemble sur la ligne de départ ?<br>
+            <strong>Autre exemple concret détaillé :</strong> Dans une course à pied, Pierre fait un tour en 12 min et Paul en 16 min.<br>
+Ils partent ensemble.<br>
+Quand se retrouveront-ils ensemble sur la ligne de départ ?<br>
             <ul class="step-list">
                 <li>Étape 1 : On cherche PPCM(12 ; 16) : 12 = 2² × 3 et 16 = 2⁴, donc PPCM = 2⁴ × 3 = 48.</li>
                 <li><strong>Conclusion : Ils se retrouveront ensemble toutes les 48 minutes.</strong></li>
@@ -1734,7 +1782,8 @@
         <div class="redaction-box">
             <strong>✍️ Modèles de rédaction (à recopier sur ta copie)</strong>
             <div class="copy-model">
-                <em>Division euclidienne dans un problème</em> — On répartit 200 élèves dans des bus de 45 places. Combien de bus faut-il ?<br>
+                <em>Division euclidienne dans un problème</em> — On répartit 200 élèves dans des bus de 45 places.<br>
+Combien de bus faut-il ?<br>
                 \( 45 \times 4 = 180 \) et \( 45 \times 5 = 225 \), donc \( 200 = 45 \times 4 + 20 \) avec \( 0 \le 20 &lt; 45 \).<br>
                 Il reste 20 élèves qui ne tiennent pas dans les 4 bus pleins.<br>
                 <strong>Donc il faut 5 bus.</strong>
@@ -1753,7 +1802,8 @@
                 <strong>Donc on peut faire 12 bouquets, chacun composé de 5 roses et de 7 iris.</strong>
             </div>
             <div class="copy-model">
-                <em>Utiliser le PPCM</em> — Deux bus partent ensemble ; l'un passe toutes les 18 min, l'autre toutes les 24 min. Quand repartent-ils ensemble ?<br>
+                <em>Utiliser le PPCM</em> — Deux bus partent ensemble ; l'un passe toutes les 18 min, l'autre toutes les 24 min.<br>
+Quand repartent-ils ensemble ?<br>
                 Il faut un multiple commun de 18 et 24 : on cherche leur PPCM.<br>
                 \( 18 = 2 \times 3^2 \) et \( 24 = 2^3 \times 3 \), donc \( \text{PPCM}(18\,;24) = 2^3 \times 3^2 = 72 \).<br>
                 <strong>Donc les deux bus repartent ensemble toutes les 72 minutes, soit 1 h 12 min.</strong>
@@ -1786,7 +1836,9 @@
 
         <div class="scoreboard" id="full-course-download-box" style="display:none;">
             <h3>🎉 Félicitations, tu as terminé tout le chapitre !</h3>
-            <div class="score-display">Tu as validé les 6 sections avec au moins 75% de réussite à chaque quiz. Télécharge ton certificat de réussite. Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
+            <div class="score-display">Tu as validé les 6 sections avec au moins 75% de réussite à chaque quiz.<br>
+Télécharge ton certificat de réussite.<br>
+Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
                 <button class="download-cert-btn" id="download-cours" onclick="downloadCoursCompletion()">🏆 Télécharger mon certificat du cours</button>
                 <a class="download-cert-btn" id="download-cours-complet-pdf" href="N1%20Nombres%20entiers%20cours%20complet.pdf" download="N1 Nombres entiers cours complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N1 Nombres entiers cours complet.pdf »</a>
@@ -1808,8 +1860,10 @@
     <div id="exercices" role="tabpanel" class="content-section">
         <h2>📚 Exercices d'entraînement</h2>
         <div class="copy-notice" role="note"><strong class="t">✍️ Travaille comme le jour de l'examen !</strong>
-            Avant de saisir tes réponses, <strong>rédige sur ton cahier toutes les étapes</strong> (divisions, décompositions en facteurs premiers, PGCD, PPCM, vérifications) puis termine par une <strong>phrase réponse</strong>. À la fin de chaque exercice, compare ta copie avec la <strong>solution complète</strong>.<br><strong>🔁 Tu as 3 essais par question :</strong> la correction détaillée, étape par étape, apparaît après le 3ᵉ essai (ou dès que tu réussis). La <strong>solution complète</strong> d'un exercice se débloque quand toutes ses questions sont terminées.<br>
-            <em>💡 Pour les décompositions, utilise les boutons × et x² (ou écris 2^3). Sépare les listes par des virgules.</em></div>
+            Avant de saisir tes réponses, <strong>rédige sur ton cahier toutes les étapes</strong> (divisions, décompositions en facteurs premiers, PGCD, PPCM, vérifications) puis termine par une <strong>phrase réponse</strong>. À la fin de chaque exercice, compare ta copie avec la <strong>solution complète</strong>.<br><strong>🔁 Tu as 3 essais par question :</strong> la correction détaillée, étape par étape, apparaît après le 3ᵉ essai (ou dès que tu réussis).<br>
+La <strong>solution complète</strong> d'un exercice se débloque quand toutes ses questions sont terminées.<br>
+            <em>💡 Pour les décompositions, utilise les boutons × et x² (ou écris 2^3).<br>
+Sépare les listes par des virgules.</em></div>
 
         <h3>I. QCM – Vocabulaire et méthodes</h3>
 
@@ -1948,7 +2002,8 @@
             </div>
         </div>
 
-<h3>II. Applications directes</h3>
+<h3>II.<br>
+Applications directes</h3>
 
         <div class="exercice-card-import">
             <div class="card-header">
@@ -1956,7 +2011,8 @@
                 <div class="badge-import">Facteurs premiers</div>
             </div>
             <div class="card-body">
-                <div class="question">Décomposer un nombre en produit de facteurs premiers, c'est l'écrire comme un produit de nombres premiers (2, 3, 5, 7, 11, …). Par exemple : 12 = 2² × 3.<br>Décompose les nombres <strong>120</strong> et <strong>450</strong> de cette façon.</div>
+                <div class="question">Décomposer un nombre en produit de facteurs premiers, c'est l'écrire comme un produit de nombres premiers (2, 3, 5, 7, 11, …).<br>
+Par exemple : 12 = 2² × 3.<br>Décompose les nombres <strong>120</strong> et <strong>450</strong> de cette façon.</div>
                 <div class="input-group"><label>120 =</label><input type="text" id="a1a" placeholder="ex : 2²×3×7" style="width: 220px;"><span class="exp-toolbar"><button type="button" class="exp-btn" onclick="insertAtCursor('a1a','×')">×</button><button type="button" class="exp-btn" onclick="insertAtCursor('a1a','²')">x²</button><button type="button" class="exp-btn" onclick="insertAtCursor('a1a','³')">x³</button><button type="button" class="exp-btn" onclick="insertAtCursor('a1a','⁴')">x⁴</button></span><button class="verify" id="btnA1a">✔️ Vérifier</button></div>
                 <div class="input-group"><label>450 =</label><input type="text" id="a1b" placeholder="ex : 2²×3×7" style="width: 220px;"><span class="exp-toolbar"><button type="button" class="exp-btn" onclick="insertAtCursor('a1b','×')">×</button><button type="button" class="exp-btn" onclick="insertAtCursor('a1b','²')">x²</button><button type="button" class="exp-btn" onclick="insertAtCursor('a1b','³')">x³</button><button type="button" class="exp-btn" onclick="insertAtCursor('a1b','⁴')">x⁴</button></span><button class="verify" id="btnA1b">✔️ Vérifier</button></div>
                 <div class="hint">ℹ️ Utilise les boutons × et x² pour écrire les produits et les exposants (tu peux aussi écrire 2^3).</div>
@@ -1976,7 +2032,8 @@
             </div>
         </div>
 
-        <h3>III. Problèmes concrets</h3>
+        <h3>III.<br>
+Problèmes concrets</h3>
 
         <div class="exercice-card-import">
             <div class="card-header">
@@ -2006,7 +2063,8 @@
             </div>
         </div>
 
-        <h3>IV. Exercices supplémentaires</h3>
+        <h3>IV.<br>
+Exercices supplémentaires</h3>
         
         <div class="exercice-card-import">
             <div class="card-header">
@@ -2014,7 +2072,8 @@
                 <div class="badge-import">Division euclidienne</div>
             </div>
             <div class="card-body">
-                <div class="question">Dans une division euclidienne, on note a le dividende, b le diviseur, q le quotient et r le reste. On a toujours : <strong>a = b × q + r</strong> avec <strong>0 ≤ r &lt; b</strong> (le reste est strictement plus petit que le diviseur).<br>Ici, le quotient est <strong>q = 24</strong> et le diviseur est <strong>b = 9</strong>.</div>
+                <div class="question">Dans une division euclidienne, on note a le dividende, b le diviseur, q le quotient et r le reste.<br>
+On a toujours : <strong>a = b × q + r</strong> avec <strong>0 ≤ r &lt; b</strong> (le reste est strictement plus petit que le diviseur).<br>Ici, le quotient est <strong>q = 24</strong> et le diviseur est <strong>b = 9</strong>.</div>
                 <div class="subquestion">1) Quels sont tous les restes possibles ?</div>
                 <div class="input-group">
                     <label>Restes possibles :</label>
@@ -2037,7 +2096,8 @@
                 <div class="badge-import">Critères / division euclidienne</div>
             </div>
             <div class="card-body">
-                <div class="question">Un nombre entier de 4 chiffres s'écrit <strong>607*</strong>, où * désigne le chiffre des unités (un chiffre de 0 à 9 que l'on ne connaît pas). Ce nombre est divisible <strong>à la fois par 2 et par 3</strong>.<br><em>Rappels : un nombre est divisible par 2 s'il est pair ; il est divisible par 3 si la somme de ses chiffres est un multiple de 3.</em><br>Quels sont tous les nombres possibles ?</div>
+                <div class="question">Un nombre entier de 4 chiffres s'écrit <strong>607*</strong>, où * désigne le chiffre des unités (un chiffre de 0 à 9 que l'on ne connaît pas).<br>
+Ce nombre est divisible <strong>à la fois par 2 et par 3</strong>.<br><em>Rappels : un nombre est divisible par 2 s'il est pair ; il est divisible par 3 si la somme de ses chiffres est un multiple de 3.</em><br>Quels sont tous les nombres possibles ?</div>
                 <div class="input-group">
                     <label>Nombres possibles :</label>
                     <input type="text" id="ex2" placeholder="Séparez par des virgules" style="width: 300px;">
@@ -2088,7 +2148,8 @@
                 <div class="badge-import">Diviseurs & PGCD</div>
             </div>
             <div class="card-body">
-                <div class="question">Un centre sportif accueille <strong>120 adolescents</strong>. L'animateur veut les répartir en groupes ayant <strong>tous le même effectif</strong>, sans qu'aucun adolescent ne soit laissé de côté. L'effectif de chaque groupe doit être <strong>strictement compris entre 15 et 30</strong> (ni 15, ni 30).</div>
+                <div class="question">Un centre sportif accueille <strong>120 adolescents</strong>. L'animateur veut les répartir en groupes ayant <strong>tous le même effectif</strong>, sans qu'aucun adolescent ne soit laissé de côté.<br>
+L'effectif de chaque groupe doit être <strong>strictement compris entre 15 et 30</strong> (ni 15, ni 30).</div>
                 <div class="subquestion">1) Liste des diviseurs de 120.</div>
                 <div class="input-group"><label>Diviseurs 120 :</label><input type="text" id="ex5a" placeholder="Séparez par des virgules" style="width: 360px;"><button class="verify" id="btn5a">Vérifier</button></div>
                 <div class="subquestion">2) Quelles répartitions sont possibles ? Pour chacune, indique le nombre de groupes et l'effectif de chaque groupe.</div>
@@ -2150,7 +2211,8 @@
 
                 <h3>V. 🎲 Variantes à nombres aléatoires (entraînement libre)</h3>
         <div class="copy-notice" role="note"><strong class="t">🎲 Les nombres changent à chaque fois !</strong>
-            Ces variantes ne peuvent pas être apprises par cœur : seule la <strong>méthode</strong> compte. Elles ne comptent pas pour le certificat, mais alimentent ton <strong>tableau de bord de maîtrise</strong>. Tu as <strong>3 essais</strong> par variante, puis la correction détaillée apparaît (ou dès que tu réussis).
+            Ces variantes ne peuvent pas être apprises par cœur : seule la <strong>méthode</strong> compte.<br>
+Elles ne comptent pas pour le certificat, mais alimentent ton <strong>tableau de bord de maîtrise</strong>. Tu as <strong>3 essais</strong> par variante, puis la correction détaillée apparaît (ou dès que tu réussis).
             <div style="margin-top:10px;"><button type="button" class="auto-btn secondary" onclick="renewAllVariants()">🔄 Renouveler toutes les variantes</button></div></div>
         <div id="variants-zone"></div>
 
@@ -2163,7 +2225,8 @@
 
         <div class="scoreboard" id="pdf-box-interactifs" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu as bien maîtrisé ces exercices. Continue avec les exercices type Brevet !</div>
+            <div class="score-display">Tu as bien maîtrisé ces exercices.<br>
+Continue avec les exercices type Brevet !</div>
         </div>
     </div>
 
@@ -2172,7 +2235,8 @@
             <i class="fas fa-graduation-cap"></i> Entraînement au Brevet des Collèges
         </div>
         <h2>📝 Exercices Type Brevet</h2>
-        <p style="margin-bottom: 20px;">Ces exercices sont inspirés d'annales du Diplôme National du Brevet. Ils mobilisent les notions de PGCD, PPCM, division euclidienne et nombres premiers.</p>
+        <p style="margin-bottom: 20px;">Ces exercices sont inspirés d'annales du Diplôme National du Brevet.<br>
+Ils mobilisent les notions de PGCD, PPCM, division euclidienne et nombres premiers.</p>
         <div class="copy-notice" role="note"><strong class="t">✍️ Travaille comme le jour de l'examen !</strong>
             Rédige toutes les étapes sur ton cahier, justifie tes calculs et termine par une <strong>phrase réponse</strong>. Compare ensuite avec la <strong>solution complète</strong>.<br><strong>🔁 Tu as 3 essais par question :</strong> la correction détaillée, étape par étape, apparaît après le 3ᵉ essai (ou dès que tu réussis).</div>
 
@@ -2203,7 +2267,8 @@
                 <div class="badge-brevet">Type Brevet (inspiré d'annales)</div>
             </div>
             <div class="card-body">
-                <div class="question">Une salle rectangulaire mesure <strong>270 cm de longueur</strong> et <strong>210 cm de largeur</strong>. On veut recouvrir entièrement son sol avec des carreaux <strong>carrés identiques</strong>, posés <strong>sans découpe</strong> (il doit y avoir un nombre entier de carreaux dans la longueur et dans la largeur). On cherche à utiliser les <strong>plus grands carreaux possibles</strong>.</div>
+                <div class="question">Une salle rectangulaire mesure <strong>270 cm de longueur</strong> et <strong>210 cm de largeur</strong>. On veut recouvrir entièrement son sol avec des carreaux <strong>carrés identiques</strong>, posés <strong>sans découpe</strong> (il doit y avoir un nombre entier de carreaux dans la longueur et dans la largeur).<br>
+On cherche à utiliser les <strong>plus grands carreaux possibles</strong>.</div>
                 <div class="subquestion">1) Quelle est la longueur du côté d'un carreau (en cm) ?</div>
                 <div class="input-group"><label>Côté du carreau (en cm) :</label><input type="text" id="brevet2a" placeholder="" style="width: 120px;"><button class="verify" id="btnBrevet2a">🎯 Vérifier</button></div>
                 <div class="subquestion">2) Combien de carreaux faut-il pour carreler toute la salle ?</div>
@@ -2284,7 +2349,8 @@
                 <div class="badge-brevet">Brevet (inspiré)</div>
             </div>
             <div class="card-body">
-                <div class="question">Dans un laboratoire A, pour tester le vaccin contre la grippe, on a injecté la même souche de virus à <strong>5 groupes comportant 29 souris chacun</strong>. <strong>3</strong> de ces groupes avaient été préalablement vaccinés. Quelques jours plus tard, on remarque que :<br>— Dans les 3 groupes de souris vaccinées, aucune souris n'est malade ;<br>— Dans chacun des groupes de souris non vaccinées, <strong>23 souris</strong> ont développé la maladie.</div>
+                <div class="question">Dans un laboratoire A, pour tester le vaccin contre la grippe, on a injecté la même souche de virus à <strong>5 groupes comportant 29 souris chacun</strong>. <strong>3</strong> de ces groupes avaient été préalablement vaccinés.<br>
+Quelques jours plus tard, on remarque que :<br>— Dans les 3 groupes de souris vaccinées, aucune souris n'est malade ;<br>— Dans chacun des groupes de souris non vaccinées, <strong>23 souris</strong> ont développé la maladie.</div>
                 <div class="subquestion">1) <strong>Étude du laboratoire A.</strong> (a) En détaillant les calculs, montrer que la proportion de souris malades lors de ce test est \( \dfrac{46}{145} \) <em>(détaille le calcul sur ta copie, puis tape la fraction obtenue)</em>. (b) Justifier, sans utiliser la calculatrice, pourquoi on ne peut pas simplifier cette fraction.<br><em>Donnée utile : le début de la liste ordonnée des nombres premiers est : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.</em></div>
                 <div class="input-group"><label>Vérification (taper la fraction) :</label><span class="fraction-input"><input type="number" id="pdfEx3a_num" placeholder="num"><span class="fraction-bar"></span><input type="number" id="pdfEx3a_den" placeholder="dén"></span><button class="verify" id="btnPdfEx3a">Vérifier</button></div>
                 <div class="question">Dans un laboratoire B, on informe que \( \dfrac{140}{870} \) des souris ont été malades.</div>
@@ -2307,7 +2373,8 @@
                 <div class="input-group"><label>69 =</label><input type="text" id="pdfEx4a" placeholder="" style="width: 150px;"><span class="exp-toolbar"><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4a','×')">×</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4a','²')">x²</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4a','³')">x³</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4a','⁴')">x⁴</button></span><button class="verify" id="pdfEx4aBtn">Vérifier</button></div>
                 <div class="input-group"><label>1150 =</label><input type="text" id="pdfEx4b" placeholder="" style="width: 180px;"><span class="exp-toolbar"><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4b','×')">×</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4b','²')">x²</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4b','³')">x³</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4b','⁴')">x⁴</button></span><button class="verify" id="pdfEx4bBtn">Vérifier</button></div>
                 <div class="input-group"><label>4140 =</label><input type="text" id="pdfEx4c" placeholder="" style="width: 200px;"><span class="exp-toolbar"><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4c','×')">×</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4c','²')">x²</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4c','³')">x³</button><button type="button" class="exp-btn" onclick="insertAtCursor('pdfEx4c','⁴')">x⁴</button></span><button class="verify" id="pdfEx4cBtn">Vérifier</button></div>
-                <div class="subquestion">2) Le capitaine partage équitablement tout le trésor entre ses marins. Combien y a-t-il de marins sachant que toutes les pièces, perles et diamants ont été distribués ?</div>
+                <div class="subquestion">2) Le capitaine partage équitablement tout le trésor entre ses marins.<br>
+Combien y a-t-il de marins sachant que toutes les pièces, perles et diamants ont été distribués ?</div>
                 <div class="input-group"><label>Nombre de marins :</label><input type="text" id="pdfEx4d" placeholder="" style="width: 80px;"><button class="verify" id="pdfEx4dBtn">Vérifier</button></div>
                 <div id="solPdfEx4" class="solution"></div>
             </div>
@@ -2342,8 +2409,10 @@
                 <div class="question">Un entraîneur de sport prépare deux circuits d'entraînement contenant plusieurs exercices de cardio et de renforcement musculaire :
                     <ul>
                         <li>un circuit commence à l'exercice 1 et se termine en revenant à l'exercice 1 ;</li>
-                        <li>le <strong>circuit 1</strong> contient <strong>cinq</strong> exercices. Chaque exercice dure <strong>40 secondes</strong> et doit être suivi de <strong>16 secondes</strong> de repos permettant de se rendre à l'exercice suivant ;</li>
-                        <li>le <strong>circuit 2</strong> contient <strong>dix</strong> exercices. Chaque exercice dure <strong>30 secondes</strong> et doit être suivi de <strong>5 secondes</strong> de repos permettant de se rendre à l'exercice suivant.</li>
+                        <li>le <strong>circuit 1</strong> contient <strong>cinq</strong> exercices.<br>
+Chaque exercice dure <strong>40 secondes</strong> et doit être suivi de <strong>16 secondes</strong> de repos permettant de se rendre à l'exercice suivant ;</li>
+                        <li>le <strong>circuit 2</strong> contient <strong>dix</strong> exercices.<br>
+Chaque exercice dure <strong>30 secondes</strong> et doit être suivi de <strong>5 secondes</strong> de repos permettant de se rendre à l'exercice suivant.</li>
                     </ul>
                 </div>
                 <figure class="exercise-figure">
@@ -2356,8 +2425,10 @@
                 <div class="subquestion">2) Donner la décomposition en produit de facteurs premiers de 280 et de 350.</div>
                 <div class="input-group"><label>280 =</label><input type="text" id="circ2a" placeholder="" style="width: 150px;"><span class="exp-toolbar"><button type="button" class="exp-btn" onclick="insertAtCursor('circ2a','×')">×</button><button type="button" class="exp-btn" onclick="insertAtCursor('circ2a','²')">x²</button><button type="button" class="exp-btn" onclick="insertAtCursor('circ2a','³')">x³</button></span><button class="verify" id="circ2aBtn">Vérifier</button></div>
                 <div class="input-group"><label>350 =</label><input type="text" id="circ2b" placeholder="" style="width: 150px;"><span class="exp-toolbar"><button type="button" class="exp-btn" onclick="insertAtCursor('circ2b','×')">×</button><button type="button" class="exp-btn" onclick="insertAtCursor('circ2b','²')">x²</button><button type="button" class="exp-btn" onclick="insertAtCursor('circ2b','³')">x³</button></span><button class="verify" id="circ2bBtn">Vérifier</button></div>
-                <div class="subquestion">3) Une séance d'entraînement est constituée de plusieurs tours du même circuit. Au coup de sifflet de l'entraîneur, Camille commence une séance sur le circuit 1 et Dominique sur le circuit 2.<br>
-                    a) Lorsque 2 800 secondes se sont écoulées, Camille se trouve de nouveau au départ du circuit 1. Combien de tours a-t-elle effectués ? Où se trouve Dominique sur le circuit 2 à ce moment-là ?</div>
+                <div class="subquestion">3) Une séance d'entraînement est constituée de plusieurs tours du même circuit.<br>
+Au coup de sifflet de l'entraîneur, Camille commence une séance sur le circuit 1 et Dominique sur le circuit 2.<br>
+                    a) Lorsque 2 800 secondes se sont écoulées, Camille se trouve de nouveau au départ du circuit 1.<br>
+Combien de tours a-t-elle effectués ? Où se trouve Dominique sur le circuit 2 à ce moment-là ?</div>
                 <div class="input-group"><label>Nombre de tours de Camille :</label><input type="text" id="circ3a" placeholder="" style="width: 80px;"><button class="verify" id="circ3aBtn">Vérifier</button></div>
                 <div class="input-group"><label>Position de Dominique :</label><input type="text" id="circ3b" placeholder="Ex : à l'exercice 5…" style="width: 220px;"><button class="verify" id="circ3bBtn">Vérifier</button></div>
                 <div class="subquestion">b) Après le coup de sifflet, combien de temps faut-il à Camille et Dominique pour se retrouver, <strong>en même temps</strong>, pour la première fois au départ de leur circuit ? Exprimer cette durée en minutes et secondes.</div>
@@ -2376,7 +2447,8 @@
 
         <div class="scoreboard" id="pdf-box-brevet" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu es bien préparé(e) pour le Brevet. Continue à t'entraîner régulièrement !</div>
+            <div class="score-display">Tu es bien préparé(e) pour le Brevet.<br>
+Continue à t'entraîner régulièrement !</div>
         </div>
     </div>
 
@@ -4625,5 +4697,90 @@
 </script>
 
 <button class="to-top" id="to-top" aria-label="Retour en haut de la page" title="Retour en haut">↑</button>
+
+<script id="harmonize-widgets">
+(function(){
+"use strict";
+const tn=n=>String(Math.round(n*1000)/1000).replace('.','{,}');
+const fm=n=>String(Math.round(n*1000)/1000).replace('.',',').replace('-','\u2212');
+const P=n=>n<0?'('+tn(n)+')':tn(n);
+const PS=n=>n<0?'(-'+tn(-n)+')':'(+'+tn(n)+')';
+const M=t=>'\\('+t+'\\)';
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}return d===1?String(n):(n<0?'-':'')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}'};
+const rdc=(n,d)=>{const g=gcd(n,d)||1;return [n/g,d/g]};
+let Q=Promise.resolve();
+const TS=el=>{ if(!(window.MathJax&&MathJax.typesetPromise)) return;
+  Q=Q.then(()=>MathJax.startup&&MathJax.startup.promise).then(()=>MathJax.typesetPromise([el])).catch(()=>{}); };
+function RW(sec,id,title,ctl,render){
+  const S=document.querySelector('#section-'+sec+' .section-inner'); if(!S||document.getElementById(id)) return;
+  const el=document.createElement('div'); el.className='rw'; el.id=id;
+  el.innerHTML='<div class="rw-title">'+title+'</div><div class="rw-ctl">'+ctl.map(c=>'<label>'+c.l+' <input id="'+id+'-'+c.k+'" type="'+(c.t||'range')+'" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.v+'">'+(c.t==='number'?'':' <output id="'+id+'-'+c.k+'v"></output>')+'</label>').join('')+'</div><div class="rw-txt" role="status" aria-live="polite"></div>';
+  const ex=S.querySelector('.example-box'); if(ex) ex.insertAdjacentElement('afterend',el); else S.appendChild(el);
+  const upd=()=>{ const v={};
+    ctl.forEach(c=>{ const i=el.querySelector('#'+id+'-'+c.k); let x=parseFloat(String(i.value).replace(',','.'));
+      if(isNaN(x)) x=c.v; x=Math.min(c.max,Math.max(c.min,x)); if(c.t==='number') x=Math.round(x); v[c.k]=x;
+      const o=el.querySelector('#'+id+'-'+c.k+'v'); if(o) o.textContent=fm(x); });
+    const t=el.querySelector('.rw-txt'); t.innerHTML=render(v); TS(t); };
+  el.querySelectorAll('input').forEach(i=>i.addEventListener('input',upd)); upd();
+}
+const row=(ok,t)=>'<div>'+(ok?'\u2705 ':'\u274c ')+t+'</div>';
+
+RW(1,'rw-div','🔎 À toi de jouer : teste un nombre avec les critères de divisibilité',[{k:'n',l:'Nombre',t:'number',min:1,max:999999,v:1638}],v=>{
+  const N=v.n, s=String(N), d=s.split('').map(Number), S=d.reduce((a,b)=>a+b,0), u=N%10, l2=N%100;
+  const sp=N.toLocaleString('fr-FR');
+  return '<div><strong>'+sp+'</strong> : chiffre des unités '+u+' ; deux derniers chiffres '+(l2<10&&N>=10?'0'+l2:l2)+' ; somme des chiffres '+d.join(' + ')+' = '+S+'.</div>'
+   +row(u%2===0,'<strong>2</strong> : le chiffre des unités est '+u+(u%2===0?' (pair), donc divisible par 2.':' (impair), donc non divisible par 2.'))
+   +row(S%3===0,'<strong>3</strong> : la somme des chiffres '+S+(S%3===0?' est':' n\u2019est pas')+' un multiple de 3.')
+   +row(l2%4===0,'<strong>4</strong> : '+l2+(l2%4===0?' est':' n\u2019est pas')+' un multiple de 4.')
+   +row(u===0||u===5,'<strong>5</strong> : le chiffre des unités '+(u===0||u===5?'est':'n\u2019est pas')+' 0 ou 5.')
+   +row(S%9===0,'<strong>9</strong> : la somme des chiffres '+S+(S%9===0?' est':' n\u2019est pas')+' un multiple de 9.')
+   +row(u===0,'<strong>10</strong> : le chiffre des unités '+(u===0?'est':'n\u2019est pas')+' 0.');
+});
+RW(2,'rw-eucl','🍬 À toi de jouer : partage a objets en groupes de b',[{k:'a',l:'Dividende a',min:0,max:200,v:47},{k:'b',l:'Diviseur b',min:1,max:20,v:5}],v=>{
+  const a=v.a,b=v.b,q=Math.floor(a/b),r=a%b; let dots='';
+  if(a<=60){ const g='<span style="display:inline-block;border:2px solid #4361ee;border-radius:8px;padding:1px 6px;margin:3px;background:#fff;color:#4361ee">'+'●'.repeat(b)+'</span>';
+    dots='<div style="margin-top:6px">'+g.repeat(q)+(r?'<span style="display:inline-block;border:2px dashed #e8590c;border-radius:8px;padding:1px 6px;margin:3px;background:#fff;color:#e8590c">'+'●'.repeat(r)+'</span>':'')+'</div>'; }
+  return '<div>'+M(a+'='+b+'\\times '+q+'+'+r+'\\quad\\text{avec}\\quad 0\\le '+r+'<'+b)+'</div>'
+   +'<div>Quotient <strong>q = '+q+'</strong> (groupes complets de '+b+') ; reste <strong>r = '+r+'</strong>.</div>'+dots
+   +'<div>'+(r===0?'Le reste est nul : '+a+' est un <strong>multiple</strong> de '+b+'.':'Le reste '+r+' est strictement inférieur à '+b+' : on ne peut pas former un groupe de plus.')+'</div>';
+});
+RW(4,'rw-dec','🧩 À toi de jouer : décompose un nombre en facteurs premiers',[{k:'n',l:'Nombre',t:'number',min:2,max:9999,v:84}],v=>{
+  let m=v.n,p=2,lines=[],fac=[];
+  while(m>1){ if(p*p>m){lines.push(m+' ÷ '+m+' = 1');fac.push(m);m=1;break} while(m%p===0){lines.push(m+' ÷ '+p+' = '+(m/p));fac.push(p);m/=p} p++; }
+  const cnt={}; fac.forEach(f=>cnt[f]=(cnt[f]||0)+1);
+  const prod=Object.keys(cnt).map(k=>cnt[k]>1?k+'^{'+cnt[k]+'}':k).join('\\times ');
+  const prime=(fac.length===1);
+  return '<div>'+lines.join(' ; ')+'.</div><div>'+(prime?'<strong>'+v.n+'</strong> n\u2019a pas d\u2019autre diviseur que 1 et lui-même : c\u2019est un <strong>nombre premier</strong>.':'Donc '+M(v.n+'='+prod)+'.')+'</div>';
+});
+})();
+</script>
+<script id="harmonize-nl">
+(function(){
+  const RE=/([^\s.:;\u2026][.!?])[ \t\n\u00a0]+(?=[A-Z\u00c9\u00c8\u00c0\u00c2\u00ce\u00d4\u00db\u00ab])/g;
+  const SKIP='script,style,mjx-container,input,textarea,button,label,option,select,.score-display,.copy-notice,.fs-status,.recap-table,.progress-step,#cert-modal,.no-nl,.download-cert-btn';
+  const ABBR=/(?:^|[\s(])(?:M|Mme|Mlle|Dr|Pr|St|Ste|env|etc|cf|fig|art|av|apr)\.$/;
+  function fixNode(n){
+    const t=n.nodeValue; if(!/[.!?][ \t\n\u00a0]/.test(t)) return;
+    const parts=[]; let last=0, m; RE.lastIndex=0;
+    while((m=RE.exec(t))){ const pre=t.slice(0,m.index+m[1].length);
+      if(/^\s*\d+\.$/.test(pre)) continue; if(ABBR.test(pre)||/(?:^|\s)[A-Z]\.$/.test(pre)) continue;
+      parts.push(t.slice(last,m.index+m[1].length)); last=m.index+m[0].length; }
+    if(!parts.length) return; parts.push(t.slice(last));
+    const f=document.createDocumentFragment();
+    parts.forEach((p,i)=>{ if(i) f.appendChild(document.createElement('br')); f.appendChild(document.createTextNode(p)); });
+    n.parentNode.replaceChild(f,n);
+  }
+  function run(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return(!p||p.closest(SKIP))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+    const L=[]; let n; while((n=w.nextNode())) L.push(n); L.forEach(fixNode);
+  }
+  let pend=new Set(), sched=false, busy=false;
+  const obs=new MutationObserver(ms=>{ if(busy) return; ms.forEach(m=>m.addedNodes.forEach(a=>{ if(a.nodeType===1) pend.add(a); else if(a.nodeType===3&&a.parentElement) pend.add(a.parentElement); }));
+    if(!sched&&pend.size){ sched=true; requestAnimationFrame(()=>{ sched=false; busy=true; try{ pend.forEach(e=>{ if(e.isConnected) run(e); }); }finally{ pend=new Set(); busy=false; } }); } });
+  run(document.body); obs.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

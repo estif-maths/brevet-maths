@@ -10,15 +10,6 @@
  <script data-goatcounter="https://estifmaths.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMCTN4CZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
- <script data-goatcounter="https://estifmaths.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapitre 3 : Fractions - Maths 3ème</title>
@@ -733,6 +724,7 @@
         .course-section table.recap-table td, .course-section table.recap-table th { padding: 14px 12px; line-height: 1.9; }
         .course-section .formula-line { text-align: center; font-size: 1.15rem; margin: 12px 0; padding: 10px 8px; background: rgba(255,255,255,0.75); border-radius: 10px; overflow-x: auto; line-height: 2.2; }
 </style>
+<style id="rw-auto2">.rw-ctl input[type=number] { width: 120px; padding: 5px 8px; border: 2px solid #c9d3ff; border-radius: 8px; font: inherit; } .rw-txt > div { margin: 3px 0; }</style>
 </head>
 <body>
 <a class="skip-link" href="#cours">Aller au contenu</a>
@@ -791,7 +783,8 @@
         </div>
 
         <div class="utilite-box" id="cours-completion-box">
-            <strong>🏆 Un certificat t'attend !</strong> Termine les 7 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page. Réussir ces quiz débloque aussi les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent ensuite dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
+            <strong>🏆 Un certificat t'attend !</strong> Termine les 7 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page.<br>
+Réussir ces quiz débloque aussi les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent ensuite dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
         </div>
 
 <div class="course-section" id="section-1" data-section="1">
@@ -1182,7 +1175,9 @@ Chaque fraction se calcule comme si elle était entre parenthèses : le trait de
 
         <div class="scoreboard" id="full-course-download-box" style="display:none;">
             <h3>🎉 Félicitations, tu as terminé tout le chapitre !</h3>
-            <div class="score-display">Tu as validé les 7 sections avec au moins 75% de réussite à chaque quiz. Télécharge ton certificat de réussite. Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
+            <div class="score-display">Tu as validé les 7 sections avec au moins 75% de réussite à chaque quiz.<br>
+Télécharge ton certificat de réussite.<br>
+Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
                 <button class="download-cert-btn" id="download-cours" onclick="downloadCoursCompletion()">🏆 Télécharger mon certificat du cours</button>
                 <a class="download-cert-btn" id="download-cours-complet-pdf" href="N3%20Fractions%20cours%20complet.pdf" download="N3 Fractions cours complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N3 Fractions cours complet.pdf »</a>
@@ -3307,5 +3302,88 @@ const quizGenerators = {
 </script>
 
 <button class="to-top" id="to-top" aria-label="Retour en haut de la page" title="Retour en haut">↑</button>
+
+<script id="harmonize-widgets">
+(function(){
+"use strict";
+const tn=n=>String(Math.round(n*1000)/1000).replace('.','{,}');
+const fm=n=>String(Math.round(n*1000)/1000).replace('.',',').replace('-','\u2212');
+const P=n=>n<0?'('+tn(n)+')':tn(n);
+const PS=n=>n<0?'(-'+tn(-n)+')':'(+'+tn(n)+')';
+const M=t=>'\\('+t+'\\)';
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}return d===1?String(n):(n<0?'-':'')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}'};
+const rdc=(n,d)=>{const g=gcd(n,d)||1;return [n/g,d/g]};
+let Q=Promise.resolve();
+const TS=el=>{ if(!(window.MathJax&&MathJax.typesetPromise)) return;
+  Q=Q.then(()=>MathJax.startup&&MathJax.startup.promise).then(()=>MathJax.typesetPromise([el])).catch(()=>{}); };
+function RW(sec,id,title,ctl,render){
+  const S=document.querySelector('#section-'+sec+' .section-inner'); if(!S||document.getElementById(id)) return;
+  const el=document.createElement('div'); el.className='rw'; el.id=id;
+  el.innerHTML='<div class="rw-title">'+title+'</div><div class="rw-ctl">'+ctl.map(c=>'<label>'+c.l+' <input id="'+id+'-'+c.k+'" type="'+(c.t||'range')+'" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.v+'">'+(c.t==='number'?'':' <output id="'+id+'-'+c.k+'v"></output>')+'</label>').join('')+'</div><div class="rw-txt" role="status" aria-live="polite"></div>';
+  const ex=S.querySelector('.example-box'); if(ex) ex.insertAdjacentElement('afterend',el); else S.appendChild(el);
+  const upd=()=>{ const v={};
+    ctl.forEach(c=>{ const i=el.querySelector('#'+id+'-'+c.k); let x=parseFloat(String(i.value).replace(',','.'));
+      if(isNaN(x)) x=c.v; x=Math.min(c.max,Math.max(c.min,x)); if(c.t==='number') x=Math.round(x); v[c.k]=x;
+      const o=el.querySelector('#'+id+'-'+c.k+'v'); if(o) o.textContent=fm(x); });
+    const t=el.querySelector('.rw-txt'); t.innerHTML=render(v); TS(t); };
+  el.querySelectorAll('input').forEach(i=>i.addEventListener('input',upd)); upd();
+}
+const row=(ok,t)=>'<div>'+(ok?'\u2705 ':'\u274c ')+t+'</div>';
+
+const dec=x=>String(Math.round(x*1000)/1000).replace('.','{,}');
+RW(3,'rw-cmp3','⚖️ À toi de jouer : compare deux fractions',[{k:'n1',l:'Numérateur 1',min:1,max:12,v:3},{k:'d1',l:'Dénominateur 1',min:2,max:12,v:4},{k:'n2',l:'Numérateur 2',min:1,max:12,v:5},{k:'d2',l:'Dénominateur 2',min:2,max:12,v:6}],v=>{
+  const L=lcm(v.d1,v.d2),a=v.n1*L/v.d1,b=v.n2*L/v.d2,s=a<b?'<':a>b?'>':'=';
+  return '<div>Dénominateur commun : '+M(L)+'.</div>'
+   +'<div>'+M(fr(v.n1,v.d1)+'='+fr(a,L)+'\\qquad\\text{et}\\qquad'+fr(v.n2,v.d2)+'='+fr(b,L))+'</div>'
+   +'<div>On compare les numérateurs '+a+' et '+b+' : '+M(fr(v.n1,v.d1)+' '+s+' '+fr(v.n2,v.d2))+'.</div>'
+   +'<div>Contrôle en décimaux : '+M(dec(v.n1/v.d1)+'\\ldots \\text{ et } '+dec(v.n2/v.d2)+'\\ldots')+'.</div>';
+});
+RW(5,'rw-mul3','✖️ À toi de jouer : multiplie deux fractions',[{k:'n1',l:'Numérateur 1',min:1,max:12,v:4},{k:'d1',l:'Dénominateur 1',min:2,max:12,v:9},{k:'n2',l:'Numérateur 2',min:1,max:12,v:3},{k:'d2',l:'Dénominateur 2',min:2,max:12,v:8}],v=>{
+  const n=v.n1*v.n2,d=v.d1*v.d2,[rn,rd]=rdc(n,d),g=gcd(n,d);
+  return '<div>'+M(fr(v.n1,v.d1)+'\\times'+fr(v.n2,v.d2)+'='+fr(n,d)+(g>1?'='+fr(rn,rd):''))+'</div>'
+   +'<div>'+(g>1?'On simplifie par le PGCD '+g+' : la fraction irréductible est '+M(fr(rn,rd))+'.':'La fraction est déjà <strong>irréductible</strong>.')+'</div>'
+   +(gcd(v.n1,v.d2)>1||gcd(v.n2,v.d1)>1?'<div>💡 On peut aussi <strong>simplifier avant de multiplier</strong> (en croix) : les calculs sont plus petits.</div>':'');
+});
+RW(6,'rw-div3','➗ À toi de jouer : divise par une fraction',[{k:'n1',l:'Numérateur 1',min:1,max:12,v:3},{k:'d1',l:'Dénominateur 1',min:2,max:12,v:4},{k:'n2',l:'Numérateur 2',min:1,max:12,v:5},{k:'d2',l:'Dénominateur 2',min:2,max:12,v:7}],v=>{
+  const n=v.n1*v.d2,d=v.d1*v.n2,[rn,rd]=rdc(n,d);
+  return '<div>Diviser par '+M(fr(v.n2,v.d2))+' revient à multiplier par son <strong>inverse</strong> '+M(fr(v.d2,v.n2))+'.</div>'
+   +'<div>'+M(fr(v.n1,v.d1)+'\\div'+fr(v.n2,v.d2)+'='+fr(v.n1,v.d1)+'\\times'+fr(v.d2,v.n2)+'='+fr(n,d)+(gcd(n,d)>1?'='+fr(rn,rd):''))+'</div>';
+});
+RW(7,'rw-prio','🧮 À toi de jouer : priorités opératoires avec des fractions',[{k:'p',l:'p',min:1,max:9,v:3},{k:'q',l:'q',min:2,max:9,v:4},{k:'r',l:'r',min:1,max:9,v:2},{k:'s',l:'s',min:2,max:9,v:5}],v=>{
+  const [xn,xd]=rdc(v.p*v.r,v.q*v.s),L=lcm(2,xd),a=L/2,b=xn*L/xd,[sn,sd]=rdc(a+b,L);
+  return '<div>'+M('A=\\dfrac{1}{2}+'+fr(v.p,v.q)+'\\times'+fr(v.r,v.s))+'</div>'
+   +'<div><strong>Priorité à la multiplication :</strong> '+M(fr(v.p,v.q)+'\\times'+fr(v.r,v.s)+'='+fr(v.p*v.r,v.q*v.s)+(gcd(v.p*v.r,v.q*v.s)>1?'='+fr(xn,xd):''))+'.</div>'
+   +'<div>Puis l\u2019addition au même dénominateur : '+M('\\dfrac{1}{2}+'+fr(xn,xd)+'='+fr(a,L)+'+'+fr(b,L)+'='+fr(a+b,L)+(gcd(a+b,L)>1?'='+fr(sn,sd):''))+'.</div>';
+});
+})();
+</script>
+<script id="harmonize-nl">
+(function(){
+  const RE=/([^\s.:;\u2026][.!?])[ \t\n\u00a0]+(?=[A-Z\u00c9\u00c8\u00c0\u00c2\u00ce\u00d4\u00db\u00ab])/g;
+  const SKIP='script,style,mjx-container,input,textarea,button,label,option,select,.score-display,.copy-notice,.fs-status,.recap-table,.progress-step,#cert-modal,.no-nl,.download-cert-btn';
+  const ABBR=/(?:^|[\s(])(?:M|Mme|Mlle|Dr|Pr|St|Ste|env|etc|cf|fig|art|av|apr)\.$/;
+  function fixNode(n){
+    const t=n.nodeValue; if(!/[.!?][ \t\n\u00a0]/.test(t)) return;
+    const parts=[]; let last=0, m; RE.lastIndex=0;
+    while((m=RE.exec(t))){ const pre=t.slice(0,m.index+m[1].length);
+      if(/^\s*\d+\.$/.test(pre)) continue; if(ABBR.test(pre)||/(?:^|\s)[A-Z]\.$/.test(pre)) continue;
+      parts.push(t.slice(last,m.index+m[1].length)); last=m.index+m[0].length; }
+    if(!parts.length) return; parts.push(t.slice(last));
+    const f=document.createDocumentFragment();
+    parts.forEach((p,i)=>{ if(i) f.appendChild(document.createElement('br')); f.appendChild(document.createTextNode(p)); });
+    n.parentNode.replaceChild(f,n);
+  }
+  function run(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return(!p||p.closest(SKIP))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+    const L=[]; let n; while((n=w.nextNode())) L.push(n); L.forEach(fixNode);
+  }
+  let pend=new Set(), sched=false, busy=false;
+  const obs=new MutationObserver(ms=>{ if(busy) return; ms.forEach(m=>m.addedNodes.forEach(a=>{ if(a.nodeType===1) pend.add(a); else if(a.nodeType===3&&a.parentElement) pend.add(a.parentElement); }));
+    if(!sched&&pend.size){ sched=true; requestAnimationFrame(()=>{ sched=false; busy=true; try{ pend.forEach(e=>{ if(e.isConnected) run(e); }); }finally{ pend=new Set(); busy=false; } }); } });
+  run(document.body); obs.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
