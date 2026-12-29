@@ -4068,5 +4068,23 @@ const AUTO1 = {
 </script>
 
 <button class="to-top" id="to-top" aria-label="Retour en haut de la page" title="Retour en haut">↑</button>
+<script id="prof-mode">
+/* Mode enseignant : ajouter ?prof=1 à l'adresse pour tout débloquer (relecture). */
+(function () {
+    try {
+        if (!/[?&]prof=1(&|#|$)/.test(location.search)) return;
+        var st = document.createElement('style');
+        st.textContent = '.course-section .section-inner{display:block!important}.course-section .lock-overlay{display:none!important}.panel-lock-msg{display:none!important}#prof-badge{position:fixed;left:10px;bottom:10px;z-index:99999;background:#c23b5a;color:#fff;font:700 12px/1 sans-serif;padding:8px 12px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.3);pointer-events:none}';
+        document.head.appendChild(st);
+        function open() {
+            document.querySelectorAll('.course-section').forEach(function (e) { e.classList.remove('locked'); e.style.setProperty('display', 'block', 'important'); });
+            document.querySelectorAll('.panel-locked').forEach(function (e) { e.classList.remove('panel-locked'); });
+            document.querySelectorAll('.tab-btn').forEach(function (b) { if (b.textContent.indexOf('🔒') === 0) b.textContent = b.textContent.replace(/^🔒\s*/, ''); });
+        }
+        var b = document.createElement('div'); b.id = 'prof-badge'; b.textContent = '👩‍🏫 Mode enseignant : tout est débloqué'; document.body.appendChild(b);
+        open(); setInterval(open, 400);
+    } catch (e) {}
+})();
+</script>
 </body>
 </html>
