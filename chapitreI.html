@@ -1228,6 +1228,49 @@ Donc <strong>240 = 2⁴ × 3 × 5</strong>.</li>
 Les diviseurs communs sont 1, 2, 3 et 6, donc PGCD(12 ; 18) = 6.<br>
             Si PGCD(\(a\) ; \(b\)) = 1, on dit que \(a\) et \(b\) sont <strong>premiers entre eux</strong> (par exemple 21 et 10).
         </div>
+<div class="method-box">
+            <strong>Méthode :</strong> On décompose, puis on multiplie les <strong>facteurs communs</strong> munis de leur <strong>plus petite puissance</strong>.
+        </div>
+        <div class="example-box">
+            <strong>📌 Exemple détaillé : PGCD(60 ; 84)</strong><br>
+            <ul class="step-list">
+                <li>Étape 1 : Décomposer 60 → \(60 = 2^2 × 3 × 5\)</li>
+                <li>Étape 2 : Décomposer 84 → \(84 = 2^2 × 3 × 7\)</li>
+                <li>Étape 3 : Identifier les facteurs communs : 2² et 3 ( le facteur 5 n'est pas dans 84, le 7 n'est pas dans 60).</li>
+                <li>Étape 4 : Prendre chaque facteur avec la plus petite puissance : 2² (exposant 2 dans les deux) et 3¹ (exposant 1 dans les deux).</li>
+                <li>Étape 5 : Multiplier : \(2² × 3 = 4 × 3 = 12\).</li>
+                <li><strong>Conclusion : PGCD(60 ; 84) = 12.</strong></li>
+            </ul>
+        </div>
+
+        <div class="video-block" style="max-width: 800px; margin: 18px auto;">
+            <strong>🎬 Vidéo : calculer un PGCD</strong>
+            <video controls preload="metadata" style="width: 100%; height: auto; margin-top: 8px;">
+                <source src="N1-PGCD.mp4" type="video/mp4">
+                Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+        </div>
+
+        <div class="utilite-box">
+            <strong>💡 Ça sert à quoi ?</strong> À faire des partages équitables. <br>
+            <em>Exemple : Faire le plus grand nombre de bouquets identiques avec 60 roses et 84 iris.</em><br>
+            <strong>📌 Étapes détaillées :</strong><br>
+            <ul class="step-list">
+                <li>Étape 1 : On cherche le PGCD de 60 et 84 car le nombre de bouquets doit diviser à la fois 60 et 84.</li>
+                <li>Étape 2 : Décomposer 60 → \(60 = 2^2 × 3 × 5\)</li>
+                <li>Étape 3 : Décomposer 84 → \(84 = 2^2 × 3 × 7\)</li>
+                <li>Étape 4 : Facteurs communs : 2² et 3 → PGCD = 2² × 3 = 4 × 3 = 12</li>
+                <li>Étape 5 : Chaque bouquet contiendra 60 ÷ 12 = 5 roses et 84 ÷ 12 = 7 iris.</li>
+                <li><strong>Conclusion : On peut faire 12 bouquets identiques, chacun composé de 5 roses et 7 iris.</strong></li>
+            </ul>
+            <br>
+            <strong>Autre exemple concret :</strong> Pour carreler une terrasse rectangulaire de 144 cm sur 252 cm avec des carreaux carrés identiques les plus grands possible, on utilise le PGCD(144 ; 252).<br>
+            <strong>Détail du calcul :</strong><br>
+            - 144 = 2⁴ × 3²<br>
+            - 252 = 2² × 3² × 7<br>
+            - Facteurs communs avec la plus petite puissance : 2² et 3² → PGCD = 4 × 9 = 36 cm de côté.
+        </div>
+
         <div style="margin:18px 0 10px"><strong>🟦 À toi de jouer :</strong> on veut recouvrir un rectangle avec des carrés identiques, sans reste.<br>
 Le plus grand carré possible a pour côté le PGCD des deux dimensions.<br>
 Essaie avec 12 et 18.</div>
@@ -1387,39 +1430,7 @@ Quel est le plus grand carré possible ?</p></div>
   $('ex').onchange = e=>{ const v=e.target.value; if(!v) return; const [x,y]=v.split(','); $('nA').value=x; $('nB').value=y; setup(); note=NOTES[v]||''; e.target.value=''; };
   setup(); requestAnimationFrame(t=>{ lastTick=t; loop(t); });
 })();</script>
-<div class="method-box">
-            <strong>Méthode :</strong> On décompose, puis on multiplie les <strong>facteurs communs</strong> munis de leur <strong>plus petite puissance</strong>.
-        </div>
-        <div class="example-box">
-            <strong>📌 Exemple détaillé : PGCD(60 ; 84)</strong><br>
-            <ul class="step-list">
-                <li>Étape 1 : Décomposer 60 → \(60 = 2^2 × 3 × 5\)</li>
-                <li>Étape 2 : Décomposer 84 → \(84 = 2^2 × 3 × 7\)</li>
-                <li>Étape 3 : Identifier les facteurs communs : 2² et 3 ( le facteur 5 n'est pas dans 84, le 7 n'est pas dans 60).</li>
-                <li>Étape 4 : Prendre chaque facteur avec la plus petite puissance : 2² (exposant 2 dans les deux) et 3¹ (exposant 1 dans les deux).</li>
-                <li>Étape 5 : Multiplier : \(2² × 3 = 4 × 3 = 12\).</li>
-                <li><strong>Conclusion : PGCD(60 ; 84) = 12.</strong></li>
-            </ul>
-        </div>
-        <div class="utilite-box">
-            <strong>💡 Ça sert à quoi ?</strong> À faire des partages équitables. <br>
-            <em>Exemple : Faire le plus grand nombre de bouquets identiques avec 60 roses et 84 iris.</em><br>
-            <strong>📌 Étapes détaillées :</strong><br>
-            <ul class="step-list">
-                <li>Étape 1 : On cherche le PGCD de 60 et 84 car le nombre de bouquets doit diviser à la fois 60 et 84.</li>
-                <li>Étape 2 : Décomposer 60 → \(60 = 2^2 × 3 × 5\)</li>
-                <li>Étape 3 : Décomposer 84 → \(84 = 2^2 × 3 × 7\)</li>
-                <li>Étape 4 : Facteurs communs : 2² et 3 → PGCD = 2² × 3 = 4 × 3 = 12</li>
-                <li>Étape 5 : Chaque bouquet contiendra 60 ÷ 12 = 5 roses et 84 ÷ 12 = 7 iris.</li>
-                <li><strong>Conclusion : On peut faire 12 bouquets identiques, chacun composé de 5 roses et 7 iris.</strong></li>
-            </ul>
-            <br>
-            <strong>Autre exemple concret :</strong> Pour carreler une terrasse rectangulaire de 144 cm sur 252 cm avec des carreaux carrés identiques les plus grands possible, on utilise le PGCD(144 ; 252).<br>
-            <strong>Détail du calcul :</strong><br>
-            - 144 = 2⁴ × 3²<br>
-            - 252 = 2² × 3² × 7<br>
-            - Facteurs communs avec la plus petite puissance : 2² et 3² → PGCD = 4 × 9 = 36 cm de côté.
-        </div>
+
 
         <div class="method-box">
             <strong>🚀 Aller plus loin : l'algorithme d'Euclide</strong><br>
@@ -1454,6 +1465,53 @@ Par exemple : 60 × 84 = 5 040, donc PPCM(60 ; 84) = 5 040 ÷ 12 = 420.
             <strong>Définition :</strong> Le <strong>PPCM</strong> de deux entiers naturels non nuls \(a\) et \(b\) est le <strong>plus petit entier strictement positif qui est à la fois un multiple de \(a\) et un multiple de \(b\)</strong>. On le note PPCM(\(a\) ; \(b\)).<br>
             <em>Exemple rapide :</em> multiples de 6 : 6, 12, 18, <strong>24</strong>, 30… ; multiples de 8 : 8, 16, <strong>24</strong>, 32… Le premier multiple commun est 24, donc PPCM(6 ; 8) = 24.
         </div>
+<div class="method-box">
+            <strong>Méthode :</strong> On décompose, puis on multiplie <strong>tous les facteurs</strong> munis de leur <strong>plus grande puissance</strong>.
+        </div>
+        <div class="example-box">
+            <strong>📌 Exemple détaillé : PPCM(84 ; 150)</strong><br>
+            <ul class="step-list">
+                <li>Étape 1 : Décomposer 84 → \(84 = 2^2 × 3 × 7\)</li>
+                <li>Étape 2 : Décomposer 150 → \(150 = 2 × 3 × 5^2\)</li>
+                <li>Étape 3 : Lister tous les facteurs premiers présents : 2, 3, 5, 7.</li>
+                <li>Étape 4 : Prendre chaque facteur avec la plus grande puissance : 2² (max entre 2² et 2¹), 3¹ (identique), 5² (présent seulement dans 150), 7¹ (présent seulement dans 84).</li>
+                <li>Étape 5 : Multiplier : \(2² × 3 × 5² × 7 = 4 × 3 × 25 × 7 = 12 × 175 = 2100\).</li>
+                <li><strong>Conclusion : PPCM(84 ; 150) = 2100.</strong></li>
+            </ul>
+        </div>
+
+        <div class="video-block" style="max-width: 800px; margin: 18px auto;">
+            <strong>🎬 Vidéo : calculer un PPCM</strong>
+            <video controls preload="metadata" style="width: 100%; height: auto; margin-top: 8px;">
+                <source src="N1-PPCM.mp4" type="video/mp4">
+                Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+        </div>
+
+        <div class="utilite-box">
+            <strong>💡 Ça sert à quoi ?</strong> À trouver la répétition de cycles.<br>
+            <em>Exemple : Savoir quand deux bus se retrouveront ensemble à l'arrêt de départ s'ils ont des durées de trajets différentes.</em><br>
+            <strong>📌 Étapes détaillées :</strong><br>
+            <ul class="step-list">
+                <li>Étape 1 : Bus A fait un trajet toutes les 18 minutes.<br>
+Bus B toutes les 24 minutes.</li>
+                <li>Étape 2 : On cherche le PPCM(18 ; 24) car c'est le premier instant où les deux cycles coïncident.</li>
+                <li>Étape 3 : Décomposer 18 → \(18 = 2 × 3^2\)</li>
+                <li>Étape 4 : Décomposer 24 → \(24 = 2^3 × 3\)</li>
+                <li>Étape 5 : Lister tous les facteurs : 2, 3 → prendre la plus grande puissance : 2³, 3²</li>
+                <li>Étape 6 : PPCM = 2³ × 3² = 8 × 9 = 72</li>
+                <li><strong>Conclusion : Les deux bus se retrouveront ensemble toutes les 72 minutes (1 h 12 min).</strong></li>
+            </ul>
+            <br>
+            <strong>Autre exemple concret détaillé :</strong> Dans une course à pied, Pierre fait un tour en 12 min et Paul en 16 min.<br>
+Ils partent ensemble.<br>
+Quand se retrouveront-ils ensemble sur la ligne de départ ?<br>
+            <ul class="step-list">
+                <li>Étape 1 : On cherche PPCM(12 ; 16) : 12 = 2² × 3 et 16 = 2⁴, donc PPCM = 2⁴ × 3 = 48.</li>
+                <li><strong>Conclusion : Ils se retrouveront ensemble toutes les 48 minutes.</strong></li>
+            </ul>
+        </div>
+
         <div style="margin:18px 0 10px"><strong>⚙️ À toi de jouer :</strong> deux engrenages tournent en même temps.<br>
 La dent colorée de chacun est son point de départ.<br>
 Essaie avec 6 et 8 : tu retrouveras l'exemple ci-dessus.</div>
@@ -1718,43 +1776,6 @@ Après combien de tours se retrouvent-elles ?</p></div>
   requestAnimationFrame(ts=>{ last = ts; loop(ts); });
 })();
 </script>
-<div class="method-box">
-            <strong>Méthode :</strong> On décompose, puis on multiplie <strong>tous les facteurs</strong> munis de leur <strong>plus grande puissance</strong>.
-        </div>
-        <div class="example-box">
-            <strong>📌 Exemple détaillé : PPCM(84 ; 150)</strong><br>
-            <ul class="step-list">
-                <li>Étape 1 : Décomposer 84 → \(84 = 2^2 × 3 × 7\)</li>
-                <li>Étape 2 : Décomposer 150 → \(150 = 2 × 3 × 5^2\)</li>
-                <li>Étape 3 : Lister tous les facteurs premiers présents : 2, 3, 5, 7.</li>
-                <li>Étape 4 : Prendre chaque facteur avec la plus grande puissance : 2² (max entre 2² et 2¹), 3¹ (identique), 5² (présent seulement dans 150), 7¹ (présent seulement dans 84).</li>
-                <li>Étape 5 : Multiplier : \(2² × 3 × 5² × 7 = 4 × 3 × 25 × 7 = 12 × 175 = 2100\).</li>
-                <li><strong>Conclusion : PPCM(84 ; 150) = 2100.</strong></li>
-            </ul>
-        </div>
-        <div class="utilite-box">
-            <strong>💡 Ça sert à quoi ?</strong> À trouver la répétition de cycles.<br>
-            <em>Exemple : Savoir quand deux bus se retrouveront ensemble à l'arrêt de départ s'ils ont des durées de trajets différentes.</em><br>
-            <strong>📌 Étapes détaillées :</strong><br>
-            <ul class="step-list">
-                <li>Étape 1 : Bus A fait un trajet toutes les 18 minutes.<br>
-Bus B toutes les 24 minutes.</li>
-                <li>Étape 2 : On cherche le PPCM(18 ; 24) car c'est le premier instant où les deux cycles coïncident.</li>
-                <li>Étape 3 : Décomposer 18 → \(18 = 2 × 3^2\)</li>
-                <li>Étape 4 : Décomposer 24 → \(24 = 2^3 × 3\)</li>
-                <li>Étape 5 : Lister tous les facteurs : 2, 3 → prendre la plus grande puissance : 2³, 3²</li>
-                <li>Étape 6 : PPCM = 2³ × 3² = 8 × 9 = 72</li>
-                <li><strong>Conclusion : Les deux bus se retrouveront ensemble toutes les 72 minutes (1 h 12 min).</strong></li>
-            </ul>
-            <br>
-            <strong>Autre exemple concret détaillé :</strong> Dans une course à pied, Pierre fait un tour en 12 min et Paul en 16 min.<br>
-Ils partent ensemble.<br>
-Quand se retrouveront-ils ensemble sur la ligne de départ ?<br>
-            <ul class="step-list">
-                <li>Étape 1 : On cherche PPCM(12 ; 16) : 12 = 2² × 3 et 16 = 2⁴, donc PPCM = 2⁴ × 3 = 48.</li>
-                <li><strong>Conclusion : Ils se retrouveront ensemble toutes les 48 minutes.</strong></li>
-            </ul>
-        </div>
 
         <div class="warning-box">
             <strong>⚠️ Pièges à éviter :</strong>
