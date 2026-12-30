@@ -20,6 +20,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
+        .key-unique { color: #d6336c; font-weight: 800; }
         :root {
             --primary: #4361ee; --secondary: #3f37c9; --accent: #4cc9f0;
             --bg: #f8f9fe; --text: #2b2d42; --success: #2ecc71; --warning: #fab005; --brevet: #e67e22;
@@ -1062,7 +1063,7 @@ On teste les nombres de 2 jusqu'à √29 ≈ 5,4, donc jusqu'à 5.</li>
 <div class="utilite-box">
 <strong>💡 Ça sert à quoi ?</strong><br>Décomposer un nombre en facteurs premiers sert à <strong>simplifier des fractions</strong>, à calculer un <strong>PGCD</strong> ou un <strong>PPCM</strong> et à comprendre la « carte d'identité » d'un entier.<br>C'est aussi le principe qui protège les <strong>paiements en ligne</strong> : il est facile de multiplier deux grands nombres premiers, mais très long de retrouver les facteurs.
 </div>
-        <p>Tout entier supérieur ou égal à 2 s'écrit comme un produit de nombres premiers, et cette écriture est unique (à l'ordre des facteurs près).</p>
+        <p>Tout entier supérieur ou égal à 2 s'écrit comme un produit de nombres premiers, et <strong class="key-unique">la décomposition est unique</strong> (à l'ordre des facteurs près).</p>
         <div class="method-box">
             <strong>Méthode en colonne :</strong> On divise successivement le nombre par les nombres premiers dans l'ordre.
         </div>
@@ -1764,6 +1765,11 @@ Quand se retrouveront-ils ensemble sur la ligne de départ ?<br>
             </ul>
         </div>
 
+                <div class="quiz-block" id="quiz-6">
+                    <h3>🤔 Ai-je bien compris ? (Section 6)</h3>
+                    <div class="quiz-container" id="quiz-container-6"></div>
+                </div>
+
         <div class="property-box">
             <strong>🗂️ Récapitulatif du chapitre</strong>
             <div class="table-scroll">
@@ -1828,10 +1834,6 @@ Quand repartent-ils ensemble ?<br>
             </ul>
         </div>
 
-                <div class="quiz-block" id="quiz-6">
-                    <h3>🤔 Ai-je bien compris ? (Section 6)</h3>
-                    <div class="quiz-container" id="quiz-container-6"></div>
-                </div>
             </div>
         </div>
 
@@ -2227,7 +2229,11 @@ Elles ne comptent pas pour le certificat, mais alimentent ton <strong>tableau de
         <div class="scoreboard" id="pdf-box-interactifs" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
             <div class="score-display">Tu as bien maîtrisé ces exercices.<br>
-Continue avec les exercices type Brevet !</div>
+Continue avec les exercices type Brevet !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-interactifs-pdf" href="N1%20Nombres%20entiers%20exercices%20interactifs.pdf" download="N1 Nombres entiers exercices interactifs.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N1 Nombres entiers exercices interactifs.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -2317,6 +2323,12 @@ On cherche à utiliser les <strong>plus grands carreaux possibles</strong>.</div
                 <figure class="exercise-figure">
                 <img src="image1.png" alt="Plan des deux lignes de bus : la ligne 1 en pointillés et la ligne 2 en trait plein, qui se croisent aux arrêts Cathédrale et Mairie" class="exercise-image" onerror="this.onerror=null;this.replaceWith(document.createTextNode('(Plan introuvable : place image1.png dans le même dossier que cette page.)'));">
             </figure>
+                                <div class="subquestion">1) Sur le plan, <strong>compte les arrêts</strong> d'une ligne (Mairie comprise) : un tour complet correspond à autant de trajets d'un arrêt au suivant. Combien de minutes dure un <strong>tour complet</strong> du bus de la ligne 1 ? Et du bus de la ligne 2 ?</div>
+                <div class="input-group"><label>Tour de la ligne 1 (en min) :</label><input type="text" id="pdfEx1a" placeholder="" style="width: 100px;"><button class="verify" id="btnPdfEx1a">Vérifier</button></div>
+                <div class="input-group"><label>Tour de la ligne 2 (en min) :</label><input type="text" id="pdfEx1b" placeholder="" style="width: 100px;"><button class="verify" id="btnPdfEx1b">Vérifier</button></div>
+                <div class="subquestion">2) Au bout de combien de minutes les deux bus repassent-ils <strong>ensemble</strong> à la Mairie pour la première fois après le départ ? <em>(Pense au PPCM.)</em></div>
+                <div class="input-group"><label>Durée (en min) :</label><input type="text" id="pdfEx1c" placeholder="" style="width: 100px;"><button class="verify" id="btnPdfEx1c">Vérifier</button></div>
+                <div class="subquestion">3) Les bus s'arrêtent juste après 20 h. Donne <strong>tous les horaires</strong> où ils se retrouvent à la Mairie (le départ à 6 h 30 compte).</div>
                 <div class="input-group">
                     <label>Horaires des rencontres :</label>
                     <input type="text" id="pdfEx1" placeholder="...h... Séparez par des virgules" style="width: 450px;">
@@ -2441,15 +2453,19 @@ Combien de tours a-t-elle effectués ? Où se trouve Dominique sur le circuit 2 
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série Brevet</h3>
-            <div class="score-display" id="score-brevet">Score : 0 / 34 (0%) — 0/34 questions faites</div>
+            <div class="score-display" id="score-brevet">Score : 0 / 37 (0%) — 0/37 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('brevet')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 34 questions restantes</button>
+            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 37 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-brevet" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
             <div class="score-display">Tu es bien préparé(e) pour le Brevet.<br>
-Continue à t'entraîner régulièrement !</div>
+Continue à t'entraîner régulièrement !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-brevet-pdf" href="N1%20Nombres%20entiers%20exercices%20type%20brevet.pdf" download="N1 Nombres entiers exercices type brevet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N1 Nombres entiers exercices type brevet.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -2511,7 +2527,7 @@ Continue à t'entraîner régulièrement !</div>
 
     /* ================= GESTION DES SCORES ET DU CERTIFICAT ================= */
     const interactifsKeys = ["q1", "q2", "q3", "q4", "q5", "a1a", "a1b", "a2", "p1", "p2a", "p2b", "ex1a", "ex1b", "ex2", "ex3", "ex4a", "ex4b", "ex4c", "ex4d", "ex4e", "ex4f", "ex5a", "ex5b", "ex6a1", "ex6a2", "ex6a3", "ex6b", "ex6c", "ex7a", "ex7b", "ex7c", "ex7d"];
-    const brevetKeys = ["brevet1a", "br1b", "brevet2a", "brevet2b", "brevet3", "brevet4a", "brevet4b", "brevet4c", "pdfEx1", "pdfEx2a", "pdfEx2b", "pdfEx2c", "pdfEx2d", "pdfEx3a", "pdfEx3b", "pdfEx3c", "pdfEx3d", "pdfEx4a", "pdfEx4b", "pdfEx4c", "pdfEx4d", "pdfEx5a", "pdfEx5b", "pdfEx5c", "pdfEx5e", "pdfEx5f", "circ1a", "circ1b", "circ2a", "circ2b", "circ3a", "circ3b", "circ4a", "circ4b"];
+    const brevetKeys = ["brevet1a", "br1b", "brevet2a", "brevet2b", "brevet3", "brevet4a", "brevet4b", "brevet4c", "pdfEx1a", "pdfEx1b", "pdfEx1c", "pdfEx1", "pdfEx2a", "pdfEx2b", "pdfEx2c", "pdfEx2d", "pdfEx3a", "pdfEx3b", "pdfEx3c", "pdfEx3d", "pdfEx4a", "pdfEx4b", "pdfEx4c", "pdfEx4d", "pdfEx5a", "pdfEx5b", "pdfEx5c", "pdfEx5e", "pdfEx5f", "circ1a", "circ1b", "circ2a", "circ2b", "circ3a", "circ3b", "circ4a", "circ4b"];
     const scoreTracker = { interactifs: {}, brevet: {} };
 
     function recordScore(tab, key, isCorrect) {
@@ -2910,6 +2926,10 @@ Continue à t'entraîner régulièrement !</div>
     };
     
     document.getElementById('btnBrevet4c').onclick = () => { let u = getFraction('brevet4c_num','brevet4c_den'); let ok = (u === "6/7"); displayBrevetSolution('solBrevet4', "\\(\\dfrac{252}{294} = \\dfrac{2^2 \\times 3^2 \\times 7}{2 \\times 3 \\times 7^2}\\). On supprime les facteurs communs 2, 3 et 7 (soit 42) :<br>\\(= \\dfrac{2 \\times 3}{7} = \\dfrac{6}{7}\\).<br>✅ <strong>\\(\\dfrac{6}{7}\\)</strong> <em>(vérification : 6 × 42 = 252 et 7 × 42 = 294)</em>", ok, 'brevet4c'); };
+
+    document.getElementById('btnPdfEx1a').onclick = () => { let u = parseFloat(document.getElementById('pdfEx1a').value.replace(',', '.')); let ok = (u === 24); displayBrevetSolution('solPdfEx1', "Chaque ligne comporte 8 arrêts : un tour complet correspond à 8 trajets d'un arrêt au suivant.<br>Ligne 1 : 8 × 3 = 24 minutes.<br>✅ <strong>24 minutes</strong>", ok, 'pdfEx1a'); };
+    document.getElementById('btnPdfEx1b').onclick = () => { let u = parseFloat(document.getElementById('pdfEx1b').value.replace(',', '.')); let ok = (u === 32); displayBrevetSolution('solPdfEx1', "Ligne 2 : 8 arrêts, donc 8 × 4 = 32 minutes.<br>✅ <strong>32 minutes</strong>", ok, 'pdfEx1b'); };
+    document.getElementById('btnPdfEx1c').onclick = () => { let u = parseFloat(document.getElementById('pdfEx1c').value.replace(',', '.')); let ok = (u === 96); displayBrevetSolution('solPdfEx1', "Les bus sont ensemble à la Mairie à un instant multiple de 24 et de 32 : on cherche le PPCM(24 ; 32).<br>24 = 2³ × 3 et 32 = 2⁵, donc PPCM = 2⁵ × 3 = 96.<br>✅ <strong>96 minutes</strong>, soit 1 h 36 min.", ok, 'pdfEx1c'); };
 
     document.getElementById('btnPdfEx1').onclick = () => {
         const times = parseTimeList(document.getElementById('pdfEx1').value);
@@ -3803,7 +3823,7 @@ Continue à t'entraîner régulièrement !</div>
         ex1a: 2, ex1b: 2, ex2: 1, ex3: 2, ex4a: 1, ex4b: 1, ex4c: 1, ex4d: 1, ex4e: 1, ex4f: 1,
         ex5a: 5, ex5b: 5, ex6a1: 5, ex6a2: 5, ex6a3: 5, ex6b: 5, ex6c: 5, ex7a: 5, ex7b: 5, ex7c: 5, ex7d: 5,
         brevet1a: 5, br1b: 5, brevet2a: 5, brevet2b: 5, brevet3: 6, brevet4a: 4, brevet4b: 4, brevet4c: 4,
-        pdfEx1: 6, pdfEx2a: 5, pdfEx2b: 5, pdfEx2c: 5, pdfEx2d: 5, pdfEx3a: 3, pdfEx3b: 3, pdfEx3c: 3, pdfEx3d: 3,
+        pdfEx1a: 6, pdfEx1b: 6, pdfEx1c: 6, pdfEx1: 6, pdfEx2a: 5, pdfEx2b: 5, pdfEx2c: 5, pdfEx2d: 5, pdfEx3a: 3, pdfEx3b: 3, pdfEx3c: 3, pdfEx3d: 3,
         pdfEx4a: 4, pdfEx4b: 4, pdfEx4c: 4, pdfEx4d: 4, pdfEx5a: 5, pdfEx5b: 5, pdfEx5c: 5, pdfEx5e: 5, pdfEx5f: 5,
         circ1a: 6, circ1b: 6, circ2a: 4, circ2b: 4, circ3a: 1, circ3b: 1, circ4a: 6, circ4b: 6
     };
@@ -4259,7 +4279,7 @@ Continue à t'entraîner régulièrement !</div>
     }
 
     /* ---------- verrouillage : exercices interactifs (quiz du cours réussis) et Brevet (50 % des exercices interactifs) ---------- */
-    const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
+    const LOCK_LABELS = { automatismes: '⚡ Automatismes', exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
     // « Mon bilan » s'ouvre quand l'élève a tenté au moins la moitié des exercices interactifs ET la moitié des exercices type Brevet
     const attemptedCount = tab => (tab === 'interactifs' ? interactifsKeys : brevetKeys).filter(k => scoreTracker[tab][k] !== undefined).length;
     const bilanNeeded = tab => Math.ceil((tab === 'interactifs' ? interactifsKeys : brevetKeys).length * 0.5);
@@ -4288,6 +4308,10 @@ Continue à t'entraîner régulièrement !</div>
             else h += '<button type="button" class="auto-btn" onclick="openTab(\'brevet\')">🎓 Aller aux exercices type Brevet</button>';
             return h;
         }
+        if (id === 'automatismes') {
+            return '<h3>🔒 Automatismes verrouillés</h3><p>Les automatismes se débloquent quand tu as <strong>terminé tout le cours détaillé</strong> : réussis les 6 quiz (75 % minimum à chacun).</p>' +
+                bar(L.passed, 6) + '<p>Quiz réussis : <strong>' + L.passed + ' / 6</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(6, L.passed + 1) + ')">📖 Aller au cours</button>';
+        }
         if (id === 'exercices') {
             return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Pour t\'entraîner avec les exercices interactifs, tu dois d\'abord <strong>réussir les 6 quiz du cours détaillé</strong> (75 % minimum à chacun).</p>' +
                 bar(L.passed, 6) + '<p>Quiz réussis : <strong>' + L.passed + ' / 6</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(6, L.passed + 1) + ')">📖 Aller au cours</button>';
@@ -4302,10 +4326,10 @@ Continue à t'entraîner régulièrement !</div>
     }
     function updateLocks() {
         const passed = passedQuizCount(), ok = interactifsCorrect();
-        const L = { passed, ok, exercices: passed < 6 };
+        const L = { passed, ok, exercices: passed < 6, automatismes: passed < 6 };
         L.brevet = L.exercices || ok < interactifsNeeded();
         L.bilan = L.exercices || !bilanReady();
-        ['exercices', 'brevet', 'bilan'].forEach(id => {
+        ['automatismes', 'exercices', 'brevet', 'bilan'].forEach(id => {
             const locked = L[id], panel = document.getElementById(id), btn = document.querySelector('.tab-btn[aria-controls="' + id + '"]');
             if (!panel || !btn) return;
             btn.textContent = (locked ? '🔒 ' : '') + LOCK_LABELS[id];
