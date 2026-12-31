@@ -712,6 +712,22 @@
         .rw-txt { margin-top: 8px; font-size: 0.95rem; line-height: 1.7; }
 </style>
 <style id="rw-auto2">.rw-ctl input[type=number] { width: 120px; padding: 5px 8px; border: 2px solid #c9d3ff; border-radius: 8px; font: inherit; } .rw-txt > div { margin: 3px 0; }</style>
+
+<style id="prio-css">
+.key-unique { color: #d6336c; font-weight: 800; }
+.pw { text-align: center; }
+.pw-expr { color: #1e293b; font-size: 1.5rem; }
+.pw-tok { display: inline-block; padding: 0 4px; }
+.pw-par { color: #6c757d; font-weight: 700; }
+.pw-op { font: inherit; cursor: pointer; margin: 0 2px; padding: 2px 10px; border: 2px solid #c7d2fe; border-radius: 10px; background: #eef2ff; color: #3730a3; font-weight: 800; }
+.pw-op:hover, .pw-op:focus { background: #dbe4ff; border-color: #4361ee; outline: none; }
+.pw-lines { display: table; text-align: left; margin: 10px auto; }
+.pw-line { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; line-height: 2.3; color: #475569; }
+.pw-eq { display: inline-block; width: 1.4em; color: #94a3b8; }
+.pw .feedback-correct, .pw .feedback-wrong, .pw .feedback-info { text-align: left; margin: 10px auto; max-width: 620px; }
+.pw-ctl { margin-top: 8px; }
+.exercise-figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #e3e7fb; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#cours">Aller au contenu</a>
@@ -746,6 +762,10 @@
 
     <div class="mastery-strip" id="mastery-strip" aria-label="Tableau de bord de maîtrise"></div>
     <div class="errors-inline" id="errors-panel" hidden></div>
+    <div class="cb-panel" id="cb-panel" hidden>
+        <div class="cb-panel-head"><h3>📝 Contrôle blanc chronométré</h3><button type="button" class="auto-btn secondary" onclick="closeCB()">✖ Fermer</button></div>
+        <div id="cb-zone"></div>
+    </div>
 
     <div class="tabs" role="tablist" aria-label="Rubriques du chapitre">
         <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="cours" onclick="showSection('cours', event)">📖 Cours Détaillé</button>
@@ -766,7 +786,7 @@
         </div>
 
         <div class="utilite-box" id="cours-completion-box">
-            <strong>🏆 Un certificat t'attend !</strong> Termine les 10 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page.<br>
+            <strong>🏆 Un certificat t'attend !</strong> Termine les 11 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page.<br>
 Ensuite, réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série, certificat à la clé) pour débloquer les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
         </div>
 
@@ -1114,7 +1134,7 @@ Le signe − devant un nombre négatif donne un nombre positif.</li><li>−(−a
 <div class="section-inner">
 <h2>7. Soustraire avec des nombres relatifs</h2>
 <div class="property-box">
-<strong>Propriété :</strong> Soustraire un nombre relatif revient à <strong>ajouter son opposé</strong> :<br>
+<strong>Propriété :</strong> Soustraire un nombre relatif revient à <strong class="key-unique">ajouter son opposé</strong> :<br>
 <center><strong>a − b = a + (−b)</strong></center>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : effectuer des soustractions</strong><br>
@@ -1160,8 +1180,8 @@ Le signe − devant un nombre négatif donne un nombre positif.</li><li>−(−a
 <h3>A. Règle des signes</h3><div class="definition-box">
 <strong>Définition :</strong> Pour calculer le <strong>produit</strong> de deux nombres relatifs, on détermine d'abord son signe, puis on multiplie les distances à zéro :
 <ul>
-<li>le produit de deux relatifs de <strong>même signe</strong> est <strong>positif</strong> ;</li>
-<li>le produit de deux relatifs de <strong>signes contraires</strong> est <strong>négatif</strong>.</li>
+<li>le produit de deux relatifs de <strong>même signe</strong> est <strong class="key-unique">positif</strong> ;</li>
+<li>le produit de deux relatifs de <strong>signes contraires</strong> est <strong class="key-unique">négatif</strong>.</li>
 </ul><div class="table-scroll"><table class="recap-table"><tr><th>Signe de a</th><th>Signe de b</th><th>Signe de a × b</th></tr><tr><td>+</td><td>+</td><td>+</td></tr><tr><td>−</td><td>−</td><td>+</td></tr><tr><td>+</td><td>−</td><td>−</td></tr><tr><td>−</td><td>+</td><td>−</td></tr></table></div>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : produits simples</strong><br>
@@ -1273,7 +1293,7 @@ Par contre 0 ÷ 5 = 0.</li><li>La règle des signes est la même que pour la mul
 <strong>Suppression des parenthèses :</strong>
 <ul>
 <li>parenthèses précédées de <strong>+</strong> : on les enlève, <strong>les signes à l'intérieur ne changent pas</strong> : a + (b − c) = a + b − c ;</li>
-<li>parenthèses précédées de <strong>−</strong> : on les enlève et on <strong>change tous les signes</strong> à l'intérieur : a − (b − c) = a − b + c.</li>
+<li>parenthèses précédées de <strong>−</strong> : on les enlève et on <strong class="key-unique">change tous les signes</strong> à l'intérieur : a − (b − c) = a − b + c.</li>
 </ul>
 En particulier, l'<strong>opposé d'une somme</strong> est la somme des opposés : −(a + b) = −a − b.
 </div><div class="example-box">
@@ -1298,8 +1318,7 @@ En particulier, l'<strong>opposé d'une somme</strong> est la somme des opposés
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>Un signe − devant une parenthèse change <strong>tous</strong> les signes à l'intérieur, pas seulement le premier : 12 − (5 − 8 + 3) = 12 − 5 + 8 − 3.</li><li>Un signe + devant une parenthèse ne change rien.</li><li>Dans une somme algébrique, le signe appartient au terme qui le suit : −7 + 3 − 5 est la somme des termes −7, +3 et −5.</li></ul>
-</div><div class="property-box"><strong>🗂️ Récapitulatif du chapitre</strong><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Définition / méthode</th><th>Exemple</th></tr><tr><td>Distance à zéro</td><td>le nombre sans son signe</td><td>−3 → 3</td></tr><tr><td>Distance entre deux abscisses</td><td>plus grande − plus petite</td><td>A(−3), B(5) : AB = 8</td></tr><tr><td>Comparer</td><td>signes contraires : le positif gagne ; deux négatifs : le plus proche de 0 gagne</td><td>−9 &gt; −16</td></tr><tr><td>Coordonnées</td><td>(abscisse ; ordonnée) ; symétriques : (x ; −y), (−x ; y), (−x ; −y)</td><td>M(3 ; −2) → (3 ; 2) par rapport à l'axe des abscisses</td></tr><tr><td>Addition</td><td>même signe : on additionne les distances ; signes contraires : on les soustrait, signe du plus « fort »</td><td>(−4) + (−5) = −9 ; (−12) + 7 = −5</td></tr><tr><td>Opposé</td><td>a + (−a) = 0 ; −(−a) = a</td><td>opposé de −8 : 8</td></tr><tr><td>Soustraction</td><td>a − b = a + (−b)</td><td>(−3) − (−8) = 5</td></tr><tr><td>Multiplication / division</td><td>même signe → positif ; signes contraires → négatif ; jamais de division par 0</td><td>(−4) × (−5) = 20 ; (−24) ÷ 6 = −4</td></tr><tr><td>Somme algébrique</td><td>on supprime les parenthèses (− devant : on change les signes), on regroupe, on additionne</td><td>12 − (5 − 8 + 3) = 12</td></tr></table></div></div>
-
+</div>
 <div class="quiz-block" id="quiz-10">
 <h3>🤔 Ai-je bien compris ? (Section 10)</h3>
 <div class="quiz-container" id="quiz-container-10"></div>
@@ -1307,9 +1326,138 @@ En particulier, l'<strong>opposé d'une somme</strong> est la somme des opposés
 </div>
 </div>
 
-        <div class="scoreboard" id="full-course-download-box" style="display:none;">
+<div class="course-section locked" id="section-11" data-section="11">
+<div class="lock-overlay"><i class="fas fa-lock"></i> Termine le quiz précédent avec au moins 75% pour débloquer.</div>
+<div class="section-inner">
+<h2>11. Priorités opératoires</h2>
+<div class="definition-box">
+<strong>Définition :</strong> Une <strong>expression numérique</strong> est un calcul qui enchaîne plusieurs opérations. Pour que tout le monde trouve le même résultat, on respecte une convention : les <strong>priorités opératoires</strong>.
+</div>
+<h3>A. Les règles de priorité</h3>
+<div class="property-box">
+<strong>Dans une expression numérique, on effectue dans cet ordre :</strong>
+<div class="table-scroll"><table class="recap-table"><tr><th>Priorité</th><th>On calcule d'abord…</th><th>Exemple</th></tr><tr><td><strong>1</strong></td><td>les <strong>parenthèses</strong> (en commençant par les plus intérieures)</td><td>(3 − 8)</td></tr><tr><td><strong>2</strong></td><td>les <strong>puissances</strong></td><td>(−2)²</td></tr><tr><td><strong>3</strong></td><td>les <strong>multiplications et divisions</strong>, de gauche à droite</td><td>4 × (−5)</td></tr><tr><td><strong>4</strong></td><td>les <strong>additions et soustractions</strong>, de gauche à droite</td><td>7 − 12 + 3</td></tr></table></div>
+<span class="key-unique">À priorité égale, on calcule de gauche à droite.</span><br>La <strong>barre de fraction</strong> joue le rôle de parenthèses : on calcule d'abord le numérateur, puis le dénominateur, puis on divise.
+</div>
+<div class="method-box">
+<strong>Comment rédiger un calcul (comme le jour du brevet) :</strong>
+<ol class="step-list">
+<li><strong>Recopier</strong> l'expression et repérer l'opération prioritaire.</li>
+<li>Calculer <strong>une étape à la fois</strong> et recopier le reste de l'expression sans rien oublier.</li>
+<li>Écrire <strong>une ligne par étape</strong>, avec les signes = alignés.</li>
+<li>Transformer chaque soustraction d'un nombre négatif en addition : a − (−b) = a + b.</li>
+<li>Conclure par le résultat, puis <strong>vérifier</strong> à la calculatrice (en mettant les nombres négatifs entre parenthèses).</li>
+</ol>
+</div>
+<h3>B. Exemples détaillés</h3>
+<div class="example-box">
+<strong>📌 Exemple détaillé : multiplication et division avant addition et soustraction : A = 7 − 3 × (−4) + 12 ÷ (−3)</strong><br>
+<ul class="step-list"><li>Étape 1 : on calcule d'abord les produits et quotients : 3 × (−4) = −12 et 12 ÷ (−3) = −4.</li><li>Étape 2 : A = 7 − (−12) + (−4).</li><li>Étape 3 : A = 7 + 12 − 4 = 15.</li><li><strong>Conclusion : A = 15.</strong></li></ul>
+</div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : avec des parenthèses : B = (−5 + 2) × (−6) − 4 × (3 − 8)</strong><br>
+<ul class="step-list"><li>Étape 1 : parenthèses : −5 + 2 = −3 et 3 − 8 = −5.</li><li>Étape 2 : B = (−3) × (−6) − 4 × (−5).</li><li>Étape 3 : produits : (−3) × (−6) = 18 et 4 × (−5) = −20.</li><li>Étape 4 : B = 18 − (−20) = 18 + 20 = 38.</li><li><strong>Conclusion : B = 38.</strong></li></ul>
+</div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : « de gauche à droite » : C = 24 ÷ (−4) × 3 − 8 + 5</strong><br>
+<ul class="step-list"><li>Étape 1 : la division et la multiplication ont la même priorité : on va de gauche à droite. 24 ÷ (−4) = −6.</li><li>Étape 2 : −6 × 3 = −18, donc C = −18 − 8 + 5.</li><li>Étape 3 : C = −26 + 5 = −21.</li><li><strong>Conclusion : C = −21.</strong></li></ul>
+</div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : avec des puissances : D = 3 × (−2)² − 5 × (−2) + 1</strong><br>
+<ul class="step-list"><li>Étape 1 : la puissance d'abord : (−2)² = (−2) × (−2) = 4.</li><li>Étape 2 : D = 3 × 4 − 5 × (−2) + 1.</li><li>Étape 3 : produits : 3 × 4 = 12 et 5 × (−2) = −10, donc D = 12 − (−10) + 1.</li><li>Étape 4 : D = 12 + 10 + 1 = 23.</li><li><strong>Conclusion : D = 23.</strong></li></ul>
+</div>
+<div class="rw pw" id="pw-prio"><div class="rw-title">🧮 À toi de jouer : clique sur l'opération à calculer en premier</div><div class="pw-body" id="pw-body"></div></div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : parenthèses et crochets imbriqués : E = 20 − [3 × (2 − 7) − 4]</strong><br>
+<ul class="step-list"><li>Étape 1 : on commence par la parenthèse la plus intérieure : 2 − 7 = −5.</li><li>Étape 2 : dans le crochet : 3 × (−5) − 4 = −15 − 4 = −19.</li><li>Étape 3 : E = 20 − (−19) = 20 + 19 = 39.</li><li><strong>Conclusion : E = 39.</strong></li></ul>
+</div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : avec une barre de fraction : F = <span class="frac"><span class="num">2 − 4 × 3</span><span class="den">−5 + 10</span></span> et G = <span class="frac"><span class="num">−6 + 2 × (−3)</span><span class="den">(−1)² + 3</span></span></strong><br>
+<ul class="step-list"><li>Étape 1 : F : numérateur 2 − 4 × 3 = 2 − 12 = −10 ; dénominateur −5 + 10 = 5.</li><li>Étape 2 : F = (−10) ÷ 5 = −2.</li><li>Étape 3 : G : numérateur −6 + 2 × (−3) = −6 − 6 = −12 ; dénominateur (−1)² + 3 = 1 + 3 = 4.</li><li>Étape 4 : G = (−12) ÷ 4 = −3.</li><li><strong>Conclusion : F = −2 et G = −3.</strong></li></ul>
+</div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : calculer une expression pour une valeur négative : H = 2x² − 3x + 5 pour x = −2, puis K = (x + 3)(x − 4) pour x = −1</strong><br>
+<ul class="step-list"><li>Étape 1 : on remplace x par (−2) <strong>en mettant des parenthèses</strong> : H = 2 × (−2)² − 3 × (−2) + 5.</li><li>Étape 2 : H = 2 × 4 + 6 + 5 = 8 + 6 + 5 = 19.</li><li>Étape 3 : pour K, on remplace x par (−1) : K = (−1 + 3) × (−1 − 4) = 2 × (−5) = −10.</li><li><strong>Conclusion : H = 19 et K = −10.</strong></li></ul>
+</div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : traduire une phrase par une expression : « Calculer la somme de −7 et de 3, multiplier le résultat par l'opposé de 2, puis retrancher 5. »</strong><br>
+<ul class="step-list"><li>Étape 1 : la somme de −7 et de 3 : (−7) + 3. L'opposé de 2 est −2.</li><li>Étape 2 : on écrit l'expression complète : L = [(−7) + 3] × (−2) − 5.</li><li>Étape 3 : L = (−4) × (−2) − 5 = 8 − 5 = 3.</li><li><strong>Conclusion : L = 3.</strong></li></ul>
+</div>
+<div class="example-box">
+<strong>📌 Exemple détaillé : calcul astucieux : M = 4 × (−13) × 25 et N = 37 × (−8) + 37 × (−2)</strong><br>
+<ul class="step-list"><li>Étape 1 : M : on regroupe 4 × 25 = 100 (la multiplication est commutative et associative), donc M = 100 × (−13) = −1 300.</li><li>Étape 2 : N : on factorise par 37 : N = 37 × [(−8) + (−2)] = 37 × (−10) = −370.</li><li><strong>Conclusion : M = −1 300 et N = −370.</strong></li></ul>
+</div>
+<div class="remark-box">
+<strong>Calculatrice :</strong> elle applique les priorités opératoires automatiquement. Mais il faut taper les parenthèses toi-même : (−3)^2 donne 9, alors que −3^2 donne −9. Pour une fraction, mets le numérateur et le dénominateur chacun entre parenthèses.
+</div>
+<div class="utilite-box">
+<strong>💡 Ça sert à quoi ?</strong><br>Les priorités opératoires servent à <strong>écrire sans ambiguïté</strong> un calcul en une seule ligne : un programme de calcul, une formule (aire, volume, prix), un tableur ou une calculatrice. Elles sont <strong>très présentes au brevet</strong>, dans presque chaque sujet.
+</div>
+<div class="warning-box">
+<strong>⚠️ Pièges à éviter :</strong>
+<ul><li>−3² n'est pas (−3)² : (−3)² = (−3) × (−3) = 9 mais −3² = −(3 × 3) = −9. Les parenthèses sont indispensables.</li><li>De gauche à droite : 24 ÷ 4 × 3 = 6 × 3 = 18 (et non 24 ÷ 12 = 2) ; 10 − 4 + 3 = 9 (et non 10 − 7 = 3).</li><li>La multiplication avant l'addition : 4 + 3 × (−2) = 4 − 6 = −2 (et non 7 × (−2) = −14).</li><li>Un signe − devant une parenthèse : 10 − (3 − 8) = 10 − (−5) = 15 (et non 10 − 3 − 8).</li><li>Barre de fraction : on calcule <strong>tout</strong> le numérateur et <strong>tout</strong> le dénominateur avant de diviser.</li></ul>
+</div>
+<div class="quiz-block" id="quiz-11">
+<h3>🤔 Ai-je bien compris ? (Section 11)</h3>
+<div class="quiz-container" id="quiz-container-11"></div>
+</div>
+
+<div class="property-box"><strong>🗂️ Récapitulatif du chapitre</strong><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Définition / méthode</th><th>Exemple</th></tr><tr><td>Distance à zéro</td><td>le nombre sans son signe</td><td>−3 → 3</td></tr><tr><td>Distance entre deux abscisses</td><td>plus grande − plus petite</td><td>A(−3), B(5) : AB = 8</td></tr><tr><td>Comparer</td><td>signes contraires : le positif gagne ; deux négatifs : le plus proche de 0 gagne</td><td>−9 &gt; −16</td></tr><tr><td>Coordonnées</td><td>(abscisse ; ordonnée) ; symétriques : (x ; −y), (−x ; y), (−x ; −y)</td><td>M(3 ; −2) → (3 ; 2) par rapport à l'axe des abscisses</td></tr><tr><td>Addition</td><td>même signe : on additionne les distances ; signes contraires : on les soustrait, signe du plus « fort »</td><td>(−4) + (−5) = −9 ; (−12) + 7 = −5</td></tr><tr><td>Opposé</td><td>a + (−a) = 0 ; −(−a) = a</td><td>opposé de −8 : 8</td></tr><tr><td>Soustraction</td><td>a − b = a + (−b)</td><td>(−3) − (−8) = 5</td></tr><tr><td>Multiplication / division</td><td>même signe → positif ; signes contraires → négatif ; jamais de division par 0</td><td>(−4) × (−5) = 20 ; (−24) ÷ 6 = −4</td></tr><tr><td>Somme algébrique</td><td>on supprime les parenthèses (− devant : on change les signes), on regroupe, on additionne</td><td>12 − (5 − 8 + 3) = 12</td></tr><tr><td>Priorités opératoires</td><td>parenthèses, puissances, × et ÷, puis + et − (de gauche à droite)</td><td>5 − 3 × (−4) = 17</td></tr></table></div></div>
+<div class="redaction-box">
+<strong>✍️ Modèles de rédaction (à recopier sur ta copie)</strong>
+<div class="copy-model">
+<em>Ranger des nombres relatifs</em> — Range dans l'ordre croissant : −3 ; 5 ; −8 ; 0 ; −1,5.<br>
+Les nombres négatifs sont plus petits que 0, et parmi eux le plus petit est celui qui est le plus éloigné de 0 : −8 &lt; −3 &lt; −1,5.<br>
+Puis 0 &lt; 5.<br>
+<strong>Donc −8 &lt; −3 &lt; −1,5 &lt; 0 &lt; 5.</strong>
+</div>
+<div class="copy-model">
+<em>Calculer une distance sur une droite graduée</em> — A(−6) et B(4) : calcule AB.<br>
+La distance entre deux points est la plus grande abscisse moins la plus petite : AB = 4 − (−6) = 4 + 6 = 10.<br>
+<strong>Donc AB = 10.</strong>
+</div>
+<div class="copy-model">
+<em>Soustraire des nombres relatifs</em> — Calcule (−9) − (−4).<br>
+Soustraire un nombre, c'est ajouter son opposé : (−9) − (−4) = (−9) + (+4).<br>
+Signes contraires : on soustrait les distances à zéro (9 − 4 = 5) et on garde le signe de la plus grande distance, donc le signe −.<br>
+<strong>Donc (−9) − (−4) = −5.</strong>
+</div>
+<div class="copy-model">
+<em>Calculer en respectant les priorités</em> — A = 5 − 3 × (−4) + (−2).<br>
+Je calcule d'abord la multiplication : 3 × (−4) = −12, donc A = 5 − (−12) + (−2).<br>
+Je transforme : A = 5 + 12 − 2 = 15.<br>
+<strong>Donc A = 15.</strong>
+</div>
+<div class="copy-model">
+<em>Un problème de variation</em> — Un compte contient 85 €. On le débite de 64 €, puis on le crédite de 30 €. Quel est le solde final ?<br>
+Débiter, c'est ajouter un nombre négatif : 85 + (−64) = 21, puis 21 + 30 = 51.<br>
+<strong>Donc le solde final est de 51 €.</strong>
+</div>
+<ul class="check">
+<li>Je <strong>traduis</strong> la situation par un calcul avec des nombres relatifs (gain +, perte −).</li>
+<li>J'écris <strong>chaque étape</strong> : signe du résultat, distances à zéro, calcul.</li>
+<li>Je respecte les <strong>priorités opératoires</strong> et je mets les nombres négatifs entre parenthèses.</li>
+<li>Je termine par une <strong>phrase réponse</strong> avec l'unité.</li>
+</ul>
+</div>
+<div class="warning-box">
+<strong>⚠️ Pièges classiques :</strong>
+<ul>
+<li>Écrire qu'une <strong>distance est négative</strong> : une distance est toujours positive (plus grande abscisse − plus petite).</li>
+<li>Croire que −9 &gt; −5 parce que 9 &gt; 5 : parmi les négatifs, le plus grand est le plus <strong>proche de 0</strong>.</li>
+<li>Additionner les distances à zéro quand les signes sont <strong>contraires</strong> : on les soustrait.</li>
+<li>Oublier qu'une soustraction est une <strong>addition de l'opposé</strong> : (−3) − (−8) = (−3) + 8 = 5.</li>
+<li>Se tromper dans le signe d'un produit : compter les facteurs négatifs (pair : +, impair : −).</li>
+<li>Confondre <strong>−3²</strong> (égal à −9) et <strong>(−3)²</strong> (égal à 9), ou oublier les parenthèses autour d'un nombre négatif.</li>
+<li>Ne pas calculer <strong>de gauche à droite</strong> à priorité égale, ou faire l'addition avant la multiplication.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="scoreboard" id="full-course-download-box" style="display:none;">
             <h3>🎉 Félicitations, tu as terminé tout le chapitre !</h3>
-            <div class="score-display">Tu as validé les 10 sections avec au moins 75% de réussite à chaque quiz.<br>
+            <div class="score-display">Tu as validé les 11 sections avec au moins 75% de réussite à chaque quiz.<br>
 Télécharge ton certificat de réussite.<br>
 Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :<br><strong>Prochaine étape :</strong> relis la fiche récapitulative, puis réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série) pour débloquer les exercices interactifs.</div>
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
@@ -1350,14 +1498,19 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série</h3>
-            <div class="score-display" id="score-interactifs">Score : 0 / 54 (0%) — 0/54 questions faites</div>
+            <div class="score-display" id="score-interactifs">Score : 0 / 92 (0%) — 0/92 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('interactifs')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 54 questions restantes</button>
+            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 92 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-interactifs" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu as bien maîtrisé ces exercices. Continue avec les exercices type Brevet !</div>
+            <div class="score-display">Tu as bien maîtrisé ces exercices.<br>
+Continue avec les exercices type Brevet !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-interactifs-pdf" href="N2%20Nombres%20relatifs%20exercices%20interactifs.pdf" download="N2 Nombres relatifs exercices interactifs.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N2 Nombres relatifs exercices interactifs.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -1374,23 +1527,28 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série Brevet</h3>
-            <div class="score-display" id="score-brevet">Score : 0 / 28 (0%) — 0/28 questions faites</div>
+            <div class="score-display" id="score-brevet">Score : 0 / 68 (0%) — 0/68 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('brevet')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 28 questions restantes</button>
+            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 68 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-brevet" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu es bien préparé(e) pour le Brevet. Continue à t'entraîner régulièrement !</div>
+            <div class="score-display">Tu es bien préparé(e) pour le Brevet.<br>
+Continue à t'entraîner régulièrement !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-brevet-pdf" href="N2%20Nombres%20relatifs%20exercices%20type%20brevet.pdf" download="N2 Nombres relatifs exercices type brevet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N2 Nombres relatifs exercices type brevet.pdf »</a>
+            </p>
         </div>
     </div>
 
     <div id="bilan" role="tabpanel" class="content-section">
         <h2>🎯 Mon bilan de révision</h2>
-        <p style="margin-bottom: 20px;">Ici, tu vois où tu en es dans le chapitre et tes erreurs à reprendre. Ton bilan se met à jour tout seul à chaque quiz, exercice, variante ou automatisme.</p>
+        <p style="margin-bottom: 20px;">Ici, tu vois où tu en es dans le chapitre et tes erreurs à reprendre. Ton bilan se met à jour tout seul à chaque quiz, exercice, variante, automatisme ou contrôle blanc.</p>
 
         <div class="scoreboard" id="fiche-recap-box" style="text-align:center;">
-            <h3>📄 Pour réviser : relis la fiche récapitulative</h3>
+            <h3>📄 Avant le contrôle blanc : relis la fiche récapitulative</h3>
             <div class="score-display">Tout l'essentiel du chapitre sur <strong>une seule page</strong> : les règles, un exemple de chaque notion, les erreurs à éviter et les points à connaître par cœur. À imprimer ou à relire sur ton téléphone.</div>
             <p style="margin-top:12px;"><a class="download-cert-btn" id="download-fiche-recap" href="N2%20Nombres%20relatifs%20fiche%20recapitulative.pdf" download="N2 Nombres relatifs fiche recapitulative.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger la fiche récapitulative (PDF)</a></p>
         </div>
@@ -1555,6 +1713,33 @@ function sumLines(name, items) {
         '✅ <strong>' + name + ' = ' + sN(total) + '</strong>'];
 }
 const J = lines => lines.join('<br>');
+
+    /* expressions « priorités opératoires » : texte, valeur et étapes calculés par le code */
+    function priExpr(kind) {
+        const A = nz(-9, 9), B = nz(-9, 9), C = nz(-9, 9), D = nz(-9, 9);
+        const t = (kind != null ? kind : randInt(0, 3));
+        if (t === 0) {            // a + b × c − d
+            const p = B * C, r = A + p;
+            return { text: sN(A) + ' + ' + pnN(B) + ' × ' + pnN(C) + ' − ' + pnN(D), val: A + p - D,
+                how: [stepN(1, 'Multiplication prioritaire', pnN(B) + ' × ' + pnN(C) + ' = ' + sN(p) + '.'), stepN(2, 'Réécrire', sN(A) + ' + ' + pnN(p) + ' − ' + pnN(D) + ' = ' + sN(A + p) + ' − ' + pnN(D) + '.'), stepN(3, 'Terminer', sN(A + p) + ' − ' + pnN(D) + ' = ' + sN(A + p - D) + '.')] };
+        }
+        if (t === 1) {            // (a + b) × c − d
+            const s = A + B, p = s * C;
+            return { text: '(' + sN(A) + ' + ' + pnN(B) + ') × ' + pnN(C) + ' − ' + pnN(D), val: p - D,
+                how: [stepN(1, 'Parenthèse', sN(A) + ' + ' + pnN(B) + ' = ' + sN(s) + '.'), stepN(2, 'Produit', pnN(s) + ' × ' + pnN(C) + ' = ' + sN(p) + '.'), stepN(3, 'Terminer', sN(p) + ' − ' + pnN(D) + ' = ' + sN(p - D) + '.')] };
+        }
+        if (t === 2) {            // a − b × c + d × e  (avec ÷ exact)
+            const q = nz(-6, 6), dv = nz(-5, 5), n2 = dv * q, p = B * C;
+            return { text: sN(A) + ' − ' + pnN(B) + ' × ' + pnN(C) + ' + ' + pnN(n2) + ' ÷ ' + pnN(dv), val: A - p + q,
+                how: [stepN(1, 'Produit et quotient', pnN(B) + ' × ' + pnN(C) + ' = ' + sN(p) + ' et ' + pnN(n2) + ' ÷ ' + pnN(dv) + ' = ' + sN(q) + '.'), stepN(2, 'Réécrire', sN(A) + ' − ' + pnN(p) + ' + ' + pnN(q) + '.'), stepN(3, 'Terminer', sN(A - p) + ' + ' + pnN(q) + ' = ' + sN(A - p + q) + '.')] };
+        }
+        {                         // a × (−b)² − c   (puissance)
+            const b = nz(-5, 5), sq = b * b, p = A * sq;
+            return { text: sN(A) + ' × ' + pnN(b) + '² − ' + pnN(C), val: p - C,
+                how: [stepN(1, 'Puissance', pnN(b) + '² = ' + sq + '.'), stepN(2, 'Produit', sN(A) + ' × ' + sq + ' = ' + sN(p) + '.'), stepN(3, 'Terminer', sN(p) + ' − ' + pnN(C) + ' = ' + sN(p - C) + '.')] };
+        }
+    }
+
 
 /* ================= EXERCICES : DONNÉES (tout est calculé par le code, jamais recopié à la main) ================= */
 const EXLIST = { interactifs: [], brevet: [] };      // éléments : { group: 'titre' } ou carte
@@ -1730,9 +1915,82 @@ card('interactifs', 'prob6', '🧮', 'Problème 6 – Un programme de calcul', '
     Nq('p6b', 8, 'Résultat en partant de −4 :', 2, J([stepN(1, 'Ajouter 5', '(−4) + 5 = 1.'), stepN(2, 'Multiplier par (−2)', '1 × (−2) = −2.'), stepN(3, 'Soustraire le nombre de départ', '(−2) − (−4) = (−2) + 4 = 2.'), '✅ <strong>Résultat : 2.</strong>'])),
     Nq('p6c', 8, 'Résultat en partant de 0 :', -10, J([stepN(1, 'Ajouter 5', '0 + 5 = 5.'), stepN(2, 'Multiplier par (−2)', '5 × (−2) = −10.'), stepN(3, 'Soustraire le nombre de départ', '(−10) − 0 = −10.'), '✅ <strong>Résultat : −10.</strong>']))],
     { r: 'En partant de 3 on obtient −19 ; de −4 on obtient 2 ; de 0 on obtient −10.' });
-group('interactifs', 'IV. 🎲 Variantes à nombres aléatoires (entraînement libre)');
+
+/* ---------------------------------------------------------------- IV. PRIORITÉS OPÉRATOIRES – NIVEAU BREVET */
+const EV = s => Function('"use strict";return (' + s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/²/g, '**2').replace(/,/g, '.') + ')')();
+const FR = (n, d) => '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+group('interactifs', 'IV. Priorités opératoires – niveau brevet');
+card('interactifs', 'pr1', '🧮', 'Priorité 1 – Un cocktail de calculs', 'Section 11',
+    'Rappel : on calcule d\'abord les <strong>parenthèses</strong>, puis les <strong>puissances</strong>, puis les <strong>× et ÷</strong> (de gauche à droite), enfin les <strong>+ et −</strong>.<br>Calcule en détaillant chaque étape sur ton cahier.', [
+    Nq('pr1a', 11, 'A = 5 − 3 × (−4) + (−2) =', EV('5-3*(-4)+(-2)'), J([stepN(1, 'Multiplication', '3 × (−4) = −12, donc A = 5 − (−12) + (−2).'), stepN(2, 'Additions et soustractions', 'A = 5 + 12 − 2 = 15.'), '✅ <strong>A = 15</strong>'])),
+    Nq('pr1b', 11, 'B = (−6 + 2) × (3 − 8) =', EV('(-6+2)*(3-8)'), J([stepN(1, 'Parenthèses', '−6 + 2 = −4 et 3 − 8 = −5.'), stepN(2, 'Produit', '(−4) × (−5) = +20.'), '✅ <strong>B = 20</strong>'])),
+    Nq('pr1c', 11, 'C = (−8 + 20) ÷ (−3) + 5 × (−2) =', EV('(-8+20)/(-3)+5*(-2)'), J([stepN(1, 'Parenthèses', '−8 + 20 = 12.'), stepN(2, 'Division et multiplication', '12 ÷ (−3) = −4 et 5 × (−2) = −10.'), stepN(3, 'Somme', '−4 + (−10) = −14.'), '✅ <strong>C = −14</strong>'])),
+    Nq('pr1d', 11, 'D = 7 − (2 − 9) × 3 =', EV('7-(2-9)*3'), J([stepN(1, 'Parenthèses', '2 − 9 = −7, donc D = 7 − (−7) × 3.'), stepN(2, 'Multiplication', '(−7) × 3 = −21, donc D = 7 − (−21).'), stepN(3, 'Soustraction', '7 − (−21) = 7 + 21 = 28.'), '✅ <strong>D = 28</strong>']))],
+    { hint: '💡 Souligne l\'opération prioritaire à chaque ligne.' });
+card('interactifs', 'pr2', '🧮', 'Priorité 2 – La calculatrice', 'Section 11',
+    'Une élève veut calculer E = ' + FR('8 + 3 × (−4)', '1 + 2 × (−1,5)') + '.', [
+    Nq('pr2a', 11, 'Calcule E à la main :', EV('(8+3*(-4))/(1+2*(-1.5))'), J([stepN(1, 'Numérateur', '3 × (−4) = −12, puis 8 + (−12) = −4.'), stepN(2, 'Dénominateur', '2 × (−1,5) = −3, puis 1 + (−3) = −2.'), stepN(3, 'Quotient', '(−4) ÷ (−2) = 2.'), '✅ <strong>E = 2</strong>'])),
+    Nq('pr2b', 11, 'Elle tape « 8+3×(−4)÷1+2×(−1,5) » sans parenthèses. Quel résultat obtient-elle ?', EV('8+3*(-4)/1+2*(-1.5)'), J([stepN(1, 'Appliquer les priorités', '3 × (−4) ÷ 1 = −12 et 2 × (−1,5) = −3.'), stepN(2, 'Sommes', '8 + (−12) + (−3) = −7.'), '✅ <strong>Elle obtient −7</strong>, ce qui est faux.'])),
+    Tq('pr2c', 11, 'Faut-il des parenthèses autour du numérateur et du dénominateur ? (oui/non)', ['oui', 'o'], J(['✅ <strong>Oui :</strong> la barre de fraction remplace des parenthèses. Sans elles, la calculatrice ne divise que par 1 au lieu de diviser tout le numérateur par tout le dénominateur.']))]);
+card('interactifs', 'pr3', '🧮', 'Priorité 3 – Une foule de quotients', 'Section 11',
+    'Calcule chaque quotient (calcule d\'abord le numérateur et le dénominateur).', [
+    Nq('pr3a', 11, 'F = ' + FR('−6 + (−9)', '−3') + ' =', EV('(-6+(-9))/(-3)'), J([stepN(1, 'Numérateur', '−6 + (−9) = −15.'), stepN(2, 'Quotient', '(−15) ÷ (−3) = 5.'), '✅ <strong>F = 5</strong>'])),
+    Nq('pr3b', 11, 'G = ' + FR('4 × (−5)', '−2 × 5') + ' =', EV('(4*(-5))/(-2*5)'), J([stepN(1, 'Numérateur et dénominateur', '4 × (−5) = −20 et −2 × 5 = −10.'), stepN(2, 'Quotient', '(−20) ÷ (−10) = 2.'), '✅ <strong>G = 2</strong>'])),
+    Nq('pr3c', 11, 'H = ' + FR('−3 − 7', '2 − 7') + ' =', EV('(-3-7)/(2-7)'), J([stepN(1, 'Numérateur', '−3 − 7 = −10.'), stepN(2, 'Dénominateur', '2 − 7 = −5.'), stepN(3, 'Quotient', '(−10) ÷ (−5) = 2.'), '✅ <strong>H = 2</strong>']))]);
+card('interactifs', 'pr4', '🧮', 'Priorité 4 – Puissances et valeurs d\'expressions', 'Section 11',
+    'Attention : −3² et (−3)² ne sont pas égaux. −3² = −(3 × 3) = −9 mais (−3)² = (−3) × (−3) = 9.', [
+    Nq('pr4a', 11, 'I = −3² + (−3)² =', 0, J([stepN(1, 'Puissances', '−3² = −9 et (−3)² = 9.'), stepN(2, 'Somme', '−9 + 9 = 0.'), '✅ <strong>I = 0</strong>'])),
+    Nq('pr4b', 11, 'J = (4 − 7)² − 2 × (−5) =', EV('(4-7)**2-2*(-5)'), J([stepN(1, 'Parenthèses puis puissance', '4 − 7 = −3, puis (−3)² = 9.'), stepN(2, 'Produit', '−2 × (−5) = +10.'), stepN(3, 'Somme', '9 + 10 = 19.'), '✅ <strong>J = 19</strong>'])),
+    Nq('pr4c', 11, 'Pour x = −2, calcule 3x² − 4x + 5 :', EV('3*(-2)**2-4*(-2)+5'), J([stepN(1, 'Remplacer', '3 × (−2)² − 4 × (−2) + 5.'), stepN(2, 'Puissance puis produits', '3 × 4 + 8 + 5.'), stepN(3, 'Somme', '12 + 8 + 5 = 25.'), '✅ <strong>Résultat : 25</strong>'])),
+    Nq('pr4d', 11, 'Pour x = −2, calcule (x − 5)(2x + 1) :', EV('(-2-5)*(2*(-2)+1)'), J([stepN(1, 'Parenthèses', 'x − 5 = −7 et 2x + 1 = 2 × (−2) + 1 = −3.'), stepN(2, 'Produit', '(−7) × (−3) = 21.'), '✅ <strong>Résultat : 21</strong>']))]);
+card('interactifs', 'pr5', '🔎', 'Priorité 5 – Trouver l\'erreur', 'Section 11',
+    'Trois élèves ont fait une erreur. Pour chacun, donne le <strong>bon résultat</strong>.<br>Andréa : 3 − 4 × (−2) = −1 × (−2) = 2.<br>Jade : (−2)² = −4.<br>Louis : 5 + 2 × (−3) = 7 × (−3) = −21.', [
+    Nq('pr5a', 11, 'Bon résultat pour Andréa (3 − 4 × (−2)) :', 11, J([stepN(1, 'Repérer l\'erreur', 'elle a soustrait avant de multiplier.'), stepN(2, 'Corriger', '3 − 4 × (−2) = 3 − (−8) = 3 + 8 = 11.'), '✅ <strong>11</strong>'])),
+    Nq('pr5b', 11, 'Bon résultat pour Jade ((−2)²) :', 4, J([stepN(1, 'Repérer l\'erreur', '(−2)² = (−2) × (−2) : le produit de deux négatifs est positif.'), '✅ <strong>(−2)² = 4</strong> (c\'est −2² qui vaut −4).'])),
+    Nq('pr5c', 11, 'Bon résultat pour Louis (5 + 2 × (−3)) :', -1, J([stepN(1, 'Repérer l\'erreur', 'il a additionné avant de multiplier.'), stepN(2, 'Corriger', '5 + 2 × (−3) = 5 + (−6) = −1.'), '✅ <strong>−1</strong>']))]);
+
+/* ---------------------------------------------------------------- V. DANS LE STYLE DU MANUEL */
+group('interactifs', 'V. Dans le style du manuel');
+card('interactifs', 'jv1', '📺', 'Jeu 1 – Un jeu télévisé', 'Problème',
+    'Chaque joueur répond à <strong>8 questions</strong> : <strong>+5 points</strong> par bonne réponse, <strong>−2 points</strong> par mauvaise réponse.<br>Lucas : 6 bonnes réponses ; Juliette : 3 bonnes ; Leïla : 2 bonnes ; Esteban : aucune.', [
+    Nq('jv1a', 8, 'Score de Lucas :', 26, J([stepN(1, 'Bonnes réponses', '6 × 5 = 30.'), stepN(2, 'Mauvaises réponses', '2 mauvaises : 2 × (−2) = −4.'), stepN(3, 'Total', '30 + (−4) = 26.'), '✅ <strong>26 points</strong>'])),
+    Nq('jv1b', 8, 'Score de Juliette :', 5, J([stepN(1, 'Bonnes réponses', '3 × 5 = 15.'), stepN(2, 'Mauvaises réponses', '5 mauvaises : 5 × (−2) = −10.'), stepN(3, 'Total', '15 + (−10) = 5.'), '✅ <strong>5 points</strong>'])),
+    Nq('jv1c', 8, 'Score de Leïla :', -2, J([stepN(1, 'Bonnes réponses', '2 × 5 = 10.'), stepN(2, 'Mauvaises réponses', '6 mauvaises : 6 × (−2) = −12.'), stepN(3, 'Total', '10 + (−12) = −2.'), '✅ <strong>−2 points</strong>'])),
+    Nq('jv1d', 8, 'Score d\'Esteban :', -16, J([stepN(1, 'Mauvaises réponses', '8 mauvaises : 8 × (−2) = −16.'), '✅ <strong>−16 points</strong>'])),
+    Lq('jv1e', 3, 'Range les quatre scores dans l\'ordre croissant :', [-16, -2, 5, 26], J([stepN(1, 'Comparer', 'les négatifs : −16 < −2 ; puis le positif le plus petit : 5 ; enfin 26.'), '✅ <strong>−16 < −2 < 5 < 26</strong> (le gagnant est Lucas).']))],
+    { hint: 'ℹ️ Écris les nombres séparés par des points-virgules, du plus petit au plus grand.' });
+card('interactifs', 'jv2', '🧮', 'Jeu 2 – Programme de calcul', 'Problème',
+    'Programme : choisir un nombre x ; le multiplier par −3 ; ajouter 6 ; multiplier le résultat par 2.', [
+    Nq('jv2a', 8, 'Résultat pour x = 5 :', -18, J([stepN(1, 'Pas à pas', '5 × (−3) = −15 ; −15 + 6 = −9 ; −9 × 2 = −18.'), '✅ <strong>−18</strong>'])),
+    Nq('jv2b', 8, 'Résultat pour x = −4 :', 36, J([stepN(1, 'Pas à pas', '−4 × (−3) = 12 ; 12 + 6 = 18 ; 18 × 2 = 36.'), '✅ <strong>36</strong>'])),
+    Nq('jv2c', 8, 'Résultat pour x = −1,5 :', 21, J([stepN(1, 'Pas à pas', '−1,5 × (−3) = 4,5 ; 4,5 + 6 = 10,5 ; 10,5 × 2 = 21.'), '✅ <strong>21</strong>'])),
+    Nq('jv2d', 9, 'Quel nombre faut-il choisir pour obtenir 0 ?', 2, J([stepN(1, 'Remonter le programme', 'il faut que x × (−3) + 6 = 0, donc x × (−3) = −6.'), stepN(2, 'Conclure', 'x = (−6) ÷ (−3) = 2.'), '✅ <strong>On choisit 2</strong> (vérification : 2 × (−3) + 6 = 0).']))]);
+card('interactifs', 'jv3', '🛗', 'Jeu 3 – L\'ascenseur', 'Problème',
+    'Un immeuble a 3 niveaux de parking (étages −1, −2, −3), un rez-de-chaussée (étage 0) et des étages jusqu\'au 6. Un ascenseur part de l\'étage 4, <strong>descend de 7 étages</strong>, <strong>monte de 3</strong>, puis <strong>descend de 2</strong>.', [
+    Nq('jv3a', 10, 'À quel étage s\'arrête-t-il ?', -2, J([stepN(1, 'Premier déplacement', '4 − 7 = −3 (troisième sous-sol).'), stepN(2, 'Deuxième déplacement', '−3 + 3 = 0 (rez-de-chaussée).'), stepN(3, 'Troisième déplacement', '0 − 2 = −2.'), '✅ <strong>Il s\'arrête à l\'étage −2.</strong>'])),
+    Nq('jv3b', 5, 'Combien d\'étages a-t-il parcourus en tout ?', 12, J([stepN(1, 'Additionner les distances', '7 + 3 + 2 = 12.'), '✅ <strong>12 étages parcourus</strong> (alors que l\'écart final avec le départ est 4 − (−2) = 6 étages).']))]);
+card('interactifs', 'jv4', '✖️', 'Jeu 4 – Signes de produits et de quotients', 'Section 8',
+    'Donne le <strong>signe</strong> (positif ou négatif) de chaque expression, <strong>sans la calculer</strong>.', [
+    Tq('jv4a', 8, '(−4) × (−7) × (−2) :', ['negatif', 'neg', '-', '−', 'moins'], J(['3 facteurs négatifs : nombre impair.', '✅ <strong>Signe négatif</strong> (résultat −56).'])),
+    Tq('jv4b', 8, '(−5) × (−1) × (−3) × (−8) :', ['positif', 'pos', '+', 'plus'], J(['4 facteurs négatifs : nombre pair.', '✅ <strong>Signe positif</strong> (résultat 120).'])),
+    Tq('jv4c', 8, '(−3) × (−5) × (−2) × (−4) × (−1) :', ['negatif', 'neg', '-', '−', 'moins'], J(['5 facteurs négatifs : nombre impair.', '✅ <strong>Signe négatif</strong> (résultat −120).'])),
+    Tq('jv4d', 9, FR('(−3) × 5', '(−2) × (−4)') + ' :', ['negatif', 'neg', '-', '−', 'moins'], J(['Numérateur négatif (un facteur négatif), dénominateur positif (deux facteurs négatifs).', '✅ <strong>Signe négatif</strong> (résultat −15/8).']))],
+    { hint: 'ℹ️ Écris « positif » ou « négatif ». Un produit est négatif si le nombre de facteurs négatifs est impair.' });
+card('interactifs', 'jv5', '💡', 'Jeu 5 – Calcul astucieux et facteur manquant', 'Section 8',
+    'Regroupe intelligemment pour calculer vite, puis complète.', [
+    Nq('jv5a', 8, '(−25) × 7 × (−4) =', 700, J(['On regroupe (−25) × (−4) = 100, puis 100 × 7 = 700.', '✅ <strong>700</strong>'])),
+    Nq('jv5b', 10, '17 + (−38) + 23 + (−12) =', -10, J(['(17 + 23) + (−38 − 12) = 40 + (−50) = −10.', '✅ <strong>−10</strong>'])),
+    Nq('jv5c', 8, '(−4) × … = 28. Le facteur manquant est :', -7, J(['28 ÷ (−4) = −7.', '✅ <strong>−7</strong>'])),
+    Nq('jv5d', 9, '… ÷ (−3) = −8. Le nombre manquant est :', 24, J(['(−8) × (−3) = 24.', '✅ <strong>24</strong>']))]);
+card('interactifs', 'jv6', '🌡️', 'Jeu 6 – Température moyenne', 'Problème',
+    'Relevés de température (en °C) pendant 5 jours : −4 ; −7 ; 2 ; −1 ; −5.', [
+    Nq('jv6a', 10, 'Calcule la température moyenne :', -3, J([stepN(1, 'Somme', '−4 + (−7) + 2 + (−1) + (−5) = −15.'), stepN(2, 'Diviser par 5', '−15 ÷ 5 = −3.'), '✅ <strong>Moyenne : −3 °C</strong>'])),
+    Nq('jv6b', 7, 'Écart entre le jour le plus chaud et le plus froid :', 9, J(['Plus chaud : 2 ; plus froid : −7. Écart : 2 − (−7) = 9.', '✅ <strong>9 °C</strong>']))]);
+
+group('interactifs', 'VI. 🎲 Variantes à nombres aléatoires (entraînement libre)');
 
 /* ---------------------------------------------------------------- EXERCICES TYPE BREVET */
+group('brevet', 'I. Exercices du chapitre');
 card('brevet', 'br1', '🌨️', 'Exercice Brevet 1 – Les températures de la semaine', 'Type Brevet (inspiré d\'annales)',
     'Le tableau donne la température relevée chaque jour à 7 h dans une station de montagne.<div class="table-scroll"><table class="recap-table"><tr><th>Jour</th><th>lun.</th><th>mar.</th><th>mer.</th><th>jeu.</th><th>ven.</th><th>sam.</th><th>dim.</th></tr><tr><td>Température (°C)</td><td>3</td><td>−2</td><td>−5</td><td>0</td><td>−7</td><td>−1</td><td>4</td></tr></table></div>', [
     Tq('b1a', 3, '1) Jour le plus froid :', ['vendredi', 'ven', 'ven.'], J([stepN(1, 'Comparer les négatifs', '−7 < −5 < −2 < −1 : le plus petit est −7 (le plus éloigné de 0).'), '✅ <strong>Le jour le plus froid est le vendredi (−7 °C).</strong>'])),
@@ -1783,6 +2041,76 @@ card('brevet', 'br7', '✍️', 'Exercice Brevet 7 – Calculer en détaillant',
     Nq('b7d', 10, 'D = 15 − (4 − 10 + 2) =', 19, J([stepN(1, 'La parenthèse', '4 − 10 + 2 = −6 + 2 = −4.'), stepN(2, 'Soustraire', 'D = 15 − (−4) = 15 + 4 = 19.'), '✅ <strong>D = 19</strong>']))],
     { r: 'A = −6 ; B = 48 ; C = −3 ; D = 19.' });
 
+/* ---------------------------------------------------------------- BREVET : DANS L'ESPRIT DES SUJETS 2026 */
+group('brevet', 'II. Dans l\'esprit des brevets 2026');
+const BADGE26 = 'Type Brevet 2026';
+card('brevet', 'br8', '⚡', 'Exercice Brevet 8 – Questions flash', BADGE26 + ' – sans justification',
+    '<em>Pour chaque question, écris uniquement la réponse.</em>', [
+    Nq('b8a', 11, '1) A = 2,5 − 5,5 + 3 × 4 =', 9, J([stepN(1, 'Priorité', '3 × 4 = 12.'), stepN(2, 'Suite', '2,5 − 5,5 = −3, puis −3 + 12 = 9.'), '✅ <strong>A = 9</strong>'])),
+    Nq('b8b', 3, '2) Températures minimales à Strasbourg pendant cinq jours de février : 0 ; −1 ; 3 ; 7 ; 1 (en °C). Médiane :', 1, J(['On range : −1 < 0 < 1 < 3 < 7. Il y a 5 valeurs : la 3ᵉ est la médiane.', '✅ <strong>Médiane : 1 °C</strong>'])),
+    Pq('b8c', 4, '3) Symétrique de A(−4 ; 2) par rapport à l\'origine :', [4, -2], J(['Le symétrique par rapport à l\'origine a des coordonnées <em>opposées</em>.', '✅ <strong>(4 ; −2)</strong>'])),
+    Nq('b8d', 11, '4) f(x) = (x − 1)(x + 3). Calcule f(−4) :', 5, J(['f(−4) = (−4 − 1)(−4 + 3) = (−5) × (−1) = 5.', '✅ <strong>f(−4) = 5</strong>'])),
+    Nq('b8e', 11, '5) (−3)² − 3² =', 0, J(['(−3)² = 9 et 3² = 9, donc 9 − 9 = 0.', '✅ <strong>0</strong>'])),
+    Nq('b8f', 2, '6) Distance entre les points d\'abscisses −7 et 5 sur une droite graduée :', 12, J(['Distance : 5 − (−7) = 12.', '✅ <strong>12</strong>']))],
+    { r: 'A = 9 ; médiane = 1 ; symétrique (4 ; −2) ; f(−4) = 5 ; (−3)² − 3² = 0 ; distance = 12.' });
+card('brevet', 'br9', '🧮', 'Exercice Brevet 9 – Programme de calcul', BADGE26,
+    '<strong>Programme A</strong> : choisir un nombre ; ajouter 4 ; multiplier le résultat par −3 ; ajouter le double du nombre de départ.', [
+    Nq('b9a', 8, '1) Résultat en partant de 2 :', -14, J([stepN(1, 'Ajouter 4', '2 + 4 = 6.'), stepN(2, 'Multiplier par (−3)', '6 × (−3) = −18.'), stepN(3, 'Ajouter le double de 2', '−18 + 4 = −14.'), '✅ <strong>On obtient −14.</strong>'])),
+    Nq('b9b', 8, '2) Résultat en partant de −7 :', -5, J([stepN(1, 'Ajouter 4', '−7 + 4 = −3.'), stepN(2, 'Multiplier par (−3)', '(−3) × (−3) = 9.'), stepN(3, 'Ajouter le double de −7', '9 + (−14) = −5.'), '✅ <strong>On obtient −5.</strong>'])),
+    Nq('b9c', 10, '3) En notant x le nombre de départ, le résultat s\'écrit sous la forme ax + b. Donne a :', -1, J([stepN(1, 'Écrire', '(x + 4) × (−3) + 2x.'), stepN(2, 'Développer', '−3x − 12 + 2x.'), stepN(3, 'Réduire', '−3x + 2x = −x, donc le résultat est −x − 12.'), '✅ <strong>a = −1</strong> (et b = −12).'])),
+    Nq('b9d', 10, '4) Donne b :', -12, J(['Le résultat est −x − 12 : la constante est −12.', '✅ <strong>b = −12</strong>'])),
+    Nq('b9e', 9, '5) Quel nombre faut-il choisir pour obtenir 0 ?', -12, J([stepN(1, 'Équation', '−x − 12 = 0, donc −x = 12.'), stepN(2, 'Conclure', 'x = −12.'), stepN(3, 'Vérifier', '(−12 + 4) × (−3) + 2 × (−12) = 24 − 24 = 0.'), '✅ <strong>On choisit −12.</strong>']))],
+    { r: 'En partant de 2 on obtient −14 ; de −7 on obtient −5 ; le résultat est −x − 12 ; pour obtenir 0 il faut choisir −12.' });
+card('brevet', 'br10', '🧮', 'Exercice Brevet 10 – Deux programmes de calcul', BADGE26,
+    '<strong>Programme A</strong> : choisir un nombre ; lui ajouter 5 ; puis lui soustraire 3 ; multiplier les deux nombres obtenus.<br><strong>Programme B</strong> : choisir un nombre ; calculer son carré ; soustraire 4.', [
+    Nq('b10a', 8, '1) Résultat du programme A en partant de 1 :', -12, J([stepN(1, 'Deux nombres', '1 + 5 = 6 et 1 − 3 = −2.'), stepN(2, 'Produit', '6 × (−2) = −12.'), '✅ <strong>On obtient −12.</strong>'])),
+    Nq('b10b', 11, '2) Résultat du programme B en partant de −4 :', 12, J([stepN(1, 'Carré', '(−4)² = 16.'), stepN(2, 'Soustraire 4', '16 − 4 = 12.'), '✅ <strong>Résultat : 12</strong>'])),
+    Lq('b10c', 11, '3) Quels nombres de départ donnent 5 avec le programme B ? (écris-les du plus petit au plus grand)', [-3, 3], J([stepN(1, 'Équation', 'x² − 4 = 5, donc x² = 9.'), stepN(2, 'Résoudre', 'x = 3 ou x = −3.'), '✅ <strong>On peut choisir −3 ou 3.</strong>'])),
+    Nq('b10d', 8, '4) Résultat du programme A en partant de −1 :', -16, J([stepN(1, 'Deux nombres', '−1 + 5 = 4 et −1 − 3 = −4.'), stepN(2, 'Produit', '4 × (−4) = −16.'), '✅ <strong>On obtient −16</strong> (et x² + 2x − 15 = 1 − 2 − 15 = −16 : on retrouve la même valeur).'])),
+    Nq('b10e', 10, '5) Pour quel nombre les deux programmes donnent-ils le même résultat ?', 5.5, J([stepN(1, 'Écrire A(x)', '(x + 5)(x − 3) = x² + 2x − 15.'), stepN(2, 'Équation', 'x² + 2x − 15 = x² − 4, donc 2x = 11.'), stepN(3, 'Conclure', 'x = 5,5.'), stepN(4, 'Vérifier', 'A : 10,5 × 2,5 = 26,25 ; B : 5,5² − 4 = 26,25.'), '✅ <strong>x = 5,5</strong>']))],
+    { hint: 'ℹ️ Pour la question 3, écris par exemple : −3 ; 3', r: 'A(1) = −12 ; B(−4) = 12 ; B donne 5 pour −3 et 3 ; A(−1) = −16 ; les deux programmes sont égaux pour x = 5,5.' });
+card('brevet', 'br11', '🌨️', 'Exercice Brevet 11 – Les températures de février', BADGE26,
+    'Températures minimales (en °C) relevées à Strasbourg pendant 10 jours : <strong>−5 ; −2 ; 0 ; 3 ; −4 ; 1 ; −2 ; 6 ; −1 ; 2</strong>.', [
+    Nq('b11a', 10, '1) Température moyenne sur ces 10 jours :', -0.2, J([stepN(1, 'Somme', '−5 − 2 + 0 + 3 − 4 + 1 − 2 + 6 − 1 + 2 = −2.'), stepN(2, 'Diviser par 10', '−2 ÷ 10 = −0,2.'), '✅ <strong>Moyenne : −0,2 °C</strong>'])),
+    Nq('b11b', 3, '2) Médiane de la série :', -0.5, J([stepN(1, 'Ranger', '−5 < −4 < −2 = −2 < −1 < 0 < 1 < 2 < 3 < 6.'), stepN(2, 'Milieu', '10 valeurs : la médiane est la moyenne des 5ᵉ et 6ᵉ valeurs : (−1 + 0) ÷ 2 = −0,5.'), '✅ <strong>Médiane : −0,5 °C</strong>'])),
+    Nq('b11c', 7, '3) Étendue de la série :', 11, J(['Étendue = plus grande − plus petite : 6 − (−5) = 11.', '✅ <strong>Étendue : 11 °C</strong>'])),
+    Nq('b11d', 3, '4) Pourcentage de jours où la température est négative (en %) :', 50, J([stepN(1, 'Compter', 'valeurs négatives : −5, −2, −4, −2, −1, soit 5 jours.'), stepN(2, 'Pourcentage', '5 ÷ 10 = 0,5 = 50 %.'), '✅ <strong>50 % des jours</strong>']))],
+    { r: 'Moyenne −0,2 °C ; médiane −0,5 °C ; étendue 11 °C ; 50 % des jours sont négatifs.' });
+card('brevet', 'br12', '📐', 'Exercice Brevet 12 – Dans un repère', BADGE26,
+    'Dans le repère ci-dessous (unité : 1 cm), on place les points A(−4 ; 3), B(−4 ; −2) et C(3 ; −2).', [
+    Pq('b12a', 4, '1) Symétrique de A par rapport à l\'origine :', [4, -3], J(['On change les deux signes.', '✅ <strong>(4 ; −3)</strong>'])),
+    Nq('b12b', 4, '2) Longueur AB (en cm) :', 5, J([stepN(1, 'Même abscisse', 'A et B ont la même abscisse : AB = 3 − (−2) = 5.'), '✅ <strong>AB = 5 cm</strong>'])),
+    Nq('b12c', 4, '3) Longueur BC (en cm) :', 7, J([stepN(1, 'Même ordonnée', 'B et C ont la même ordonnée : BC = 3 − (−4) = 7.'), '✅ <strong>BC = 7 cm</strong>'])),
+    Nq('b12d', 8, '4) ABC est rectangle en B. Son aire (en cm²) :', 17.5, J([stepN(1, 'Rectangle', '(AB) est verticale et (BC) horizontale : elles sont perpendiculaires.'), stepN(2, 'Aire', '(5 × 7) ÷ 2 = 17,5.'), '✅ <strong>Aire : 17,5 cm²</strong>'])),
+    Nq('b12e', 11, '5) Longueur AC, arrondie au dixième (en cm) :', 8.6, J([stepN(1, 'Pythagore', 'AC² = AB² + BC² = 25 + 49 = 74.'), stepN(2, 'Racine carrée', 'AC = √74 ≈ 8,6.'), '✅ <strong>AC ≈ 8,6 cm</strong>'])),
+    Pq('b12f', 4, '6) Coordonnées du point D tel que ABCD soit un rectangle :', [3, 3], J(['D a l\'abscisse de C et l\'ordonnée de A.', '✅ <strong>D(3 ; 3)</strong>']))],
+    { fig: '<img alt="Repère avec les points A, B et C" src="data:image/png;base64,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"><figcaption>Les points A(−4 ; 3), B(−4 ; −2) et C(3 ; −2)</figcaption>',
+      r: 'Symétrique de A : (4 ; −3) ; AB = 5 cm ; BC = 7 cm ; aire 17,5 cm² ; AC ≈ 8,6 cm ; D(3 ; 3).' });
+card('brevet', 'br13', '🏔️', 'Exercice Brevet 13 – Température en montagne', BADGE26,
+    'Quand l\'altitude augmente de 1 000 m, la température baisse en moyenne de 6,5 °C. Au niveau de la mer, il fait 15 °C. À une altitude de h kilomètres, la température est T = 15 − 6,5 × h.', [
+    Nq('b13a', 11, '1) Température à 2 000 m d\'altitude (h = 2), en °C :', 2, J(['T = 15 − 6,5 × 2 = 15 − 13 = 2.', '✅ <strong>2 °C</strong>'])),
+    Nq('b13b', 11, '2) Température au sommet du mont Blanc (h = 4,8), en °C :', -16.2, J([stepN(1, 'Produit', '6,5 × 4,8 = 31,2.'), stepN(2, 'Soustraction', '15 − 31,2 = −16,2.'), '✅ <strong>−16,2 °C</strong>'])),
+    Nq('b13c', 7, '3) Variation de température entre le niveau de la mer et le sommet (en °C) :', -31.2, J(['Variation = valeur finale − valeur initiale : −16,2 − 15 = −31,2.', '✅ <strong>La température baisse de 31,2 °C.</strong>'])),
+    Nq('b13d', 10, '4) À quelle altitude fait-il −10 °C ? (en m, arrondi au mètre)', 3846, J([stepN(1, 'Équation', '15 − 6,5h = −10, donc 6,5h = 25.'), stepN(2, 'Résoudre', 'h = 25 ÷ 6,5 ≈ 3,846 km.'), '✅ <strong>Environ 3 846 m</strong>']))],
+    { r: 'À 2 000 m : 2 °C ; au sommet du mont Blanc : −16,2 °C ; variation : −31,2 °C ; −10 °C à environ 3 846 m.' });
+card('brevet', 'br14', '📊', 'Exercice Brevet 14 – Un tableur : le compte de Zoé', BADGE26,
+    'Zoé suit son compte bancaire avec un tableur. Au départ, le solde est de <strong>120 €</strong> (cellule C2). La colonne B donne les opérations (positif : crédit ; négatif : débit), la colonne C le solde après l\'opération.<br>Opérations : <strong>−45 ; +30 ; −85,5 ; +200 ; −150</strong> (en €).', [
+    Lq('b14a', 5, '1) Soldes après chaque opération (sépare par des ;) :', [75, 105, 19.5, 219.5, 69.5], J(['120 − 45 = 75 ; 75 + 30 = 105 ; 105 − 85,5 = 19,5 ; 19,5 + 200 = 219,5 ; 219,5 − 150 = 69,5.', '✅ <strong>75 ; 105 ; 19,5 ; 219,5 ; 69,5 (en €)</strong>'])),
+    Tq('b14b', 5, '2) Formule à saisir en C3, puis à étirer vers le bas :', ['=c2+b3', '=b3+c2', 'c2+b3', 'b3+c2'], J(['Le solde est le solde précédent plus l\'opération.', '✅ <strong>= C2 + B3</strong>'])),
+    Nq('b14c', 3, '3) Solde le plus bas (en €) :', 19.5, J(['En comparant les soldes 75 ; 105 ; 19,5 ; 219,5 ; 69,5 : le plus petit est 19,5.', '✅ <strong>19,5 €</strong>'])),
+    Nq('b14d', 7, '4) Variation totale du solde depuis le début (en €) :', -50.5, J(['69,5 − 120 = −50,5 (on retrouve −45 + 30 − 85,5 + 200 − 150 = −50,5).', '✅ <strong>Le solde a baissé de 50,5 €.</strong>']))],
+    { hint: 'ℹ️ Pour la formule, écris par exemple : = A1 + B1', r: 'Soldes : 75 ; 105 ; 19,5 ; 219,5 ; 69,5 ; formule = C2 + B3 ; solde minimal 19,5 € ; variation −50,5 €.' });
+card('brevet', 'br15', '✅', 'Exercice Brevet 15 – Vrai ou faux ? Calculs et priorités', BADGE26,
+    'Pour chaque affirmation, dis si elle est <strong>vraie</strong> ou <strong>fausse</strong> (puis justifie sur ton cahier). Termine par deux calculs.', [
+    Tq('b15a', 11, '1) « −2² = 4. » (vrai/faux)', ['faux', 'f'], J(['−2² = −(2 × 2) = −4. C\'est (−2)² qui vaut 4.', '✅ <strong>Faux</strong>'])),
+    Tq('b15b', 8, '2) « Le produit de 5 nombres négatifs est négatif. » (vrai/faux)', ['vrai', 'v'], J(['Le nombre de facteurs négatifs (5) est impair, donc le produit est négatif.', '✅ <strong>Vrai</strong>'])),
+    Tq('b15c', 6, '3) « L\'opposé d\'un nombre est toujours négatif. » (vrai/faux)', ['faux', 'f'], J(['Contre-exemple : l\'opposé de −3 est 3, qui est positif.', '✅ <strong>Faux</strong>'])),
+    Tq('b15d', 11, '4) « −3 est solution de x² + 2x − 3 = 0. » (vrai/faux)', ['vrai', 'v'], J(['(−3)² + 2 × (−3) − 3 = 9 − 6 − 3 = 0.', '✅ <strong>Vrai</strong>'])),
+    Nq('b15e', 11, '5) A = (−5 + 2) × (−4) − (−3)² =', 3, J([stepN(1, 'Parenthèses', '−5 + 2 = −3.'), stepN(2, 'Produit et puissance', '(−3) × (−4) = 12 et (−3)² = 9.'), stepN(3, 'Soustraction', '12 − 9 = 3.'), '✅ <strong>A = 3</strong>'])),
+    Nq('b15f', 11, '6) B = ' + FR('−12 + (−6)', '−3') + ' − 2 × (−4)² =', -26, J([stepN(1, 'Quotient', 'numérateur −18 ; (−18) ÷ (−3) = 6.'), stepN(2, 'Puissance puis produit', '(−4)² = 16 et 2 × 16 = 32.'), stepN(3, 'Soustraction', '6 − 32 = −26.'), '✅ <strong>B = −26</strong>']))],
+    { r: 'Faux ; vrai ; faux ; vrai ; A = 3 ; B = −26.' });
+
+
     /* ================= RENDU DES CARTES D'EXERCICES (à partir des données ci-dessus) ================= */
     const interactifsKeys = EXLIST.interactifs.filter(c => c.qs).flatMap(c => c.qs.map(q => q.key));
     const brevetKeys = EXLIST.brevet.filter(c => c.qs).flatMap(c => c.qs.map(q => q.key));
@@ -1790,6 +2118,7 @@ card('brevet', 'br7', '✍️', 'Exercice Brevet 7 – Calculer en détaillant',
     function cardHTML(c) {
         let h = '<div class="exercice-card-import" id="card-' + c.id + '"><div class="card-header"><h4>' + c.icon + ' ' + c.title + '</h4><div class="' + (c.tab === 'brevet' ? 'badge-brevet' : 'badge-import') + '">' + c.badge + '</div></div><div class="card-body">';
         h += '<div class="question">' + c.intro + '</div>';
+        if (c.fig) h += '<div class="exercise-figure">' + c.fig + '</div>';
         if (c.qcm) {
             c.qs[0].opts.forEach((o, i) => { h += '<div class="input-group"><label>' + 'ABCD'[i] + ') ' + o[0] + '</label><button class="verify" id="btn_' + c.qs[0].key + '_' + i + '" onclick="checkQ(\'' + c.qs[0].key + '\',' + i + ')">✔️ Vérifier</button></div>'; });
         } else {
@@ -1835,7 +2164,7 @@ card('brevet', 'br7', '✍️', 'Exercice Brevet 7 – Calculer en détaillant',
     const FULL_SOLUTIONS = {};
     ['interactifs', 'brevet'].forEach(tab => EXLIST[tab].forEach(c => {
         if (!c.qs || c.qcm) return;
-        FULL_SOLUTIONS[c.solId] = { s: c.qs.map(q => [plainLbl(q.label), q.sol]), r: c.r || '' };
+        FULL_SOLUTIONS[c.solId] = { s: c.qs.map(q => [plainLbl(q.label), q.sol]), r: c.r || '', fig: c.fig || '' };
     }));
 
     /* ================= GESTION DES SCORES ET DU CERTIFICAT ================= */
@@ -1996,7 +2325,7 @@ function shuffleOptions(options, correctIndex) { const tagged = options.map((opt
 function distinctInts(n, min, max) { const set = new Set(); let g = 0; while (set.size < n && g < 3000) { set.add(randInt(min, max)); g++; } return Array.from(set); }
 
 /* ================= SYSTÈME DE PROGRESSION PAR QUIZ ================= */
-const TOTAL_SECTIONS = 10;
+const TOTAL_SECTIONS = 11;
 const sectionNames = {
     1: "Nombres relatifs",
     2: "Droite graduée",
@@ -2007,9 +2336,10 @@ const sectionNames = {
     7: "Soustraire",
     8: "Multiplier",
     9: "Diviser",
-    10: "Enchaînements"
+    10: "Enchaînements",
+    11: "Priorités opératoires"
 };
-const NOTION_ICONS = { 1: '🌡️', 2: '📏', 3: '⚖️', 4: '🗺️', 5: '➕', 6: '🪞', 7: '➖', 8: '✖️', 9: '➗', 10: '🔗' };
+const NOTION_ICONS = { 1: '🌡️', 2: '📏', 3: '⚖️', 4: '🗺️', 5: '➕', 6: '🪞', 7: '➖', 8: '✖️', 9: '➗', 10: '🔗', 11: '🧮' };
 
 /* Construit une question à choix : la bonne réponse + au moins 2 mauvaises (sans doublon), puis mélange. */
 function mcq(q, correct, wrongs) {
@@ -2325,6 +2655,39 @@ const quizGenerators = {
             qs.push(mcq('Un compte contient ' + s + ' €. Opérations : ' + ops.map(spN).join(' € ; ') + ' €. Quel est le solde final ?', sN(fin) + ' €', [sN(fin + 2 * Math.abs(ops[2])) + ' €', sN(-fin) + ' €', sN(s + Math.abs(ops[0]) + ops[1] + Math.abs(ops[2])) + ' €']));
         }
         return qs;
+    },
+    /* 11. Priorités opératoires */
+    11: function () {
+        const qs = [];
+        {
+            const a = randInt(2, 9), b = randInt(2, 9), c = -randInt(2, 9);
+            qs.push(mcq('Dans le calcul ' + a + ' + ' + b + ' × ' + pN(c) + ', quelle opération faut-il effectuer en premier ?', b + ' × ' + pN(c), [a + ' + ' + b, 'On commence toujours par l\'addition.', 'Peu importe : le résultat est le même.']));
+        }
+        {
+            const a = randInt(2, 9), b = randInt(2, 6), c = -randInt(2, 6), r = a + b * c;
+            qs.push(mcq('Calcule ' + a + ' + ' + b + ' × ' + pN(c) + '.', sN(r), [sN((a + b) * c), sN(a - b * c), sN(-r), sN(r + 2 * b)]));
+        }
+        {
+            const a = randInt(2, 9), b = a + randInt(1, 5), c = nz(-6, 6), r = (a - b) * c;
+            qs.push(mcq('Calcule (' + a + ' − ' + b + ') × ' + pN(c) + '.', sN(r), [sN(a - b * c), sN(-r), sN(a * c - b), sN(r + c)]));
+        }
+        {
+            const n = randInt(3, 9);
+            qs.push(mcq('Que vaut −' + n + '² (sans parenthèses) ?', sN(-n * n), [sN(n * n), sN(-2 * n), sN(2 * n)]));
+        }
+        {
+            const t = pickOne([[24, 4, 3], [36, 6, 2], [18, 3, 2], [40, 5, 2], [30, 5, 3]]), r = t[0] / t[1] * t[2];
+            qs.push(mcq('Calcule ' + t[0] + ' ÷ ' + t[1] + ' × ' + t[2] + ' (à priorité égale, on va de gauche à droite).', sN(r), [sN(rnd(t[0] / (t[1] * t[2]))), sN(r + t[2]), sN(-r)]));
+        }
+        {
+            const d = randInt(2, 5), q = nz(-6, 6), y = randInt(2, 4), z = nz(-5, 5), x = d * q - y * z;
+            qs.push(mcq('Calcule la fraction dont le numérateur est ' + sN(x) + ' + ' + y + ' × ' + pN(z) + ' et le dénominateur est ' + d + '.', sN(q), [sN(q + 1), sN(-q), sN(rnd((x + y) * z / d)), sN(q - 1)]));
+        }
+        {
+            const a = randInt(10, 30), b = randInt(2, 9), c = randInt(2, 9), dd = randInt(2, 4), r = a - (b - c) * dd;
+            qs.push(mcq('Calcule ' + a + ' − (' + b + ' − ' + c + ') × ' + dd + '.', sN(r), [sN((a - (b - c)) * dd), sN(a + (b - c) * dd), sN(-r), sN(a - b - c * dd)]));
+        }
+        return qs;
     }
 };
 
@@ -2459,8 +2822,8 @@ const quizGenerators = {
     } catch (e) { /* ignore */ }
 
     
-    const notionsDuChapitre = ["Connaître les nombres relatifs", "Repérer un point sur une droite graduée", "Comparer des nombres relatifs", "Repérer un point du plan", "Additionner des nombres relatifs", "Reconnaître deux nombres opposés", "Soustraire avec des nombres relatifs", "Multiplier avec des nombres relatifs", "Diviser avec des nombres relatifs", "Enchaîner additions et soustractions"];
-    const NOTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const notionsDuChapitre = ["Connaître les nombres relatifs", "Repérer un point sur une droite graduée", "Comparer des nombres relatifs", "Repérer un point du plan", "Additionner des nombres relatifs", "Reconnaître deux nombres opposés", "Soustraire avec des nombres relatifs", "Multiplier avec des nombres relatifs", "Diviser avec des nombres relatifs", "Enchaîner additions et soustractions", "Priorités opératoires"];
+    const NOTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     /* ================= FILTRE DU PRÉNOM (CERTIFICAT) ================= */
     // Liste non exhaustive de mots refusés (insultes, propos racistes, violents ou à caractère sexuel).
     // Pour l'enrichir : ajouter des mots en minuscules et SANS accents dans l'un des deux tableaux.
@@ -2679,6 +3042,9 @@ const quizGenerators = {
             gen() { const items = [{ op: '+', n: nz(-12, 12) }, { op: pickOne(['+', '-']), n: nz(-12, 12) }, { op: pickOne(['+', '-']), n: nz(-12, 12) }];
                 const sg = items.map(it => it.op === '-' ? -it.n : it.n), r = sg.reduce((x, y) => x + y, 0);
                 return { q: exprText(items) + ' = ?', ans: r, how: sumLines('A', items).slice(0, -1).concat(['Donc le résultat est ' + sN(r) + '.']) }; } }
+        ,
+        pri: { icon: '🧮', title: 'Priorités éclair', per: 30, kind: 'num', ph: 'ex : −14', tip: 'Parenthèses, puis puissances, puis × et ÷ (de gauche à droite), puis + et −.',
+            gen() { const e = priExpr(); return { q: e.text + ' = ?', ans: e.val, how: e.how.concat(['Donc le résultat est ' + sN(e.val) + '.']) }; } }
     };
 
     const autoGcd = (x, y) => y ? autoGcd(y, x % y) : x;
@@ -2831,7 +3197,7 @@ const quizGenerators = {
     /* ================= AMÉLIORATIONS DE RÉVISION =================
        1. Revoir mes erreurs   2. Lien « Revoir le cours » dans les exercices   3. Contrôle blanc chronométré
        4. Variantes à nombres aléatoires   5. Tableau de bord de maîtrise                                  */
-    const NSEC = 10;
+    const NSEC = 11;
     const LS = { quiz: 'chapitre2_quiz_last', variants: 'chapitre2_variants', cb: 'chapitre2_cb', cbh: 'chapitre2_cb_hist', pass: 'chapitre2_quiz_pass', qerr: 'chapitre2_quiz_err', exerr: 'chapitre2_ex_err' };
     const notionOfKey = k => KEY_NOTIONS[k] || null;
     function lsGet(k, def) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : def; } catch (e) { return def; } }
@@ -3048,7 +3414,20 @@ const quizGenerators = {
     }
     function openBilan(what) {
         if (what === 'errors') { showErrors(); return; }
-        showErrors();
+        openCB();
+    }
+    function openCB() {
+        const p = document.getElementById('cb-panel'); if (!p) return;
+        p.hidden = false;
+        const z = document.getElementById('cb-zone');
+        if (z && z.dataset.mode !== 'run') cbIdle();
+        setTimeout(() => p.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+    }
+    function closeCB() {
+        const z = document.getElementById('cb-zone');
+        if (z && z.dataset.mode === 'run') { cbAbort(); if (z.dataset.mode === 'run') return; }
+        const p = document.getElementById('cb-panel'); if (p) p.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function showErrors() { const p = document.getElementById('errors-panel'); if (!p || !p.innerHTML) return; p.hidden = false; p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     function toggleErrors() { const p = document.getElementById('errors-panel'); if (!p || !p.innerHTML) return; if (p.hidden) showErrors(); else p.hidden = true; }
@@ -3140,7 +3519,7 @@ const quizGenerators = {
         doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...mut);
         doc.text('Date : ' + new Date().toLocaleDateString('fr-FR'), W - M, y, { align: 'right' });
         y += 10;
-        const cols = [['Notion', 76], ['Dernier quiz', 20], ['Interactifs', 22], ['Brevet', 20], ['Variantes', 22], ['Maîtrise', 22]];
+        const cols = [['Notion', 56], ['Dernier quiz', 20], ['Interactifs', 22], ['Brevet', 20], ['Variantes', 22], ['Contrôle', 20], ['Maîtrise', 22]];
         doc.setFillColor(30, 41, 59); doc.rect(M, y, W - 2 * M, 8, 'F');
         doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(255, 255, 255);
         let x = M; cols.forEach(c => { doc.text(c[0], x + 2, y + 5.4); x += c[1]; });
@@ -3150,7 +3529,7 @@ const quizGenerators = {
             if (p < 75) weak.push(sectionNames[n] + ' (' + p + ' %)');
             doc.setFillColor(n % 2 ? 245 : 255, n % 2 ? 247 : 255, n % 2 ? 250 : 255); doc.rect(M, y, W - 2 * M, 8, 'F');
             doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...dark);
-            const vals = [n + '. ' + sectionNames[n], d.quiz == null ? '-' : d.quiz + ' %', f(d.exI), f(d.exB), f(d.vr)];
+            const vals = [n + '. ' + sectionNames[n], d.quiz == null ? '-' : d.quiz + ' %', f(d.exI), f(d.exB), f(d.vr), d.cb ? d.cb[0] + '/' + d.cb[1] : '-'];
             x = M; vals.forEach((v, i) => { doc.text(String(v), x + 2, y + 5.4); x += cols[i][1]; });
             doc.setFont('helvetica', 'bold'); doc.setTextColor(...(p >= 75 ? [22, 128, 61] : p >= 50 ? [180, 83, 9] : [185, 28, 28]));
             doc.text(p + ' %', x + 2, y + 5.4);
@@ -3158,12 +3537,13 @@ const quizGenerators = {
         }
         doc.setDrawColor(203, 213, 225); doc.rect(M, y - 8 * NSEC - 8, W - 2 * M, 8 * NSEC + 8);
         y += 10;
-        const cb = null;
+        const cb = lsGet(LS.cb, null);
         const lines = [
             ['Quiz du cours réussis', passedQuizCount() + ' / ' + NSEC],
             ['Exercices interactifs', interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' (' + attemptedCount('interactifs') + ' tentés)'],
             ['Exercices type Brevet', brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' bonnes réponses sur ' + brevetKeys.length + ' (' + attemptedCount('brevet') + ' tentés)'],
             ['Automatismes validés', autoValidatedCount() + ' / ' + Object.keys(AUTO1).length],
+            ['Contrôle blanc', cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'],
             ['Erreurs à revoir', String(collectErrors().length)]
         ];
         doc.setFontSize(11);
@@ -3195,13 +3575,14 @@ const quizGenerators = {
         for (let n = 1; n <= NSEC; n++) {
             const d = M[n], p = d.pct == null ? 0 : d.pct;
             if (p < 75) weak.push(sectionNames[n] + ' (' + p + ' %)');
-            L.push(' ' + n + '. ' + sectionNames[n] + ' : ' + p + ' %   [quiz ' + (d.quiz == null ? '—' : d.quiz + ' %') + ' | interactifs ' + f(d.exI) + ' | Brevet ' + f(d.exB) + ' | variantes ' + f(d.vr) + ']');
+            L.push(' ' + n + '. ' + sectionNames[n] + ' : ' + p + ' %   [quiz ' + (d.quiz == null ? '—' : d.quiz + ' %') + ' | interactifs ' + f(d.exI) + ' | Brevet ' + f(d.exB) + ' | variantes ' + f(d.vr) + ' | contrôle ' + (d.cb ? d.cb[0] + '/' + d.cb[1] : '—') + ']');
         }
-        const cb = null;
+        const cb = lsGet(LS.cb, null);
         L.push('');
         L.push('Automatismes validés : ' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length);
         L.push('Quiz du cours réussis : ' + passedQuizCount() + ' / ' + NSEC);
         L.push('Exercices interactifs : ' + interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' — exercices type Brevet : ' + brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' sur ' + brevetKeys.length);
+        L.push('Contrôle blanc : ' + (cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'));
         L.push('Erreurs à revoir : ' + collectErrors().length);
         const pn = partialNote();
         L.push('À retravailler : ' + (weak.length ? weak.join(' ; ') : (pn ? 'impossible à dire pour l\'instant' : 'rien de particulier')));
@@ -3221,7 +3602,7 @@ const quizGenerators = {
 
     /* ---------- 5. tableau de bord de maîtrise ---------- */
     function masteryData() {
-        const quiz = lsGet(LS.quiz, {}), vars = lsGet(LS.variants, {}), cb = null, out = {};
+        const quiz = lsGet(LS.quiz, {}), vars = lsGet(LS.variants, {}), cb = lsGet(LS.cb, null), out = {};
         const full = passedQuizCount() === NSEC;
         for (let n = 1; n <= NSEC; n++) {
             const comps = [], d = { quiz: null, exI: null, exB: null, vr: null, cb: null, pct: null };
@@ -3260,7 +3641,7 @@ const quizGenerators = {
         }));
         const qe = lsGet(LS.qerr, {});
         Object.keys(qe).forEach(n => (qe[n] || []).forEach(e => out.push({ notion: parseInt(n, 10), label: 'Quiz du cours', quiz: e })));
-        const cb = null;
+        const cb = lsGet(LS.cb, null);
         if (full && cb && cb.errors) cb.errors.forEach(e => out.push({ notion: e.n, label: 'Contrôle blanc', cb: e }));
         return out.sort((x, y) => (x.notion || 99) - (y.notion || 99));
     }
@@ -3271,7 +3652,7 @@ const quizGenerators = {
     }
 
     /* ---------- verrouillage : exercices interactifs (quiz du cours réussis) et Brevet (50 % des exercices interactifs) ---------- */
-    const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
+    const LOCK_LABELS = { automatismes: '⚡ Automatismes', exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
     // « Mon bilan » s'ouvre quand l'élève a tenté au moins la moitié des exercices interactifs ET la moitié des exercices type Brevet
     const attemptedCount = tab => (tab === 'interactifs' ? interactifsKeys : brevetKeys).filter(k => scoreTracker[tab][k] !== undefined).length;
     const bilanNeeded = tab => Math.ceil((tab === 'interactifs' ? interactifsKeys : brevetKeys).length * 0.5);
@@ -3300,6 +3681,10 @@ const quizGenerators = {
             else h += '<button type="button" class="auto-btn" onclick="openTab(\'brevet\')">🎓 Aller aux exercices type Brevet</button>';
             return h;
         }
+        if (id === 'automatismes') {
+            return '<h3>🔒 Automatismes verrouillés</h3><p>Les automatismes se débloquent quand tu as <strong>terminé tout le cours détaillé</strong> : réussis les ' + NSEC + ' quiz (75 % minimum à chacun).</p>' +
+                bar(L.passed, NSEC) + '<p>Quiz réussis : <strong>' + L.passed + ' / ' + NSEC + '</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+        }
         if (id === 'exercices') {
             if (L.quizOK) { const nv = autoValidatedCount(), na = Object.keys(AUTO1).length; return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Dernière étape avant les exercices : réussis les <strong>automatismes</strong> (au moins ' + AUTO_PASS + ' / 10 à chaque série).</p>' + bar(nv, na) + '<p>Séries validées : <strong>' + nv + ' / ' + na + '</strong></p><button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>'; }
             return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Pour t\'entraîner avec les exercices interactifs, tu dois d\'abord <strong>réussir les ' + NSEC + ' quiz du cours détaillé</strong> (75 % minimum à chacun).</p>' +
@@ -3315,10 +3700,10 @@ const quizGenerators = {
     }
     function updateLocks() {
         const passed = passedQuizCount(), ok = interactifsCorrect();
-        const L = { passed, ok, quizOK: passed >= NSEC, autoOK: autoDone(), exercices: passed < NSEC || !autoDone() };
+        const L = { passed, ok, quizOK: passed >= NSEC, autoOK: autoDone(), automatismes: passed < NSEC, exercices: passed < NSEC || !autoDone() };
         L.brevet = L.exercices || ok < interactifsNeeded();
         L.bilan = L.exercices || !bilanReady();
-        ['exercices', 'brevet', 'bilan'].forEach(id => {
+        ['automatismes', 'exercices', 'brevet', 'bilan'].forEach(id => {
             const locked = L[id], panel = document.getElementById(id), btn = document.querySelector('.tab-btn[aria-controls="' + id + '"]');
             if (!panel || !btn) return;
             btn.textContent = (locked ? '🔒 ' : '') + LOCK_LABELS[id];
@@ -3329,6 +3714,8 @@ const quizGenerators = {
                 msg.innerHTML = lockMessage(id, L);
             } else if (msg) msg.remove();
         });
+        const cz = document.getElementById('cb-zone');
+        if (cz && cz.dataset.mode === 'idle') cbIdle();
     }
 
     function renderMastery() {
@@ -3338,8 +3725,8 @@ const quizGenerators = {
         const first = order[0];
         let adv;
         if (eff(first) >= 75 && order.length === NSEC && !autoDone()) adv = '✅ Cours terminé. Réussis maintenant les <strong>automatismes</strong> pour débloquer les exercices interactifs. <a onclick="openTab(\'automatismes\')">Ouvrir les automatismes</a>';
-        else if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours et automatismes validés. Entraîne-toi maintenant avec les exercices interactifs et type Brevet.';
-        else if (eff(first) >= 75 && order.length === NSEC) adv = '🌟 Toutes les notions sont maîtrisées : bravo !';
+        else if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours et automatismes validés. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
+        else if (eff(first) >= 75 && order.length === NSEC) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !<div class="m-cb-link"><button type="button" class="auto-btn cb-go" onclick="openCB()">📝 Contrôle blanc chronométré</button></div>';
         else if (eff(first) >= 75) adv = '✅ Bien joué ! Passe à la suite du cours.';
         else if (M[first].pct == null) adv = '👉 Conseil : commence par la section <b>' + first + ' – ' + sectionNames[first] + '</b> — <a onclick="goToSection(' + first + ')">ouvrir le cours</a>';
         else adv = '👉 Conseil : commence par <b>' + sectionNames[first] + '</b> (' + M[first].pct + ' %) — <a onclick="goToSection(' + first + ')">revoir la section</a>';
@@ -3360,11 +3747,11 @@ const quizGenerators = {
                 const d = M[n], p = d.pct;
                 rows += '<tr><td data-label="Notion">' + NOTION_ICONS[n] + ' <a onclick=\"goToSection(' + n + ')\">' + n + '. ' + sectionNames[n] + '</a></td>' +
                     '<td data-label="Dernier quiz"><span>' + (d.quiz == null ? '—' : d.quiz + ' %') + '</span></td><td data-label="Exercices interactifs">' + cell(d.exI) + '</td><td data-label="Exercices type Brevet">' + cell(d.exB) + '</td>' +
-                    '<td data-label="Exercices variantes (10 dernières)">' + cell(d.vr) + '</td>' +
+                    '<td data-label="Exercices variantes (10 dernières)">' + cell(d.vr) + '</td><td data-label="Contrôle blanc">' + cell(d.cb ? { ok: d.cb[0], tot: d.cb[1] } : null) + '</td>' +
                     '<td data-label="Maîtrise"><div class=\"mbar\"><i style=\"width:' + (p || 0) + '%; background:' + lvlColor(p) + ';\"></i></div><small>' + (p == null ? '0 % (pas encore évalué)' : p + ' %') + '</small></td></tr>';
             }
-            det.innerHTML = '<div class="m-advice" style="text-align:left; margin-bottom:10px;">' + adv + '</div><div class="table-scroll"><table class="recap-table bilan-table"><tr><th>Notion</th><th>Dernier quiz</th><th>Exercices interactifs</th><th>Exercices type Brevet</th><th>Exercices variantes (10 dernières)</th><th>Maîtrise</th></tr>' + rows + '</table></div>' +
-                '<p style="font-size:0.85rem; color:#6c757d;">La maîtrise est la moyenne des résultats disponibles pour la notion (dernier quiz, exercices interactifs, exercices type Brevet, exercices variantes). « — » : pas encore fait. 🟢 75 % et plus · 🟠 50 à 74 % · 🔴 moins de 50 %.</p>';
+            det.innerHTML = '<div class="m-advice" style="text-align:left; margin-bottom:10px;">' + adv + '</div><div class="table-scroll"><table class="recap-table bilan-table"><tr><th>Notion</th><th>Dernier quiz</th><th>Exercices interactifs</th><th>Exercices type Brevet</th><th>Exercices variantes (10 dernières)</th><th>Contrôle blanc</th><th>Maîtrise</th></tr>' + rows + '</table></div>' +
+                '<p style="font-size:0.85rem; color:#6c757d;">La maîtrise est la moyenne des résultats disponibles pour la notion (dernier quiz, exercices interactifs, exercices type Brevet, exercices variantes, contrôle blanc). « — » : pas encore fait. 🟢 75 % et plus · 🟠 50 à 74 % · 🔴 moins de 50 %.</p>';
         }
         renderErrors(errs);
         updateLocks();
@@ -3377,10 +3764,10 @@ const quizGenerators = {
         if (!errs.length) { el.hidden = true; el.innerHTML = ''; return; }
         let html = '<div class="errors-head"><strong>🔍 Mes erreurs (' + errs.length + ')</strong><button type="button" class="errors-close" onclick="hideErrors()">✖ Fermer</button></div>';
         errs.forEach(e => {
-            const n = e.notion, d = e.quiz || e.det;
-            const src = e.quiz ? 'Quiz — section ' + n + ' : ' + sectionNames[n] : e.label;
+            const n = e.notion, d = e.quiz || e.cb || e.det;
+            const src = e.quiz ? 'Quiz — section ' + n + ' : ' + sectionNames[n] : (e.cb ? 'Contrôle blanc' : e.label);
             html += '<div class="err-item"><div class="err-src">' + src + '</div>';
-            if (e.quiz) html += '<div>' + d.q + '</div>';
+            if (e.quiz || e.cb) html += '<div>' + d.q + '</div>';
             if (d) {
                 const given = (d.given != null ? d.given : d.ans);
                 html += '<div class="err-ans">❌ Ta réponse : <b>' + (given ? given : '<em>aucune</em>') + '</b>' + (d.good ? '<br>✅ Bonne réponse : <b>' + d.good + '</b>' : '') + '</div>';
@@ -3417,6 +3804,103 @@ const quizGenerators = {
         recordScore = function (tab, key, ok) { _rs(tab, key, ok); renderMastery(); };
     })();
 
+
+    /* ---------- 3. contrôle blanc chronométré ---------- */
+    const CB_SECONDS = 1200, CB_EXTRA = [5, 8, 10, 11];   // 1 question par notion + 4 sur les notions de calcul
+    let cbState = null;
+    function cbIdle() {
+        const z = document.getElementById('cb-zone'); if (!z) return;
+        z.dataset.mode = 'idle';
+        if (passedQuizCount() < NSEC) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les ' + NSEC + ' quiz du cours</strong>, puis validé les automatismes et t\'es entraîné(e) avec les exercices.</p>' +
+                '<div class="lock-bar"><i style="width:' + Math.round(100 * passedQuizCount() / NSEC) + '%;"></i></div><p>Quiz réussis : <strong>' + passedQuizCount() + ' / ' + NSEC + '</strong></p></div>';
+            return;
+        }
+        if (!autoDone()) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Valide d\'abord les <strong>automatismes</strong> (' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length + ' séries réussies).</p>' +
+                '<button type="button" class="auto-btn" onclick="closeCB(); openTab(\'automatismes\')">Aller aux automatismes</button></div>';
+            return;
+        }
+        if (!bilanReady()) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Entraîne-toi d\'abord : tente au moins la moitié des <strong>exercices interactifs</strong> (' + Math.min(attemptedCount('interactifs'), bilanNeeded('interactifs')) + ' / ' + bilanNeeded('interactifs') + ') et la moitié des <strong>exercices type Brevet</strong> (' + Math.min(attemptedCount('brevet'), bilanNeeded('brevet')) + ' / ' + bilanNeeded('brevet') + ').</p>' +
+                '<button type="button" class="auto-btn" onclick="closeCB(); openTab(\'' + (attemptedCount('interactifs') < bilanNeeded('interactifs') ? 'exercices' : 'brevet') + '\')">Aller m\'entraîner</button></div>';
+            return;
+        }
+        const last = lsGet(LS.cb, null), hist = lsGet(LS.cbh, []);
+        let prev = '';
+        if (last) {
+            const best = Math.max.apply(null, hist.map(h => h.note));
+            prev = '<div class="feedback-info">Dernier contrôle : <b>' + num(last.note) + ' / 20</b> (' + new Date(last.date).toLocaleDateString('fr-FR') + ') · Meilleure note : <b>' + num(best) + ' / 20</b> · ' + hist.length + ' contrôle(s) passé(s)</div>';
+        }
+        z.innerHTML = '<div class="utilite-box"><strong>📝 Comme le jour J :</strong> 15 questions tirées au hasard (1 par notion, plus 4 sur l\'addition, la multiplication, les enchaînements et les priorités), <strong>20 minutes</strong>, une note sur 20 et un bilan par notion. Pas de cours ni de calculatrice : réponds seul(e) !</div>' + prev +
+            '<button type="button" class="auto-btn" onclick="startCB()">▶️ Commencer le contrôle blanc</button>';
+    }
+    function startCB() {
+        if (passedQuizCount() < NSEC) { cbIdle(); return; }
+        document.getElementById('cb-zone').dataset.mode = 'run';
+        const qs = [], seen = new Set();
+        const take = (n, k) => { let got = 0; shuffleArray(quizGenerators[n]()).forEach(q => { if (got < k && !seen.has(q.q)) { seen.add(q.q); qs.push(Object.assign({ n }, q)); got++; } }); };
+        for (let n = 1; n <= NSEC; n++) take(n, 1);
+        CB_EXTRA.forEach(n => take(n, 1));
+        cbState = { qs: shuffleArray(qs), start: Date.now(), end: Date.now() + CB_SECONDS * 1000, done: false, timer: null };
+        let h = '<div class="cb-bar"><span>📝 Contrôle blanc — ' + qs.length + ' questions</span><span class="cb-timer" id="cb-timer">20:00</span></div>';
+        cbState.qs.forEach((it, i) => {
+            h += '<div class="quiz-question cb-q"><p>' + (i + 1) + '. ' + it.q + '</p><div class="quiz-options">' +
+                it.options.map((o, oi) => '<label><input type="radio" name="cb_' + i + '" value="' + oi + '"> ' + o + '</label>').join('') + '</div></div>';
+        });
+        h += '<div style="display:flex; gap:10px; flex-wrap:wrap;"><button type="button" class="auto-btn" onclick="cbSubmit(false)">✔️ Terminer et corriger</button><button type="button" class="auto-btn secondary" onclick="cbAbort()">✖️ Abandonner</button></div>';
+        document.getElementById('cb-zone').innerHTML = h;
+        cbState.timer = setInterval(cbTick, 500); cbTick();
+        try { fitMath(); } catch (e) { /* ignore */ }
+        document.getElementById('cb-zone').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function cbTick() {
+        if (!cbState || cbState.done) return;
+        const left = Math.max(0, Math.ceil((cbState.end - Date.now()) / 1000));
+        const t = document.getElementById('cb-timer');
+        if (t) { t.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); t.className = 'cb-timer' + (left <= 60 ? ' crit' : (left <= 180 ? ' warn' : '')); }
+        if (left <= 0) { toast("⏱️ Temps écoulé : le contrôle est corrigé automatiquement."); cbSubmit(true); }
+    }
+    function cbAbort() {
+        if (cbState && !cbState.done && !confirm('Abandonner le contrôle ? Aucun résultat ne sera enregistré.')) return;
+        if (cbState) { clearInterval(cbState.timer); cbState.done = true; }
+        cbIdle();
+    }
+    function cbSubmit(auto) {
+        if (!cbState || cbState.done) return;
+        cbState.done = true; clearInterval(cbState.timer);
+        const qs = cbState.qs, by = {}, errors = [], rows = []; let score = 0;
+        qs.forEach((it, i) => {
+            const sel = document.querySelector('input[name="cb_' + i + '"]:checked');
+            const given = sel ? parseInt(sel.value, 10) : null, ok = given === it.correct;
+            by[it.n] = by[it.n] || [0, 0]; by[it.n][1]++;
+            if (ok) { score++; by[it.n][0]++; } else errors.push({ n: it.n, q: it.q, good: it.options[it.correct], given: given == null ? null : it.options[given] });
+            rows.push({ it, given, ok });
+        });
+        const note = Math.round(score * 20 / qs.length * 10) / 10;
+        const res = { date: new Date().toISOString(), score, total: qs.length, note, byNotion: by, errors, used: Math.round((Date.now() - cbState.start) / 1000), auto: !!auto };
+        lsSet(LS.cb, res);
+        const hist = lsGet(LS.cbh, []); hist.push({ date: res.date, note }); lsSet(LS.cbh, hist.slice(-10));
+        renderCBResult(res, rows); renderMastery();
+    }
+    function renderCBResult(res, rows) {
+        const msg = res.note >= 16 ? '🌟 Excellent : tu maîtrises le chapitre !' : (res.note >= 12 ? '👍 Bien : encore un peu de travail sur les notions en orange ou en rouge.' : (res.note >= 10 ? '🙂 Passable : reprends les notions faibles avant le vrai contrôle.' : '💪 À retravailler : relis le cours puis refais des variantes.'));
+        let h = '<div class="scoreboard"><h3>Résultat du contrôle blanc</h3><div class="cb-note">' + num(res.note) + ' / 20</div><div class="score-display">' + res.score + ' / ' + res.total + ' bonnes réponses · durée : ' + Math.floor(res.used / 60) + ' min ' + String(res.used % 60).padStart(2, '0') + ' s</div><div style="margin-top:8px;">' + msg + '</div></div>';
+        h += '<h3>📊 Bilan par notion</h3><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Résultat</th><th></th></tr>';
+        for (let n = 1; n <= NSEC; n++) {
+            const b = res.byNotion[n] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : null;
+            h += '<tr><td>' + NOTION_ICONS[n] + ' ' + n + '. ' + sectionNames[n] + '</td><td>' + b[0] + ' / ' + b[1] + '</td><td><div class="mbar"><i style="width:' + (p || 0) + '%; background:' + lvlColor(p) + ';"></i></div></td></tr>';
+        }
+        h += '</table></div><h3>🧾 Correction détaillée</h3>';
+        rows.forEach((r, i) => {
+            h += '<div class="cb-q ' + (r.ok ? 'ok' : 'ko') + '"><p><strong>' + (i + 1) + '. ' + (r.ok ? '✅' : '❌') + '</strong> ' + r.it.q + '</p>' +
+                (r.ok ? '<small>Bonne réponse : <b>' + r.it.options[r.it.correct] + '</b></small>' : '<small>Ta réponse : ' + (r.given == null ? '<em>aucune</em>' : r.it.options[r.given]) + ' · Bonne réponse : <b>' + r.it.options[r.it.correct] + '</b></small>' + reviewLinkByNotion(r.it.n)) + '</div>';
+        });
+        h += '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;"><button type="button" class="auto-btn" onclick="startCB()">🔄 Refaire un contrôle (nouvelles questions)</button><button type="button" class="auto-btn secondary" onclick="showErrors()">🔍 Mes erreurs</button></div>';
+        document.getElementById('cb-zone').innerHTML = h;
+        document.getElementById('cb-zone').dataset.mode = 'result';
+        try { fitMath(); } catch (e) { /* ignore */ }
+    }
 
     /* ---------- 4. variantes à nombres aléatoires ---------- */
     const eq = (v, x) => !isNaN(v) && Math.abs(v - x) < 1e-6;
@@ -3494,6 +3978,13 @@ const quizGenerators = {
             const sg = items.map(it => it.op === '-' ? -it.n : it.n), r = sg.reduce((x, y) => x + y, 0);
             return { q: 'Calcule <strong>A = ' + exprText(items) + '</strong>.', fields: [{ label: 'A =', ph: '', w: 100 }],
                 check: v => [eq(parseRel(v[0]), r)], corr: J(sumLines('A', items)) };
+        } }
+        ,
+        v11: { notion: 11, anchor: '11', icon: '🧮', title: 'Variante – Priorités opératoires', make() {
+            const e1 = priExpr(randInt(0, 1)), e2 = priExpr(randInt(2, 3));
+            return { q: 'Calcule en respectant les priorités opératoires.', fields: [{ label: 'A = ' + e1.text + ' =', ph: '', w: 100 }, { label: 'B = ' + e2.text + ' =', ph: '', w: 100 }],
+                check: v => [eq(parseRel(v[0]), e1.val), eq(parseRel(v[1]), e2.val)],
+                corr: J(['<strong>Calcul de A :</strong>'].concat(e1.how).concat(['✅ <strong>A = ' + sN(e1.val) + '</strong>', '<strong>Calcul de B :</strong>']).concat(e2.how).concat(['✅ <strong>B = ' + sN(e2.val) + '</strong>'])) };
         } }
     };
 
@@ -3786,6 +4277,89 @@ RW(10,'rw-chain','🧮 À toi de jouer : supprime les parenthèses précédées 
   run(document.body); obs.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<script id="pw-script">
+/* À toi de jouer (section 11) : clique sur l'opération à calculer en premier */
+(function () {
+    var root = document.getElementById('pw-body'); if (!root) return;
+    var R = function (a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; };
+    var NZ = function (a, b) { var v; do { v = R(a, b); } while (v === 0); return v; };
+    var N = function (v, sq) { return { t: 'n', v: v, sq: !!sq }; }, O = function (v) { return { t: 'o', v: v }; }, P = function (c) { return { t: c }; };
+    var neg = function (v) { return (v < 0 ? '−' : '') + Math.abs(v); };
+    var TEMPLATES = [
+        function () { return [N(NZ(-9, 9)), O('+'), N(R(2, 9)), O('×'), N(-R(2, 9))]; },
+        function () { return [N(R(2, 9)), O('−'), N(R(2, 6)), O('×'), N(NZ(-6, 6)), O('+'), N(NZ(-9, 9))]; },
+        function () { return [P('('), N(NZ(-9, 9)), O('+'), N(NZ(-9, 9)), P(')'), O('×'), N(NZ(-6, 6)), O('−'), N(R(1, 9))]; },
+        function () { var d = NZ(-5, 5), q = NZ(-6, 6); return [N(NZ(-9, 9)), O('×'), N(NZ(-5, 5)), O('−'), N(d * q), O('÷'), N(d)]; },
+        function () { return [N(R(10, 30)), O('−'), P('('), N(R(2, 9)), O('−'), N(R(2, 9)), P(')'), O('×'), N(R(2, 4))]; },
+        function () { return [N(NZ(-5, 5)), O('×'), N(NZ(-4, 4), true), O('+'), N(NZ(-9, 9))]; },
+        function () { return [N(NZ(-9, 9)), O('+'), P('('), N(NZ(-9, 9)), O('×'), N(NZ(-4, 4)), O('−'), N(R(1, 9)), P(')'), O('×'), N(R(2, 3))]; }
+    ];
+    var tk, hist, errs, done;
+    function text(list, i0, clickable) {
+        var out = '';
+        list.forEach(function (x, i) {
+            if (x.t === 'n') {
+                var prevOp = i > 0 && list[i - 1].t === 'o', s = neg(x.v);
+                if (x.sq) { s = '(' + s + ')²'; if (clickable) s = '<button type="button" class="pw-op pw-sq" data-i="' + i + '" aria-label="calculer le carré">' + s + '</button>'; else s = '<span class="pw-tok">' + s + '</span>'; out += s; return; }
+                if (x.v < 0 && prevOp) s = '(' + s + ')';
+                out += '<span class="pw-tok">' + s + '</span>';
+            } else if (x.t === 'o') {
+                out += clickable ? '<button type="button" class="pw-op" data-i="' + i + '" aria-label="opération ' + x.v + '">' + x.v + '</button>' : '<span class="pw-tok">' + x.v + '</span>';
+            } else out += '<span class="pw-tok pw-par">' + x.t + '</span>';
+        });
+        return out;
+    }
+    function nextIdx(l) {
+        var lo = 0, hi = l.length, close = -1, i;
+        for (i = 0; i < l.length; i++) if (l[i].t === ')') { close = i; break; }
+        if (close >= 0) { var open = 0; for (i = 0; i < close; i++) if (l[i].t === '(') open = i; lo = open + 1; hi = close; }
+        for (i = lo; i < hi; i++) if (l[i].t === 'n' && l[i].sq) return i;
+        for (i = lo; i < hi; i++) if (l[i].t === 'o' && (l[i].v === '×' || l[i].v === '÷')) return i;
+        for (i = lo; i < hi; i++) if (l[i].t === 'o') return i;
+        return -1;
+    }
+    function clean(l) {
+        var ch = true;
+        while (ch) { ch = false; for (var i = 0; i + 2 < l.length; i++) if (l[i].t === '(' && l[i + 1].t === 'n' && l[i + 2].t === ')') { l.splice(i + 2, 1); l.splice(i, 1); ch = true; break; } }
+    }
+    function apply(i) {
+        if (tk[i].t === 'n') { tk[i] = N(tk[i].v * tk[i].v); }
+        else { var a = tk[i - 1].v, b = tk[i + 1].v, r = tk[i].v === '+' ? a + b : tk[i].v === '−' ? a - b : tk[i].v === '×' ? a * b : a / b; tk.splice(i - 1, 3, N(r)); }
+        clean(tk);
+    }
+    function why(i, want) {
+        var x = tk[want];
+        var rule = x.t === 'n' ? 'les <strong>puissances</strong>' : (x.v === '×' || x.v === '÷') ? 'les <strong>multiplications et divisions</strong>' : 'les <strong>additions et soustractions</strong>';
+        return 'Pas celle-là. Rappel : parenthèses, puis puissances, puis × et ÷, puis + et − (de gauche à droite). Ici, il faut calculer ' + rule + (tk.some(function (y) { return y.t === '('; }) ? ' (en commençant par la parenthèse)' : '') + '.';
+    }
+    function draw(msg, cls) {
+        var h = '<div class="pw-lines">';
+        hist.forEach(function (s, i) { h += '<div class="pw-line">' + (i ? '<span class="pw-eq">=</span> ' : '') + s + '</div>'; });
+        h += '<div class="pw-line pw-expr">' + (hist.length ? '<span class="pw-eq">=</span> ' : '') + text(tk, 0, !done) + '</div></div>';
+        if (msg) h += '<div class="' + (cls || 'feedback-info') + '" role="status" aria-live="polite">' + msg + '</div>';
+        h += '<div class="pw-ctl"><button type="button" class="auto-btn secondary" id="pw-new">🎲 Autre expression</button></div>';
+        root.innerHTML = h;
+        root.querySelectorAll('.pw-op').forEach(function (b) { b.addEventListener('click', function () { click(parseInt(b.getAttribute('data-i'), 10)); }); });
+        document.getElementById('pw-new').addEventListener('click', start);
+    }
+    function click(i) {
+        if (done) return;
+        var want = nextIdx(tk);
+        if (i !== want) { errs++; draw(why(i, want), 'feedback-wrong'); return; }
+        hist.push(text(tk, 0, false));
+        apply(i);
+        if (tk.length === 1) { done = true; draw('✅ <strong>Bravo ! Le résultat est ' + neg(tk[0].v) + '</strong>' + (errs ? ' (' + errs + ' erreur' + (errs > 1 ? 's' : '') + ' en chemin).' : ' sans aucune erreur !'), 'feedback-correct'); return; }
+        draw('✔️ Bien vu ! Quelle est la prochaine opération prioritaire ?', 'feedback-correct');
+    }
+    function start() {
+        tk = TEMPLATES[R(0, TEMPLATES.length - 1)](); clean(tk); hist = []; errs = 0; done = false;
+        draw('Clique sur le signe de l\'opération (ou sur la puissance) qu\'il faut calculer <strong>en premier</strong>.', 'feedback-info');
+    }
+    start();
+})();
+</script>
+
 <script id="prof-mode">
 /* Mode enseignant : ajouter ?prof=1 à l'adresse pour tout débloquer (relecture). */
 (function () {
