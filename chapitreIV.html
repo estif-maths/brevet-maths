@@ -231,6 +231,7 @@
         .recap-table th { background: #e2e8f0; font-weight: 700; }
         .recap-table td:first-child { font-weight: 600; background: #f8fafc; }
         .table-scroll { overflow-x: auto; }
+        .example-box, .method-box, .property-box, .warning-box, .redaction-box, .step-list { overflow-x: auto; max-width: 100%; }
         .redaction-box { background: #f0fdf4; border: 2px solid #86efac; border-radius: 15px; padding: 18px 22px; margin: 20px 0; }
         .redaction-box .copy-model { background: #fff; border-left: 5px solid #22c55e; border-radius: 10px; padding: 10px 16px; margin: 10px 0; line-height: 1.9; }
         .redaction-box .check { margin: 8px 0 0; padding-left: 20px; }
@@ -565,6 +566,10 @@
         .fs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .panel-lock-msg { text-align: center; background: #fff8e6; border: 2px dashed #f59f00; border-radius: 15px; padding: 28px 20px; }
         .panel-lock-msg h3 { margin-top: 0; }
+        .key-unique { color: #d6336c; font-weight: 800; }
+        .auto-card.auto-ok { border-color: #2f9e44; box-shadow: 0 0 0 2px rgba(47,158,68,.15); }
+        .video-block { margin: 18px auto; }
+        @media print { .video-block { display: none !important; } }
         .lock-bar { height: 12px; border-radius: 8px; background: #e9ecef; overflow: hidden; max-width: 420px; margin: 10px auto; }
         .lock-bar > i { display: block; height: 100%; background: #f59f00; }
         @media print { .mastery-strip, #bilan, .toast, .panel-lock-msg, .back-top-row { display: none !important; } }
@@ -801,7 +806,7 @@
 
         <div class="utilite-box" id="cours-completion-box">
             <strong>🏆 Un certificat t'attend !</strong> Termine les 6 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page.<br>
-Réussir ces quiz débloque aussi les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent ensuite dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
+Ensuite, réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série, certificat à la clé) pour débloquer les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
         </div>
 
 <div class="course-section" id="section-1" data-section="1">
@@ -837,6 +842,15 @@ On lit \(a^{2}\) « \(a\) au carré », \(a^{3}\) « \(a\) au cube » et \(a^{n}
   <div class="rw-ctl"><label>Base <input id="rwp-b" type="range" min="-5" max="10" step="1" value="2"> <output id="rwp-bv"></output></label>
   <label>Exposant <input id="rwp-e" type="range" min="0" max="8" step="1" value="4"> <output id="rwp-ev"></output></label></div>
   <div class="rw-txt" id="rwp-txt" role="status" aria-live="polite"></div>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Puissances et signes</strong><br>
+<ul class="step-list"><li>Calculer \(2^{5}\), \((-3)^{4}\) et \(-3^{4}\).</li><li>\(2^{5}=2\times2\times2\times2\times2=32\).</li><li>\((-3)^{4}=(-3)\times(-3)\times(-3)\times(-3)=+81\) (exposant pair).</li><li>\(-3^{4}=-(3\times3\times3\times3)=-81\) : sans parenthèses, le signe − n'est pas élevé à la puissance.</li><li><strong>Conclusion : \(32\) ; \(81\) ; \(-81\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Un calcul avec deux puissances</strong><br>
+<ul class="step-list"><li>Calculer \(A=(-2)^{3}+3^{2}\).</li><li>\((-2)^{3}=(-2)\times(-2)\times(-2)=-8\) et \(3^{2}=9\).</li><li>\(A=-8+9=1\).</li><li><strong>Conclusion : \(A=1\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Le volume d'un cube</strong><br>
+<ul class="step-list"><li>Un cube a une arête de 5 cm. Son volume est \(V=5^{3}=5\times5\times5=125\).</li><li><strong>Conclusion : le volume du cube est 125 cm³.</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li><strong>Les parenthèses comptent :</strong> \((-3)^{2}=(-3)\times(-3)=+9\) alors que \(-3^{2}=-(3\times3)=-9\).</li><li>Le signe d'une puissance : une base <strong>négative</strong> avec un exposant <strong>pair</strong> donne un résultat <strong>positif</strong>, avec un exposant <strong>impair</strong> un résultat <strong>négatif</strong> : \((-2)^{3}=-8\) et \((-2)^{4}=16\).</li><li>\(a^{n}\neq a\times n\) : \(2^{4}=16\) mais \(2\times4=8\).</li></ul>
@@ -864,7 +878,7 @@ On lit \(a^{2}\) « \(a\) au carré », \(a^{3}\) « \(a\) au cube » et \(a^{n}
 
 <div class="definition-box">
 <strong>Définition :</strong> pour un nombre \(a\) <strong>non nul</strong> et un entier \(n\) :
-\(a^{-1}=\dfrac{1}{a}\) est l'<strong>inverse</strong> de \(a\), et plus généralement :
+\(a^{-1}=\dfrac{1}{a}\) est l'<strong class="key-unique">inverse</strong> de \(a\), et plus généralement :
 \(a^{-n}=\dfrac{1}{a^{n}}\)
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : exposants négatifs</strong><br>
@@ -876,6 +890,15 @@ On lit \(a^{2}\) « \(a\) au carré », \(a^{3}\) « \(a\) au cube » et \(a^{n}
   <div class="rw-txt" id="rwn-txt" role="status" aria-live="polite"></div>
 </div><div class="remark-box">
 Le symbole <strong>=</strong> est utilisé quand le résultat est <strong>exact</strong> et le symbole <strong>≈</strong> quand il est <strong>arrondi</strong> : \(3^{-2}=\dfrac{1}{9}\approx0{,}111\).
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Écriture décimale d'une puissance négative</strong><br>
+<ul class="step-list"><li>Donner l'écriture décimale de \(10^{-4}\) et de \(5^{-2}\).</li><li>\(10^{-4}=\dfrac{1}{10^{4}}=\dfrac{1}{10\,000}=0{,}0001\).</li><li>\(5^{-2}=\dfrac{1}{5^{2}}=\dfrac{1}{25}=0{,}04\).</li><li><strong>Conclusion : \(0{,}0001\) et \(0{,}04\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Une fraction irréductible</strong><br>
+<ul class="step-list"><li>Écrire \(2^{-4}\) sous la forme d'une fraction irréductible.</li><li>\(2^{-4}=\dfrac{1}{2^{4}}=\dfrac{1}{16}\).</li><li><strong>Conclusion : \(2^{-4}=\dfrac{1}{16}\) (jamais \(-16\) !).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Un nanomètre</strong><br>
+<ul class="step-list"><li>1 nanomètre vaut \(10^{-9}\) m. Écrire cette longueur en notation décimale.</li><li>\(10^{-9}=\dfrac{1}{1\,000\,000\,000}=0{,}000\,000\,001\).</li><li><strong>Conclusion : 1 nm = 0,000 000 001 m.</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li><strong>Un exposant négatif ne rend pas le nombre négatif :</strong> \(10^{-3}=0{,}001\) et non \(-1000\) ; \(2^{-3}\neq-8\).</li><li>Il donne l'<strong>inverse</strong> de la puissance : \(a^{-n}\) et \(a^{n}\) sont deux nombres <strong>inverses</strong> l'un de l'autre.</li><li>\(0^{-1}\) n'existe pas : on ne peut pas diviser par \(0\).</li></ul>
@@ -903,7 +926,7 @@ Le symbole <strong>=</strong> est utilisé quand le résultat est <strong>exact<
 
 <div class="property-box">
 <strong>Les 5 propriétés fondamentales</strong> (\(a\) et \(b\) non nuls, \(m\) et \(n\) entiers relatifs) :<br>
-1.<br><strong>Produit de même base :</strong> \(a^{m}\times a^{n}=a^{m+n}\)<br>
+1.<br><strong class="key-unique">Produit de même base :</strong> \(a^{m}\times a^{n}=a^{m+n}\)<br>
 2.<br><strong>Quotient de même base :</strong> \(\dfrac{a^{m}}{a^{n}}=a^{m-n}\)<br>
 3.<br><strong>Puissance d'une puissance :</strong> \(\left(a^{m}\right)^{n}=a^{m\times n}\)<br>
 4.<br><strong>Produit à même exposant :</strong> \(a^{n}\times b^{n}=(a\times b)^{n}\)<br>
@@ -919,6 +942,15 @@ Le symbole <strong>=</strong> est utilisé quand le résultat est <strong>exact<
 <ul class="step-list"><li><strong>Exemple 1 :</strong> \(A=4^{5}\times4^{7}=4^{5+7}=4^{12}\) (même base : on <strong>additionne</strong> les exposants).</li><li><strong>Exemple 2 :</strong> \(B=\dfrac{5^{4}}{5^{6}}=5^{4-6}=5^{-2}\) (même base : on <strong>soustrait</strong> les exposants).</li><li><strong>Exemple 3 :</strong> \(C=7^{3}\times\left(7^{2}\right)^{6}=7^{3}\times7^{12}=7^{15}\) (puissance d'une puissance : on <strong>multiplie</strong> les exposants, puis on additionne).</li><li><strong>Exemple 4 :</strong> \(D=6^{7}\times9^{7}=(6\times9)^{7}=54^{7}\) (même exposant : on multiplie les bases).</li><li><strong>Exemple 5 :</strong> \(E=\dfrac{12^{3}}{4^{3}}=\left(\dfrac{12}{4}\right)^{3}=3^{3}=27\) (même exposant : on divise les bases).</li></ul>
 </div><div class="remark-box">
 Ces propriétés restent vraies avec des exposants <strong>négatifs</strong> : \(2^{5}\times2^{-3}=2^{5+(-3)}=2^{2}=4\).<br>Elles expliquent aussi pourquoi \(a^{0}=1\) : \(\dfrac{a^{n}}{a^{n}}=a^{n-n}=a^{0}\) et \(\dfrac{a^{n}}{a^{n}}=1\).
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Écrire sous la forme d'une puissance de 10 (Sujet de référence 2027)</strong><br>
+<ul class="step-list"><li>Écrire sous la forme d'une puissance de 10 : \(B=100^{3}\times10^{-2}\).</li><li>\(100=10^{2}\), donc \(100^{3}=\left(10^{2}\right)^{3}=10^{6}\).</li><li>\(B=10^{6}\times10^{-2}=10^{6+(-2)}=10^{4}\).</li><li><strong>Conclusion : \(B=10^{4}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Simplifier une expression</strong><br>
+<ul class="step-list"><li>Écrire \(E=\dfrac{7^{5}\times7^{-2}}{7^{4}}\) sous la forme \(7^{n}\).</li><li>Numérateur : \(7^{5}\times7^{-2}=7^{5-2}=7^{3}\).</li><li>Quotient : \(E=\dfrac{7^{3}}{7^{4}}=7^{3-4}=7^{-1}=\dfrac{1}{7}\).</li><li><strong>Conclusion : \(E=7^{-1}=\dfrac{1}{7}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Même exposant</strong><br>
+<ul class="step-list"><li>Calculer \(2^{4}\times5^{4}\).</li><li>Même exposant : \(2^{4}\times5^{4}=(2\times5)^{4}=10^{4}\).</li><li><strong>Conclusion : \(2^{4}\times5^{4}=10\,000\).</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li><strong>Produit :</strong> \(10^{3}\times10^{4}=10^{7}\) et non \(10^{12}\) : on <strong>additionne</strong> les exposants.</li><li><strong>Puissance de puissance :</strong> \(\left(2^{3}\right)^{2}=2^{6}\) et non \(2^{5}\) : on <strong>multiplie</strong> les exposants.</li><li>\(2^{3}\times3^{2}\neq6^{5}\) : les <strong>bases</strong> et les <strong>exposants</strong> sont différents, aucune propriété ne s'applique ; on calcule \(8\times9=72\).</li><li>\(a^{m}+a^{n}\neq a^{m+n}\) : il n'existe pas de propriété pour une <strong>somme</strong> de puissances.</li></ul>
@@ -945,10 +977,10 @@ Ces propriétés restent vraies avec des exposants <strong>négatifs</strong> : 
 </div>
 
 <div class="definition-box">
-<strong>Puissances de 10 :</strong><div class="formula-line">\(10^{n}\) s'écrit <strong>1 suivi de \(n\) zéros</strong> (\(10^{3}=1\,000\)) ;</div>
+<strong>Puissances de 10 :</strong><div class="formula-line">\(10^{n}\) s'écrit <strong class="key-unique">1 suivi de \(n\) zéros</strong> (\(10^{3}=1\,000\)) ;</div>
 \(10^{-n}=\dfrac{1}{10^{n}}\) s'écrit avec <strong>\(n\) chiffres après la virgule</strong>, le dernier étant un \(1\) (\(10^{-3}=0{,}001\)).
 </div><div class="definition-box">
-<strong>Notation scientifique :</strong> c'est l'<strong>unique</strong> écriture d'un nombre de la forme \(a\times10^{n}\) avec \(1\leq a<10\) (un seul chiffre non nul avant la virgule) et \(n\) entier relatif.
+<strong>Notation scientifique :</strong> c'est l'<strong class="key-unique">unique</strong> écriture d'un nombre de la forme \(a\times10^{n}\) avec \(1\leq a<10\) (un seul chiffre non nul avant la virgule) et \(n\) entier relatif.
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : puissances de 10 et notation scientifique</strong><br>
 <ul class="step-list"><li><strong>Exemple 1 :</strong> \(10^{5}=100\,000\) ; \(10^{-2}=0{,}01\).</li><li><strong>Exemple 2 :</strong> \(8\,300\,000=8{,}3\times10^{6}\) : on place la virgule après le premier chiffre, et on compte <strong>6 rangs</strong> de décalage vers la gauche.</li><li><strong>Exemple 3 :</strong> \(0{,}000000456=4{,}56\times10^{-7}\) : on décale la virgule de <strong>7 rangs</strong> vers la droite, l'exposant est <strong>négatif</strong>.</li><li><strong>Exemple 4 :</strong> \(45\,000=4{,}5\times10^{4}\) et \(0{,}0032=3{,}2\times10^{-3}\).</li></ul>
@@ -957,6 +989,15 @@ Ces propriétés restent vraies avec des exposants <strong>négatifs</strong> : 
   <div class="rw-ctl"><label>Mantisse a <input id="rws-a" type="range" min="10" max="99" step="1" value="45"> <output id="rws-av"></output></label>
   <label>Exposant n <input id="rws-n" type="range" min="-8" max="9" step="1" value="4"> <output id="rws-nv"></output></label></div>
   <div class="rw-txt" id="rws-txt" role="status" aria-live="polite"></div>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Notation scientifique d'un grand nombre (Centres étrangers 2026)</strong><br>
+<ul class="step-list"><li>La distance entre la Terre et Mars est environ égale à 311 200 000 km. Donner la notation scientifique de ce nombre.</li><li>On place la virgule après le premier chiffre : 3,112 ; on décale de 8 rangs vers la gauche.</li><li><strong>Conclusion : \(311\,200\,000=3{,}112\times10^{8}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Notation scientifique d'un petit nombre (Métropole 2026)</strong><br>
+<ul class="step-list"><li>Donner la notation scientifique de \(0{,}00458\).</li><li>Le premier chiffre non nul est 4 : \(a=4{,}58\) ; on décale la virgule de 3 rangs vers la droite : l'exposant est négatif.</li><li><strong>Conclusion : \(0{,}00458=4{,}58\times10^{-3}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Comparer deux nombres (Polynésie 2026)</strong><br>
+<ul class="step-list"><li>Comparer \(4{,}57\times10^{-4}\) et \(6{,}47\times10^{-3}\).</li><li>Les exposants sont différents : \(-4<-3\), donc \(10^{-4}<10^{-3}\).</li><li>En décimal : \(0{,}000457<0{,}00647\).</li><li><strong>Conclusion : \(4{,}57\times10^{-4}<6{,}47\times10^{-3}\).</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>\(0{,}36\times10^{2}\) et \(36\times10^{9}\) <strong>ne sont pas</strong> des écritures scientifiques (la mantisse doit être comprise entre \(1\) et \(10\)).<br>
@@ -1002,6 +1043,15 @@ La seule écriture scientifique de \(36\) est \(3{,}6\times10^{1}\).</li><li>Un 
 <ul class="step-list"><li>Étape 1 : \(C=3\times10^{4}+5\times10^{3}\) : les puissances de 10 sont <strong>différentes</strong>, on ne peut pas additionner directement les mantisses.</li><li>Étape 2 : on met sous la <strong>même puissance</strong> : \(3\times10^{4}=30\times10^{3}\).</li><li>Étape 3 : on factorise : \(C=30\times10^{3}+5\times10^{3}=35\times10^{3}=3{,}5\times10^{4}\).</li><li><strong>Conclusion : \(C=3{,}5\times10^{4}\).</strong></li></ul>
 </div><div class="remark-box">
 <strong>Sur la calculatrice :</strong> la touche <strong>EXP</strong> (ou ×10ˣ) permet de saisir \(a\times10^{n}\) : on tape <strong>a EXP n</strong>.<br>Un affichage « 4,5E4 » signifie \(4{,}5\times10^{4}\).<br>Pour une puissance quelconque on utilise la touche <strong>^</strong> (ou xʸ).
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Convertir en wattheures (Amérique du Nord 2026)</strong><br>
+<ul class="step-list"><li>On donne 1 kWh = \(10^{3}\) Wh et 1 GWh = \(10^{9}\) Wh. Convertir 82 000 GWh et 200 000 kWh en Wh, en notation scientifique.</li><li>\(82\,000\text{ GWh}=82\,000\times10^{9}=8{,}2\times10^{4}\times10^{9}=8{,}2\times10^{13}\) Wh.</li><li>\(200\,000\text{ kWh}=2\times10^{5}\times10^{3}=2\times10^{8}\) Wh.</li><li><strong>Conclusion : \(8{,}2\times10^{13}\) Wh et \(2\times10^{8}\) Wh.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Un quotient en notation scientifique (Amérique du Nord 2026)</strong><br>
+<ul class="step-list"><li>Combien de collèges consommant \(2\times10^{8}\) Wh par an pourrait-on alimenter avec \(8{,}2\times10^{13}\) Wh ?</li><li>\(\dfrac{8{,}2\times10^{13}}{2\times10^{8}}=\dfrac{8{,}2}{2}\times10^{13-8}=4{,}1\times10^{5}\).</li><li><strong>Conclusion : environ 410 000 collèges.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Une somme</strong><br>
+<ul class="step-list"><li>Calculer \(C=3\times10^{5}+4\times10^{4}\) en notation scientifique.</li><li>On met sous la même puissance : \(3\times10^{5}=30\times10^{4}\).</li><li>\(C=30\times10^{4}+4\times10^{4}=34\times10^{4}=3{,}4\times10^{5}\).</li><li><strong>Conclusion : \(C=3{,}4\times10^{5}\).</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>On ne regroupe <strong>pas</strong> les mantisses avec les puissances de 10 lors d'une <strong>addition</strong> : \(3\times10^{4}+5\times10^{3}\neq8\times10^{7}\).</li><li>Après un produit, <strong>vérifie la mantisse</strong> : si elle est supérieure ou égale à \(10\) ou inférieure à \(1\), il faut encore ajuster l'exposant.</li><li>Dans un quotient, on <strong>soustrait</strong> les exposants (numérateur − dénominateur), attention aux signes négatifs.</li></ul>
@@ -1036,12 +1086,21 @@ En kilomètres : \(d=9{,}45\times10^{15}\div10^{3}=9{,}45\times10^{12}\) km.</di
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : ordres de grandeur en informatique</strong><br>
 <ul class="step-list"><li>Étape 1 : 1 To (téraoctet) \(=10^{12}\) octets et une photo pèse \(2{,}5\times10^{6}\) octets.</li><li>Étape 2 : nombre de photos : \(\dfrac{10^{12}}{2{,}5\times10^{6}}=0{,}4\times10^{6}=4\times10^{5}\).</li><li><strong>Conclusion : un disque de 1 To contient environ 400 000 photos.</strong></li></ul>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Combien d'années ? (Amérique du Nord 2026)</strong><br>
+<ul class="step-list"><li>Les 7 100 collèges français consomment chacun 200 000 kWh par an. L'IA consomme \(8{,}2\times10^{13}\) Wh par an. Pendant combien d'années les collèges pourraient-ils consommer autant que l'IA en un an ?</li><li>Consommation des collèges : \(7\,100\times200\,000=1{,}42\times10^{9}\) kWh \(=1{,}42\times10^{12}\) Wh.</li><li>Nombre d'années : \(\dfrac{8{,}2\times10^{13}}{1{,}42\times10^{12}}\approx5{,}77\times10^{1}\approx58\).</li><li><strong>Conclusion : environ 58 ans.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Aligner des cellules</strong><br>
+<ul class="step-list"><li>Une cellule mesure \(2\times10^{-5}\) m. Combien de cellules alignées tiennent dans 1 cm \(=10^{-2}\) m ?</li><li>\(\dfrac{10^{-2}}{2\times10^{-5}}=0{,}5\times10^{-2-(-5)}=0{,}5\times10^{3}=500\).</li><li><strong>Conclusion : 500 cellules.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Convertir une taille</strong><br>
+<ul class="step-list"><li>Un virus mesure \(1{,}2\times10^{-7}\) m. Donner cette taille en nanomètres (1 nm \(=10^{-9}\) m).</li><li>\(1{,}2\times10^{-7}=120\times10^{-9}\) car \(1{,}2\times10^{2}=120\) et \(10^{-7}=10^{2}\times10^{-9}\).</li><li><strong>Conclusion : le virus mesure 120 nm.</strong></li></ul>
 </div><div class="warning-box"><strong>⚠️ Erreurs fréquentes :</strong><ul>
 <li>\((-3)^{2}=-9\) ❌ (c'est \(+9\))</li>
 <li>\(10^{3}\times10^{4}=10^{12}\) ❌ (c'est \(10^{7}\))</li>
 <li>\(2^{3}\times3^{2}=6^{5}\) ❌ (c'est \(8\times9=72\))</li>
 <li>\(10^{-3}=-1000\) ❌ (c'est \(0{,}001\))</li>
-<li>\(28\times10^{13}\) écrit en notation scientifique ❌ (c'est \(2{,}8\times10^{14}\))</li></ul></div><div class="property-box"><strong>🗂️ Récapitulatif du chapitre</strong><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Règle</th><th>Exemple</th></tr><tr><td>Définition</td><td>\(a^{n}=a\times a\times\cdots\times a\) (\(n\) facteurs)</td><td>\((-2)^{3}=-8\)</td></tr><tr><td>Exposant négatif</td><td>\(a^{-n}=\dfrac{1}{a^{n}}\)</td><td>\(10^{-3}=0{,}001\)</td></tr><tr><td>Produit / quotient même base</td><td>\(a^{m}\times a^{n}=a^{m+n}\) ; \(\dfrac{a^{m}}{a^{n}}=a^{m-n}\)</td><td>\(3^{4}\times3^{2}=3^{6}\)</td></tr><tr><td>Puissance de puissance</td><td>\((a^{m})^{n}=a^{m\times n}\)</td><td>\((2^{3})^{2}=2^{6}\)</td></tr><tr><td>Même exposant</td><td>\(a^{n}\times b^{n}=(a\times b)^{n}\) ; \(\dfrac{a^{n}}{b^{n}}=\left(\dfrac{a}{b}\right)^{n}\)</td><td>\(6^{7}\times9^{7}=54^{7}\)</td></tr><tr><td>Notation scientifique</td><td>\(a\times10^{n}\) avec \(1\leq a<10\)</td><td>\(0{,}0032=3{,}2\times10^{-3}\)</td></tr></table></div></div><div class="method-box">
+<li>\(28\times10^{13}\) écrit en notation scientifique ❌ (c'est \(2{,}8\times10^{14}\))</li></ul></div><div class="method-box">
 <strong>🛠 Méthode :</strong> méthode pour un problème.
 <ul>
 <li><strong>Étape 1 :</strong> J'<strong>identifie</strong> les données et je les écris en notation scientifique.</li><li><strong>Étape 2 :</strong> Je choisis l'opération (distance = vitesse × temps, nombre = total ÷ taille d'un objet…).</li><li><strong>Étape 3 :</strong> Je calcule avec les <strong>propriétés des puissances de 10</strong>.</li><li><strong>Étape 4 :</strong> Je donne le résultat avec la <strong>bonne unité</strong> et une phrase réponse.</li>
@@ -1055,6 +1114,57 @@ En kilomètres : \(d=9{,}45\times10^{15}\div10^{3}=9{,}45\times10^{12}\) km.</di
 <h3>🤔 Ai-je bien compris ? (Section 6)</h3>
 <div class="quiz-container" id="quiz-container-6"></div>
 </div>
+<div class="property-box"><strong>🗂️ Récapitulatif du chapitre</strong><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Règle</th><th>Exemple</th></tr><tr><td>Définition</td><td>\(a^{n}=a\times a\times\cdots\times a\) (\(n\) facteurs)</td><td>\((-2)^{3}=-8\)</td></tr><tr><td>Exposant négatif</td><td>\(a^{-n}=\dfrac{1}{a^{n}}\)</td><td>\(10^{-3}=0{,}001\)</td></tr><tr><td>Produit / quotient même base</td><td>\(a^{m}\times a^{n}=a^{m+n}\) ; \(\dfrac{a^{m}}{a^{n}}=a^{m-n}\)</td><td>\(3^{4}\times3^{2}=3^{6}\)</td></tr><tr><td>Puissance de puissance</td><td>\((a^{m})^{n}=a^{m\times n}\)</td><td>\((2^{3})^{2}=2^{6}\)</td></tr><tr><td>Même exposant</td><td>\(a^{n}\times b^{n}=(a\times b)^{n}\) ; \(\dfrac{a^{n}}{b^{n}}=\left(\dfrac{a}{b}\right)^{n}\)</td><td>\(6^{7}\times9^{7}=54^{7}\)</td></tr><tr><td>Notation scientifique</td><td>\(a\times10^{n}\) avec \(1\leq a<10\)</td><td>\(0{,}0032=3{,}2\times10^{-3}\)</td></tr></table></div></div>
+<div class="redaction-box">
+<strong>✍️ Modèles de rédaction (à recopier sur ta copie)</strong>
+<div class="copy-model">
+<em>Calculer une puissance</em> — Calcule \((-3)^{4}\) et \(-3^{4}\).<br>
+\((-3)^{4}=(-3)\times(-3)\times(-3)\times(-3)=81\) : l'exposant est pair, le résultat est positif.<br>
+\(-3^{4}=-(3\times3\times3\times3)=-81\).<br>
+<strong>Donc \((-3)^{4}=81\) et \(-3^{4}=-81\).</strong>
+</div>
+<div class="copy-model">
+<em>Exposant négatif</em> — Écris \(2^{-4}\) sous la forme d'une fraction irréductible.<br>
+\(2^{-4}=\dfrac{1}{2^{4}}=\dfrac{1}{16}\).<br>
+<strong>Donc \(2^{-4}=\dfrac{1}{16}\).</strong>
+</div>
+<div class="copy-model">
+<em>Simplifier avec les propriétés</em> — Écris \(\dfrac{7^{5}\times7^{-2}}{7^{4}}\) sous la forme \(7^{n}\).<br>
+Produit de même base : \(7^{5}\times7^{-2}=7^{5+(-2)}=7^{3}\).<br>
+Quotient de même base : \(\dfrac{7^{3}}{7^{4}}=7^{3-4}=7^{-1}\).<br>
+<strong>Donc \(\dfrac{7^{5}\times7^{-2}}{7^{4}}=7^{-1}\).</strong>
+</div>
+<div class="copy-model">
+<em>Notation scientifique</em> — Donne la notation scientifique de \(0{,}00458\).<br>
+Je place la virgule après le premier chiffre non nul : \(4{,}58\) ; je la décale de 3 rangs vers la droite.<br>
+\(0{,}00458=4{,}58\times10^{-3}\) (\(1\leq4{,}58<10\)).<br>
+<strong>Donc \(0{,}00458=4{,}58\times10^{-3}\).</strong>
+</div>
+<div class="copy-model">
+<em>Un calcul en notation scientifique</em> — Calcule \(A=\dfrac{8{,}2\times10^{13}}{2\times10^{8}}\).<br>
+Je sépare les mantisses et les puissances de 10 : \(A=\dfrac{8{,}2}{2}\times10^{13-8}=4{,}1\times10^{5}\).<br>
+La mantisse \(4{,}1\) est bien comprise entre 1 et 10.<br>
+<strong>Donc \(A=4{,}1\times10^{5}\).</strong>
+</div>
+<ul class="check">
+<li>J'écris <strong>chaque étape</strong> et je repère la base, l'exposant et les parenthèses.</li>
+<li>Je vérifie que la <strong>mantisse</strong> est comprise entre 1 et 10.</li>
+<li>Je contrôle avec un <strong>ordre de grandeur</strong> (grand nombre : exposant positif ; petit nombre : exposant négatif).</li>
+<li>Je termine par une <strong>phrase réponse</strong> (avec l'unité).</li>
+</ul>
+</div>
+<div class="warning-box">
+<strong>⚠️ Pièges classiques :</strong>
+<ul>
+<li>Additionner les exposants lors d'une <strong>somme</strong> : \(a^{m}+a^{n}\neq a^{m+n}\).</li>
+<li>Oublier que \(-3^{2}\neq(-3)^{2}\) : sans parenthèses, le signe − n'est pas élevé au carré.</li>
+<li>Croire qu'un exposant négatif donne un nombre négatif : \(10^{-3}=0{,}001\).</li>
+<li>Dans un <strong>quotient</strong>, additionner les exposants au lieu de les soustraire.</li>
+<li>Appliquer une propriété quand les bases <strong>et</strong> les exposants sont différents : \(2^{3}\times3^{2}\neq6^{5}\).</li>
+<li>Oublier d'<strong>ajuster la mantisse</strong> : \(28\times10^{13}=2{,}8\times10^{14}\).</li>
+<li>Additionner des mantisses sans mettre les <strong>mêmes puissances de 10</strong> : \(3\times10^{4}+5\times10^{3}\neq8\times10^{7}\).</li>
+</ul>
+</div>
 </div>
 </div>
 
@@ -1062,7 +1172,7 @@ En kilomètres : \(d=9{,}45\times10^{15}\div10^{3}=9{,}45\times10^{12}\) km.</di
             <h3>🎉 Félicitations, tu as terminé tout le chapitre !</h3>
             <div class="score-display">Tu as validé les 6 sections avec au moins 75% de réussite à chaque quiz.<br>
 Télécharge ton certificat de réussite.<br>
-Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
+Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :<br><strong>Prochaine étape :</strong> relis la fiche récapitulative, puis réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série) pour débloquer les exercices interactifs.</div>
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
                 <button class="download-cert-btn" id="download-cours" onclick="downloadCoursCompletion()">🏆 Télécharger mon certificat du cours</button>
                 <a class="download-cert-btn" id="download-cours-complet-pdf" href="N4%20Puissances%20cours%20complet.pdf" download="N4 Puissances cours complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N4 Puissances cours complet.pdf »</a>
@@ -1076,9 +1186,14 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
          ============================================================ -->
     <div id="automatismes" role="tabpanel" class="content-section">
         <h2>⚡ Automatismes</h2>
-        <p style="margin-bottom: 20px;">Comme au Brevet : chaque série est <strong>chronométrée</strong>. Réponds le plus vite et le plus juste possible avant la fin du temps imparti ! Écris un nombre décimal avec une virgule ou un point (ex : 4,5) ; les exposants et les résultats négatifs s'écrivent avec le signe − (ex : -3).</p>
+        <p style="margin-bottom: 20px;">Comme au Brevet : chaque série est <strong>chronométrée</strong>. <strong>Pour débloquer les exercices interactifs, réussis chaque série avec au moins 6 / 10</strong> : tu peux recommencer autant de fois que tu veux, les nombres changent à chaque essai. Réponds le plus vite et le plus juste possible avant la fin du temps imparti ! Écris un nombre décimal avec une virgule ou un point (ex : 4,5) ; les exposants et les résultats négatifs s'écrivent avec le signe − (ex : -3).</p>
+
+        <div class="scoreboard" id="auto-status-box" style="text-align:left;"><div id="auto-status"></div></div>
 
         <div id="auto1-container"></div>
+
+        <div class="scoreboard" style="text-align:center;"><h3>🏆 Certificat de réussite — Automatismes</h3><div class="score-display">Valide toutes les séries (au moins 6 / 10 à chacune) pour obtenir ton certificat.</div>
+            <p style="margin-top:12px;"><button class="download-cert-btn" id="download-auto" disabled onclick="downloadAutoCertificate()">🏆 Certificat des automatismes</button></p></div>
     </div>
 
     <div id="exercices" role="tabpanel" class="content-section">
@@ -1096,14 +1211,19 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série</h3>
-            <div class="score-display" id="score-interactifs">Score : 0 / 56 (0%) — 0/56 questions faites</div>
+            <div class="score-display" id="score-interactifs">Score : 0 / 78 (0%) — 0/78 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('interactifs')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 56 questions restantes</button>
+            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 78 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-interactifs" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu as bien maîtrisé ces exercices. Continue avec les exercices type Brevet !</div>
+            <div class="score-display">Tu as bien maîtrisé ces exercices.<br>
+Continue avec les exercices type Brevet !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-interactifs-pdf" href="N4%20Puissances%20exercices%20interactifs.pdf" download="N4 Puissances exercices interactifs.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N4 Puissances exercices interactifs.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -1120,14 +1240,19 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série Brevet</h3>
-            <div class="score-display" id="score-brevet">Score : 0 / 29 (0%) — 0/29 questions faites</div>
+            <div class="score-display" id="score-brevet">Score : 0 / 48 (0%) — 0/48 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('brevet')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 29 questions restantes</button>
+            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 48 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-brevet" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu es bien préparé(e) pour le Brevet. Continue à t'entraîner régulièrement !</div>
+            <div class="score-display">Tu es bien préparé(e) pour le Brevet.<br>
+Continue à t'entraîner régulièrement !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-brevet-pdf" href="N4%20Puissances%20exercices%20type%20brevet.pdf" download="N4 Puissances exercices type brevet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N4 Puissances exercices type brevet.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -1204,6 +1329,7 @@ function decStr(n, d) {                                            // écriture 
 }
 const stepN = (k, title, body) => '<strong>Étape ' + k + ' – ' + title + ' :</strong> ' + body;
 const J = lines => lines.join('<br>');
+const CONC = s => '✅ <strong>Conclusion : ' + s + '</strong>';
 const pickF = arr => arr[Math.floor(Math.random() * arr.length)];
 
 /* lecture d'une réponse : « 3/4 », « 3 / 4 », « 0,75 », « 2 », « \dfrac{3}{4} » → {n, d} ou null */
@@ -1468,6 +1594,38 @@ card('interactifs', 'p4', '🦠', 'Exercice 4 – Le monde microscopique', 'Prob
     Nq('p4b', 6, '2) Combien de globules rouges alignés mesurent 1 mm ? (arrondi à l\'unité) ', 143, J([stepN(1, 'Quotient', M('\\dfrac{10^{-3}}{7\\times10^{-6}}=\\dfrac{1}{7}\\times10^{-3-(-6)}=\\dfrac{1}{7}\\times10^{3}=\\dfrac{1\\,000}{7}\\approx142{,}86') + '.'), '✅ <strong>≈ 143 globules rouges</strong>']), { dec: 0, traps: [[1 / 7, 'Il reste le facteur ' + M('10^{3}') + ' : ' + M('\\dfrac{1}{7}\\times10^{3}\\approx143') + '.'], [142, 'Arrondis à l\'unité : 142,86 se rapproche de 143.']] })], { hint: 'ℹ️ Nombre d\'objets alignés = longueur totale ÷ taille d\'un objet.' });
 
 /* ================================================================ EXERCICES TYPE BREVET */
+
+group('interactifs', 'IV. Entraînement supplémentaire');
+card('interactifs', 'e1', '🔢', 'Application 14 – Signes et puissances', 'Définition', 'Calcule chaque puissance.', [
+    Nq('e1a', 1, 'a) ' + M('(-2)^{5}') + ' = ', -32, J([M('(-2)^{5}=(-2)\\times(-2)\\times(-2)\\times(-2)\\times(-2)=-32'), CONC('l\'exposant est impair : le résultat est négatif, ' + M('-32'))]), { traps: [[32, 'Le résultat est <strong>négatif</strong> : la base est négative et l\'exposant 5 est <strong>impair</strong>.'], [-10, 'Ce n\'est pas ' + M('-2\\times5') + ' : on multiplie <strong>5 facteurs</strong> égaux à ' + M('-2') + '.']] }),
+    Nq('e1b', 1, 'b) ' + M('-2^{4}') + ' = ', -16, J([M('-2^{4}=-(2\\times2\\times2\\times2)=-16'), CONC('sans parenthèses, seul le 2 est élevé à la puissance 4 : ' + M('-16'))]), { traps: [[16, 'Sans parenthèses, le signe − <strong>n\'est pas</strong> élevé à la puissance : ' + M('-2^{4}=-(2^{4})') + '.']] }),
+    Nq('e1c', 1, 'c) ' + M('(-1)^{2027}') + ' = ', -1, J(['Une puissance de ' + M('-1') + ' vaut ' + M('1') + ' si l\'exposant est pair, ' + M('-1') + ' s\'il est impair.', '2027 est impair.', CONC(M('(-1)^{2027}=-1'))]), { traps: [[1, '2027 est un nombre <strong>impair</strong> : le résultat est négatif.']] })]);
+card('interactifs', 'e2', '🔄', 'Application 15 – Exposants négatifs', 'Exposants négatifs', 'Réponds aux questions (fraction irréductible ou écriture décimale).', [
+    Fq('e2a', 2, 'a) ' + M('2^{-4}') + ' (fraction) :', [1, 16], J([M('2^{-4}=\\dfrac{1}{2^{4}}=\\dfrac{1}{16}'), CONC(M('\\dfrac{1}{16}'))])),
+    Nq('e2b', 2, 'b) ' + M('10^{-4}') + ' en écriture décimale :', 0.0001, J([M('10^{-4}=\\dfrac{1}{10\\,000}=0{,}0001'), CONC('0,0001')]), { traps: [[-10000, 'Un exposant négatif <strong>ne rend pas</strong> le nombre négatif : on prend l\'<strong>inverse</strong>.'], [0.001, 'Compte bien : ' + M('10^{-4}') + ' s\'écrit avec <strong>4 chiffres</strong> après la virgule, le dernier étant un 1.']] }),
+    Fq('e2c', 2, 'c) ' + M('3^{-2}') + ' (fraction) :', [1, 9], J([M('3^{-2}=\\dfrac{1}{3^{2}}=\\dfrac{1}{9}'), CONC(M('\\dfrac{1}{9}'))]))]);
+card('interactifs', 'e3', '✖️', 'Application 16 – Les propriétés (2)', 'Propriétés', 'Écris chaque expression sous la forme d\'<strong>une seule puissance</strong> et donne l\'exposant ' + M('n') + '.', [
+    NRule('e3a', 3, 'a) ' + M('7^{5}\\times7^{-2}=7^{n}') + ' ; ' + M('n') + ' = ', 'prod', 7, 5, -2),
+    NRule('e3b', 3, 'b) ' + M('\\left(5^{3}\\right)^{-2}=5^{n}') + ' ; ' + M('n') + ' = ', 'pow', 5, 3, -2),
+    NRule('e3c', 3, 'c) ' + M('\\dfrac{4^{8}}{4^{11}}=4^{n}') + ' ; ' + M('n') + ' = ', 'quo', 4, 8, 11)]);
+card('interactifs', 'e4', '🔗', 'Application 17 – Même exposant', 'Propriétés', 'Utilise les propriétés pour calculer.', [
+    Nq('e4a', 3, 'a) ' + M('2^{4}\\times5^{4}') + ' = ', 10000, J([M('2^{4}\\times5^{4}=(2\\times5)^{4}=10^{4}'), CONC('10 000')]), { traps: [[10, 'Tu as multiplié les bases mais oublié l\'<strong>exposant 4</strong> : ' + M('10^{4}=10\\,000') + '.']] }),
+    Nq('e4b', 3, 'b) ' + M('\\dfrac{12^{3}}{4^{3}}') + ' = ', 27, J([M('\\dfrac{12^{3}}{4^{3}}=\\left(\\dfrac{12}{4}\\right)^{3}=3^{3}=27'), CONC('27')])),
+    Nq('e4c', 3, 'c) ' + M('\\dfrac{\\left(2^{3}\\right)^{2}}{2^{4}}') + ' = ', 4, J([M('\\left(2^{3}\\right)^{2}=2^{6}'), M('\\dfrac{2^{6}}{2^{4}}=2^{6-4}=2^{2}=4'), CONC('4')]))]);
+card('interactifs', 'e5', '🔬', 'Application 18 – Notation scientifique', 'Notation scientifique', 'Écris chaque nombre sous la forme ' + M('a\\times10^{n}') + ' avec ' + M('1\\leq a<10') + '. Donne la mantisse ' + M('a') + ' puis l\'exposant ' + M('n') + '.', [
+    NSciA('e5a', 4, 'a) 62 000 000 : ' + M('a') + ' = ', '62 000 000'),
+    NSciN('e5b', 4, 'a) 62 000 000 : ' + M('n') + ' = ', '62 000 000'),
+    NSciA('e5c', 4, 'b) 0,000085 : ' + M('a') + ' = ', '0,000085'),
+    NSciN('e5d', 4, 'b) 0,000085 : ' + M('n') + ' = ', '0,000085')], { hint: '💡 Place la virgule après le premier chiffre non nul, puis compte les rangs.' });
+card('interactifs', 'e6', '🧮', 'Application 19 – Produits, quotients et sommes', 'Calculs', 'Donne l\'écriture scientifique de chaque expression : la mantisse ' + M('a') + ' puis l\'exposant ' + M('n') + '.', [
+    Nq('e6a', 5, 'a) ' + M('A=(2\\times10^{3})\\times(4\\times10^{5})') + ' ; ' + M('a') + ' = ', 8, J([M('A=(2\\times4)\\times(10^{3}\\times10^{5})=8\\times10^{8}'), CONC(M('A=8\\times10^{8}'))])),
+    Nq('e6b', 5, 'b) ' + M('B=\\dfrac{9\\times10^{6}}{3\\times10^{-2}}') + ' ; ' + M('n') + ' = ', 8, J([M('B=\\dfrac{9}{3}\\times10^{6-(-2)}=3\\times10^{8}'), CONC(M('B=3\\times10^{8}'))]), { traps: [[4, 'Dans un quotient, on <strong>soustrait</strong> les exposants : ' + M('6-(-2)=8') + '.']] }),
+    Nq('e6c', 5, 'c) ' + M('C=6\\times10^{4}+3\\times10^{3}') + ' ; ' + M('a') + ' = ', 6.3, J([M('6\\times10^{4}=60\\times10^{3}'), M('C=60\\times10^{3}+3\\times10^{3}=63\\times10^{3}=6{,}3\\times10^{4}'), CONC(M('C=6{,}3\\times10^{4}'))]), { traps: [[9, 'On ne peut pas additionner les mantisses sans la <strong>même puissance de 10</strong>.']] })]);
+card('interactifs', 'e7', '🌌', 'Application 20 – Mini-problèmes', 'Problème', 'Réponds aux questions.', [
+    Nq('e7a', 6, 'a) Une feuille de papier a une épaisseur de ' + M('10^{-4}') + ' m. Hauteur (en m) d\'une pile de 5 000 feuilles : ', 0.5, J([M('5\\,000\\times10^{-4}=5\\times10^{3}\\times10^{-4}=5\\times10^{-1}=0{,}5'), CONC('la pile mesure 0,5 m')]), { traps: [[5, 'Compte les exposants : ' + M('10^{3}\\times10^{-4}=10^{-1}') + '.']] }),
+    Nq('e7b', 6, 'b) Un disque de 2 Go (' + M('2\\times10^{9}') + ' octets) ; une photo pèse ' + M('4\\times10^{6}') + ' octets. Nombre de photos : ', 500, J([M('\\dfrac{2\\times10^{9}}{4\\times10^{6}}=0{,}5\\times10^{3}=500'), CONC('500 photos')])),
+    Nq('e7c', 6, 'c) La lumière parcourt ' + M('3\\times10^{8}') + ' m/s. Temps (en s) pour parcourir ' + M('1{,}5\\times10^{11}') + ' m : ', 500, J([M('t=\\dfrac{1{,}5\\times10^{11}}{3\\times10^{8}}=0{,}5\\times10^{3}=500'), CONC('500 s (environ 8 min 20 s)')]))]);
+
 card('brevet', 'b1', '🔢', 'Exercice 1 – Simplifier des puissances', 'Propriétés', 'Écris chaque expression sous la forme d\'<strong>une seule puissance</strong> et donne l\'<strong>exposant</strong> du résultat.', [
     NRule('b1a', 3, 'a) ' + M('3^{4}\\times3^{2}=3^{n}') + ' ; ' + M('n') + ' = ', 'prod', 3, 4, 2),
     NRule('b1b', 3, 'b) ' + M('\\dfrac{7^{5}}{7^{2}}=7^{n}') + ' ; ' + M('n') + ' = ', 'quo', 7, 5, 2),
@@ -1505,6 +1663,32 @@ card('brevet', 'b7', '⚛️', 'Exercice 7 – Atomes d\'hydrogène', 'Problème
 card('brevet', 'b8', '🧮', 'Exercice 8 – Un calcul à simplifier', 'Calculs', 'On considère ' + M('A=\\dfrac{(3\\times10^{-2})\\times(5\\times10^{4})}{1{,}5\\times10^{-1}}') + '. Donne l\'écriture scientifique de ' + M('A') + '.', [
     Nq('b8a', 5, 'Mantisse ' + M('a') + ' = ', 1, J([stepN(1, 'Numérateur', M('(3\\times10^{-2})\\times(5\\times10^{4})=15\\times10^{2}') + '.'), stepN(2, 'Quotient', M('A=\\dfrac{15\\times10^{2}}{1{,}5\\times10^{-1}}=\\dfrac{15}{1{,}5}\\times10^{2-(-1)}=10\\times10^{3}') + '.'), stepN(3, 'Notation scientifique', M('10\\times10^{3}=1\\times10^{4}') + '.'), '✅ <strong>' + M('A=1\\times10^{4}') + '</strong> : a = 1 et n = 4']), { traps: [[10, 'La mantisse doit être <strong>entre 1 et 10</strong> : ' + M('10\\times10^{3}=1\\times10^{4}') + '.']] }),
     Nq('b8b', 5, 'Exposant ' + M('n') + ' = ', 4, J([stepN(1, 'Exposants', M('10^{2}\\div10^{-1}=10^{2-(-1)}=10^{3}') + ', puis ' + M('10\\times10^{3}=10^{4}') + '.'), '✅ <strong>n = 4</strong>']), { traps: [[3, 'Tu as oublié d\'ajuster l\'exposant : ' + M('10\\times10^{3}=1\\times10^{4}') + '.'], [1, 'Attention aux signes : ' + M('2-(-1)=3') + ' (et non 2 − 1).'], [5, 'Les exposants se soustraient : ' + M('2-(-1)=3') + ', puis +1.']] })], { hint: 'ℹ️ Calcule le numérateur, puis divise, puis mets en notation scientifique.' });
+
+
+card('brevet', 'b9', '⚡', 'Exercice 9 – L\'énergie de l\'IA (Amérique du Nord 2026)', 'Brevet 2026', 'En 2024, la consommation annuelle de l\'intelligence artificielle est estimée à <strong>82 000 GWh</strong>. Un collège consomme en moyenne <strong>200 000 kWh</strong> par an. On rappelle : <strong>1 kWh = 10<sup>3</sup> Wh</strong> et <strong>1 GWh = 10<sup>9</sup> Wh</strong>.', [
+    Nq('b9a', 5, '1) Consommation de l\'IA en Wh : ' + M('a\\times10^{n}') + ' ; ' + M('a') + ' = ', 8.2, J([M('82\\,000\\text{ GWh}=82\\,000\\times10^{9}=8{,}2\\times10^{4}\\times10^{9}=8{,}2\\times10^{13}\\text{ Wh}'), CONC(M('a=8{,}2'))]), { traps: [[82, 'La mantisse doit être <strong>entre 1 et 10</strong> : ' + M('82\\,000=8{,}2\\times10^{4}') + '.']] }),
+    Nq('b9b', 5, '2) Consommation de l\'IA en Wh : ' + M('n') + ' = ', 13, J([M('10^{4}\\times10^{9}=10^{13}'), CONC(M('n=13'))]), { traps: [[9, 'Pense à <strong>additionner</strong> les exposants : ' + M('4+9=13') + '.'], [36, 'On <strong>additionne</strong> les exposants pour un produit.']] }),
+    Nq('b9c', 5, '3) Consommation d\'un collège en Wh : ' + M('2\\times10^{n}') + ' ; ' + M('n') + ' = ', 8, J([M('200\\,000\\text{ kWh}=2\\times10^{5}\\times10^{3}=2\\times10^{8}\\text{ Wh}'), CONC(M('n=8'))])),
+    Nq('b9d', 5, '4) Nombre de collèges alimentés : ' + M('4{,}1\\times10^{n}') + ' ; ' + M('n') + ' = ', 5, J([M('\\dfrac{8{,}2\\times10^{13}}{2\\times10^{8}}=4{,}1\\times10^{13-8}=4{,}1\\times10^{5}'), CONC('410 000 collèges')]), { traps: [[21, 'Dans un quotient, on <strong>soustrait</strong> les exposants.']] }),
+    Nq('b9e', 6, '5) Les 7 100 collèges français consomment chacun 200 000 kWh par an. Pendant combien d\'années (arrondi à l\'unité) pourraient-ils consommer autant que l\'IA en un an ? ', 58, J([M('7\\,100\\times200\\,000=1{,}42\\times10^{9}\\text{ kWh}=1{,}42\\times10^{12}\\text{ Wh}'), M('\\dfrac{8{,}2\\times10^{13}}{1{,}42\\times10^{12}}\\approx57{,}7'), CONC('environ 58 ans')]))], { hint: 'ℹ️ Convertis tout en Wh avant de comparer.' });
+card('brevet', 'b10', '🔴', 'Exercice 10 – Distance Terre-Mars (Centres étrangers 2026)', 'Brevet 2026', 'La distance entre la Terre et Mars est environ égale à <strong>311 200 000 km</strong>. Une sonde se déplace à <strong>5 × 10<sup>4</sup> km/h</strong>.', [
+    Nq('b10a', 4, '1) Notation scientifique de cette distance : ' + M('a') + ' = ', 3.112, J(['On place la virgule après le premier chiffre : 3,112 ; on décale de 8 rangs.', CONC(M('311\\,200\\,000=3{,}112\\times10^{8}'))]), { traps: [[311.2, 'La mantisse doit être <strong>entre 1 et 10</strong>.']] }),
+    Nq('b10b', 4, '2) Notation scientifique de cette distance : ' + M('n') + ' = ', 8, J(['311 200 000 a 9 chiffres : la virgule est décalée de 8 rangs.', CONC(M('n=8'))]), { traps: [[9, 'Pour un nombre à 9 chiffres, l\'exposant est <strong>8</strong> (on décale de 8 rangs).']] }),
+    Nq('b10c', 5, '3) Durée du trajet de la sonde en heures : ', 6224, J([M('t=\\dfrac{3{,}112\\times10^{8}}{5\\times10^{4}}=0{,}6224\\times10^{4}=6\\,224'), CONC('6 224 heures')]), { traps: [[62240, 'Quotient : on <strong>soustrait</strong> les exposants (8 − 4 = 4).']] }),
+    Nq('b10d', 6, '4) Durée en jours (arrondie à l\'unité) : ', 259, J([M('\\dfrac{6\\,224}{24}\\approx259{,}3'), CONC('environ 259 jours')]))], { hint: 'ℹ️ temps = distance ÷ vitesse.' });
+card('brevet', 'b11', '🔟', 'Exercice 11 – Puissances de 10 (Sujet de référence 2027)', 'Brevet 2027', 'Réponds aux questions, sans calculatrice.', [
+    NRule('b11a', 3, '1) ' + M('B=100^{3}\\times10^{-2}=10^{n}') + ' : on a ' + M('100^{3}=10^{6}') + ' ; ' + M('n') + ' = ', 'prod', 10, 6, -2),
+    Nq('b11b', 3, '2) ' + M('C=\\dfrac{10^{3}\\times10^{-5}}{10^{-2}}=10^{n}') + ' ; ' + M('n') + ' = ', 0, J([M('10^{3}\\times10^{-5}=10^{-2}'), M('C=\\dfrac{10^{-2}}{10^{-2}}=10^{0}=1'), CONC(M('n=0'))]), { traps: [[-4, 'Dans un quotient, on <strong>soustrait</strong> les exposants : ' + M('-2-(-2)=0') + '.']] }),
+    Nq('b11c', 3, '3) ' + M('D=2^{5}\\times2^{-3}') + ' = ', 4, J([M('D=2^{5+(-3)}=2^{2}=4'), CONC(M('D=4'))]))]);
+card('brevet', 'b12', '⚖️', 'Exercice 12 – Écritures scientifiques (Métropole et Polynésie 2026)', 'Brevet 2026', 'Réponds aux questions.', [
+    NSciA('b12a', 4, '1) ' + M('0{,}00458=a\\times10^{n}') + ' ; ' + M('a') + ' = ', '0,00458'),
+    NSciN('b12b', 4, '2) ' + M('0{,}00458=a\\times10^{n}') + ' ; ' + M('n') + ' = ', '0,00458'),
+    Cq('b12c', 4, '3) ' + M('4{,}57\\times10^{-4}') + ' … ' + M('6{,}47\\times10^{-3}'), '<', J(['Exposants différents : ' + M('-4<-3') + '.', M('4{,}57\\times10^{-4}=0{,}000457') + ' et ' + M('6{,}47\\times10^{-3}=0{,}00647') + '.', CONC(M('4{,}57\\times10^{-4}<6{,}47\\times10^{-3}'))])),
+    Cq('b12d', 4, '4) ' + M('2{,}5\\times10^{7}') + ' … ' + M('9{,}9\\times10^{6}'), '>', J(['Exposants différents : ' + M('7>6') + ', donc le premier nombre est le plus grand, malgré sa mantisse plus petite.', CONC(M('2{,}5\\times10^{7}>9{,}9\\times10^{6}'))]))]);
+card('brevet', 'b13', '🧫', 'Exercice 13 – Le monde microscopique', 'Problème', 'Une <strong>bactérie</strong> mesure <strong>2 × 10<sup>-6</sup> m</strong>.', [
+    Nq('b13a', 6, '1) Combien de bactéries alignées tiennent dans 1 mm (' + M('10^{-3}') + ' m) ? ', 500, J([M('\\dfrac{10^{-3}}{2\\times10^{-6}}=0{,}5\\times10^{-3-(-6)}=0{,}5\\times10^{3}=500'), CONC('500 bactéries')]), { traps: [[0.5, 'Il reste à ajuster : ' + M('0{,}5\\times10^{3}=500') + '.']] }),
+    Nq('b13b', 6, '2) On aligne ' + M('10^{6}') + ' grains de sable de ' + M('2\\times10^{-4}') + ' m de diamètre. Longueur de la file (en m) : ', 200, J([M('10^{6}\\times2\\times10^{-4}=2\\times10^{2}=200'), CONC('200 m')])),
+    Nq('b13c', 6, '3) Cette longueur en km : ', 0.2, J([M('200\\text{ m}=0{,}2\\text{ km}'), CONC('0,2 km')]))]);
 
     /* ================= RENDU DES CARTES D'EXERCICES (à partir des données ci-dessus) ================= */
     const interactifsKeys = EXLIST.interactifs.filter(c => c.qs).flatMap(c => c.qs.map(q => q.key));
@@ -1903,6 +2087,61 @@ const quizGenerators = {
     }
 };
 
+/* ===== Questions complémentaires : chaque quiz passe de 5 à 7 questions ===== */
+const quizExtraGen = {
+    1: function () {
+        const qs = [];
+        { const b = pickOne([2, 3]), n = pickOne([3, 5]), v = Math.pow(b, n);
+          qs.push(mcq('Que vaut ' + M('(-' + b + ')^{' + n + '}') + ' ?', String(-v), [String(v), String(-b * n), String(b * n), String(-Math.pow(b, n + 1))])); }
+        { const c = randInt(3, 9);
+          qs.push(mcq('Un cube a une arête de ' + c + ' cm. Son volume est :', c * c * c + ' cm³', [3 * c + ' cm³', c * c + ' cm³', 6 * c * c + ' cm³'])); }
+        return qs;
+    },
+    2: function () {
+        const qs = [];
+        { const it = pickOne([[2, 2, '0,25', ['-4', '0,5', '-0,25']], [2, 3, '0,125', ['-8', '0,6', '-0,125']], [5, 2, '0,04', ['-25', '0,4', '-0,04']], [4, 2, '0,0625', ['-16', '0,8', '-0,0625']], [10, 3, '0,001', ['-1000', '0,01', '-0,001']]]);
+          qs.push(mcq('Quelle est l\'écriture décimale de ' + M(it[0] + '^{-' + it[1] + '}') + ' ?', DEC(it[2]), it[3].map(DEC))); }
+        { const st = pickOne([[M('5^{-1}=0{,}2'), true], [M('10^{-2}=0{,}01'), true], [M('2^{-3}=-8'), false], [M('3^{-2}=\\dfrac{1}{6}'), false], [M('10^{-3}=-1000'), false], [M('4^{-1}=\\dfrac{1}{4}'), true]]);
+          qs.push(vf('Vrai ou faux ? « ' + st[0] + '. »', st[1])); }
+        return qs;
+    },
+    3: function () {
+        const qs = [];
+        { const a = randInt(2, 9), m = randInt(3, 7), k = randInt(1, m + 2);
+          qs.push(mcq('Écrire ' + M(a + '^{' + m + '}\\times' + a + '^{-' + k + '}') + ' sous la forme ' + M(a + '^{n}') + ' : quelle est la valeur de ' + M('n') + ' ?', String(m - k), [String(m + k), String(-m * k), String(k - m)])); }
+        { const c = pickOne([0, 1, 2]);
+          const ok = [M('\\left(a^{m}\\right)^{n}=a^{m\\times n}'), M('a^{m}\\times a^{n}=a^{m+n}'), M('\\dfrac{a^{m}}{a^{n}}=a^{m-n}')][c];
+          qs.push(mcq('Quelle égalité est vraie (pour ' + M('a\\neq0') + ') ?', ok, [M('a^{m}+a^{n}=a^{m+n}'), M('\\left(a^{m}\\right)^{n}=a^{m+n}'), M('a^{m}\\times a^{n}=a^{m\\times n}'), M('\\dfrac{a^{m}}{a^{n}}=a^{m+n}')].filter(x => x !== ok))); }
+        return qs;
+    },
+    4: function () {
+        const qs = [];
+        { const ns = shuffleArray([3, 4, 5, 6, 7, 8, 9]).slice(0, 4), as = [2, 3, 8, 9, 5, 7], vals = ns.map((n, i) => ({ n, a: as[i] }));
+          const top = vals.reduce((x, y) => (y.n > x.n ? y : x));
+          qs.push(mcq('Quel est le plus grand de ces nombres ?', SC(top.a, top.n), vals.filter(v => v !== top).map(v => SC(v.a, v.n)))); }
+        { const st = pickOne([['Un nombre compris entre 0 et 1 a un exposant négatif en notation scientifique', true], [M('0{,}5\\times10^{3}') + ' est une notation scientifique', false], [M('12\\times10^{2}') + ' est une notation scientifique', false], [M('4{,}5\\times10^{4}=45\\,000') + '', true], ['Un nombre supérieur à 10 a un exposant positif en notation scientifique', true], [M('3{,}2\\times10^{-3}=3\\,200') + '', false]]);
+          qs.push(vf('Vrai ou faux ? « ' + st[0] + '. »', st[1])); }
+        return qs;
+    },
+    5: function () {
+        const qs = [];
+        { const it = pickOne([[2, 2], [2, 3], [2, 4], [3, 2], [3, 3], [4, 2]]), b = it[0], q = it[1], a = b * q, m = randInt(5, 9), n = pickOne([2, 3, -2]);
+          qs.push(mcq('Écrire en notation scientifique ' + M('\\dfrac{' + a + '\\times10^{' + m + '}}{' + b + '\\times10^{' + n + '}}') + ' :', SC(q, m - n), [SC(q, m + n), SC(q, n - m), SC(a / b + 1, m - n)])); }
+        { const a = randInt(1, 4), b = randInt(1, 4), n = randInt(3, 8);
+          qs.push(mcq('Écrire en notation scientifique ' + M(a + '\\times10^{' + n + '}+' + b + '\\times10^{' + n + '}') + ' :', SC(a + b, n), [SC(a + b, 2 * n), SC(a * b, n), SC(a + b, n + 1)])); }
+        return qs;
+    },
+    6: function () {
+        const qs = [];
+        { const a = pickOne([2, 3, 5]), k = randInt(5, 8), e = 9 - k;
+          qs.push(mcq('Une cellule mesure ' + SC(a, -k) + ' m. Quelle est sa taille en nanomètres (1 nm = ' + M('10^{-9}') + ' m) ?', SC(a, e) + ' nm', [SC(a, -k - 9) + ' nm', SC(a, k + 9) + ' nm', SC(a, -e) + ' nm'])); }
+        { const a = pickOne([2, 3]), k = randInt(2, 5);
+          qs.push(mcq('La lumière va à ' + SC(3, 8) + ' m/s. Distance parcourue en ' + SC(a, k) + ' s :', SC(3 * a, 8 + k) + ' m', [SC(3 * a, 8 * k) + ' m', SC(3 * a, 8 - k) + ' m', SC(3 * a, k) + ' m'])); }
+        return qs;
+    },
+};
+(function () { const base = quizGenerators; Object.keys(quizExtraGen).forEach(n => { const g = base[n], x = quizExtraGen[n]; base[n] = () => g().concat(x()); }); })();
+
     // Contient les questions actuellement affichées pour chaque section (régénérées à chaque renderQuiz).
     const quizData = {};
     function resetCoursProgress() {
@@ -2261,9 +2500,28 @@ const quizGenerators = {
     const autoLcm = (x, y) => x / autoGcd(x, y) * y;
     function isPrimeNumber(n) { if (n < 2) return false; for (let i = 2; i * i <= n; i++) { if (n % i === 0) return false; } return true; }
 
+    const AUTO_PASS = 6;
     const autoSession = {}, autoCur = {}, AUTO_TOTAL = 10, AUTO_BEST_KEY = 'chapitre4_auto_best';
     const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     function loadBest() { try { return JSON.parse(localStorage.getItem(AUTO_BEST_KEY)) || {}; } catch (e) { return {}; } }
+    function autoValidatedCount() { const b = loadBest(); return Object.keys(AUTO1).filter(t => (b[t] || 0) >= AUTO_PASS).length; }
+    function autoDone() { return autoValidatedCount() === Object.keys(AUTO1).length; }
+    function renderAutoStatus() {
+        const el = document.getElementById('auto-status'); if (!el) return;
+        const b = loadBest(), n = Object.keys(AUTO1).length, v = autoValidatedCount();
+        const todo = Object.keys(AUTO1).filter(t => (b[t] || 0) < AUTO_PASS).map(t => AUTO1[t].icon + ' ' + AUTO1[t].title);
+        el.innerHTML = '<div class="lock-bar"><i style="width:' + Math.round(100 * v / n) + '%;"></i></div><p><strong>Séries validées : ' + v + ' / ' + n + '</strong> (il faut au moins ' + AUTO_PASS + ' / 10 à chaque série).</p>' +
+            (v < n ? '<p style="font-size:0.9rem;color:#6c757d;">Il te reste : ' + todo.join(' · ') + '</p>' : '<p>✅ Bravo, toutes les séries sont validées : les exercices interactifs sont débloqués !</p>');
+        const cb = document.getElementById('download-auto'); if (cb) { cb.disabled = !autoDone(); cb.innerText = autoDone() ? '🏆 Télécharger mon certificat des automatismes' : 'Valide les ' + n + ' séries pour obtenir ton certificat (' + v + ' / ' + n + ')'; }
+        document.querySelectorAll('.auto-card').forEach((c, i) => { const t = Object.keys(AUTO1)[i]; c.classList.toggle('auto-ok', (b[t] || 0) >= AUTO_PASS); });
+    }
+    function downloadAutoCertificate() {
+        if (!autoDone()) return;
+        const name = askForCertificateName(), b = loadBest(), keys = Object.keys(AUTO1);
+        const avg = Math.round(keys.reduce((a, t) => a + 10 * Math.min(10, b[t] || 0), 0) / keys.length);
+        const doc = generateCertificatePDF({ title: 'Automatismes — ' + CHAP_TITLE, name, scoreLine: keys.length + ' séries validées — moyenne des meilleurs scores : ' + avg + ' %', detailLine: 'Détail : ' + keys.map(t => AUTO1[t].title + ' ' + Math.min(10, b[t]) + '/10').join('  ·  '), notionsList: notionsDuChapitre });
+        if (doc) doc.save('Certificat_' + CHAP_TITLE.replace(/ :.*$/, '').replace(/\s+/g, '') + '_automatismes_' + name + '.pdf');
+    }
     function renderAutoCards() {
         const c = document.getElementById('auto1-container'); if (!c) return; const best = loadBest();
         c.innerHTML = Object.keys(AUTO1).map(t => {
@@ -2306,9 +2564,12 @@ const quizGenerators = {
         const sb = document.getElementById(`auto-${t}-start`); sb.disabled = false; sb.innerText = '🔄 Recommencer';
         const pct = Math.round(s.correct / s.total * 100), best = loadBest(); let rec = '';
         if (best[t] === undefined || s.correct > best[t]) { best[t] = s.correct; try { localStorage.setItem(AUTO_BEST_KEY, JSON.stringify(best)); } catch (e) {} rec = best[t] > 0 ? ' — 🏅 Nouveau record !' : ''; }
+        if (s.correct >= AUTO_PASS) rec += ' — ✅ Série validée'; else rec += ' — il faut au moins ' + AUTO_PASS + ' / 10 pour valider';
         document.getElementById(`auto-${t}-final`).innerHTML = (timeUp ? '⏰ Temps écoulé ! ' : '🏁 Série terminée ! ') + `Score final : ${s.correct}/${s.total} (${pct}%)${rec}`;
+        renderAutoStatus(); try { updateLocks(); } catch (e) {}
     }
     renderAutoCards();
+    renderAutoStatus();
 
 
     /* ================= L'ÉLÈVE DOIT ESSAYER DE RÉPONDRE AVANT DE VÉRIFIER ================= */
@@ -2732,6 +2993,7 @@ const quizGenerators = {
             ['Quiz du cours réussis', passedQuizCount() + ' / ' + NSEC],
             ['Exercices interactifs', interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' (' + attemptedCount('interactifs') + ' tentés)'],
             ['Exercices type Brevet', brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' bonnes réponses sur ' + brevetKeys.length + ' (' + attemptedCount('brevet') + ' tentés)'],
+            ['Automatismes validés', autoValidatedCount() + ' / ' + Object.keys(AUTO1).length],
             ['Contrôle blanc', cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'],
             ['Erreurs à revoir', String(collectErrors().length)]
         ];
@@ -2768,6 +3030,7 @@ const quizGenerators = {
         }
         const cb = lsGet(LS.cb, null);
         L.push('');
+        L.push('Automatismes validés : ' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length);
         L.push('Contrôle blanc : ' + (cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'));
         L.push('Quiz du cours réussis : ' + passedQuizCount() + ' / ' + NSEC);
         L.push('Exercices interactifs : ' + interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' — exercices type Brevet : ' + brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' sur ' + brevetKeys.length);
@@ -2840,7 +3103,7 @@ const quizGenerators = {
     }
 
     /* ---------- verrouillage : exercices interactifs (quiz du cours réussis) et Brevet (50 % des exercices interactifs) ---------- */
-    const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
+    const LOCK_LABELS = { automatismes: '⚡ Automatismes', exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
     // « Mon bilan » s'ouvre quand l'élève a tenté au moins la moitié des exercices interactifs ET la moitié des exercices type Brevet
     const attemptedCount = tab => (tab === 'interactifs' ? interactifsKeys : brevetKeys).filter(k => scoreTracker[tab][k] !== undefined).length;
     const bilanNeeded = tab => Math.ceil((tab === 'interactifs' ? interactifsKeys : brevetKeys).length * 0.5);
@@ -2864,18 +3127,23 @@ const quizGenerators = {
             let h = '<h3>🔒 Mon bilan verrouillé</h3><p>Pour que ton bilan soit juste, tu dois d\'abord <strong>t\'entraîner</strong> : tente au moins la moitié des exercices interactifs et la moitié des exercices type Brevet.</p>' +
                 '<p>Exercices interactifs tentés : <strong>' + Math.min(ai, ni) + ' / ' + ni + '</strong></p>' + bar(ai, ni) +
                 '<p>Exercices type Brevet tentés : <strong>' + Math.min(ab, nb) + ' / ' + nb + '</strong></p>' + bar(ab, nb);
-            if (L.exercices) h += '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+            if (L.exercices) h += L.quizOK ? '<button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>' : '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
             else if (ai < ni) h += '<button type="button" class="auto-btn" onclick="openTab(\'exercices\')">📝 Aller aux exercices interactifs</button>';
             else h += '<button type="button" class="auto-btn" onclick="openTab(\'brevet\')">🎓 Aller aux exercices type Brevet</button>';
             return h;
         }
+        if (id === 'automatismes') {
+            return '<h3>🔒 Automatismes verrouillés</h3><p>Les automatismes se débloquent quand tu as <strong>terminé tout le cours détaillé</strong> : réussis les ' + NSEC + ' quiz (75 % minimum à chacun).</p>' +
+                bar(L.passed, NSEC) + '<p>Quiz réussis : <strong>' + L.passed + ' / ' + NSEC + '</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+        }
         if (id === 'exercices') {
+            if (L.quizOK) { const nv = autoValidatedCount(), na = Object.keys(AUTO1).length; return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Dernière étape avant les exercices : réussis les <strong>automatismes</strong> (au moins ' + AUTO_PASS + ' / 10 à chaque série).</p>' + bar(nv, na) + '<p>Séries validées : <strong>' + nv + ' / ' + na + '</strong></p><button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>'; }
             return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Pour t\'entraîner avec les exercices interactifs, tu dois d\'abord <strong>réussir les ' + NSEC + ' quiz du cours détaillé</strong> (75 % minimum à chacun).</p>' +
                 bar(L.passed, NSEC) + '<p>Quiz réussis : <strong>' + L.passed + ' / ' + NSEC + '</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
         }
         if (L.exercices) {
-            return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Termine d\'abord les <strong>' + NSEC + ' quiz du cours</strong> (quiz réussis : ' + L.passed + ' / ' + NSEC + '), puis réussis au moins <strong>50 %</strong> des exercices interactifs.</p>' +
-                '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+            return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Termine d\'abord les <strong>' + NSEC + ' quiz du cours</strong> (quiz réussis : ' + L.passed + ' / ' + NSEC + ') et valide les <strong>automatismes</strong>, puis réussis au moins <strong>50 %</strong> des exercices interactifs.</p>' +
+                (L.quizOK ? '<button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>' : '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>');
         }
         const need = interactifsNeeded(), pct = Math.round(100 * L.ok / interactifsKeys.length);
         return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Pour t\'entraîner avec les exercices type Brevet, tu dois d\'abord <strong>réussir au moins 50 % des exercices interactifs</strong> : ' + need + ' bonnes réponses sur ' + interactifsKeys.length + '.</p>' +
@@ -2883,10 +3151,10 @@ const quizGenerators = {
     }
     function updateLocks() {
         const passed = passedQuizCount(), ok = interactifsCorrect();
-        const L = { passed, ok, exercices: passed < NSEC };
+        const L = { passed, ok, quizOK: passed >= NSEC, autoOK: autoDone(), automatismes: passed < NSEC, exercices: passed < NSEC || !autoDone() };
         L.brevet = L.exercices || ok < interactifsNeeded();
         L.bilan = L.exercices || !bilanReady();
-        ['exercices', 'brevet', 'bilan'].forEach(id => {
+        ['automatismes', 'exercices', 'brevet', 'bilan'].forEach(id => {
             const locked = L[id], panel = document.getElementById(id), btn = document.querySelector('.tab-btn[aria-controls="' + id + '"]');
             if (!panel || !btn) return;
             btn.textContent = (locked ? '🔒 ' : '') + LOCK_LABELS[id];
@@ -2907,7 +3175,8 @@ const quizGenerators = {
         const order = NOTIONS.filter(n => progress.unlocked.includes(n)).sort((x, y) => (eff(x) - eff(y)) || (x - y));
         const first = order[0];
         let adv;
-        if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours terminé. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
+        if (eff(first) >= 75 && order.length === NSEC && !autoDone()) adv = '✅ Cours terminé. Réussis maintenant les <strong>automatismes</strong> pour débloquer les exercices interactifs. <a onclick="openTab(\'automatismes\')">Ouvrir les automatismes</a>';
+        else if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours et automatismes validés. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
         else if (eff(first) >= 75 && order.length === NSEC) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !<div class="m-cb-link"><button type="button" class="auto-btn cb-go" onclick="openCB()">📝 Contrôle blanc chronométré</button></div>';
         else if (eff(first) >= 75) adv = '✅ Bien joué ! Passe à la suite du cours.';
         else if (M[first].pct == null) adv = '👉 Conseil : commence par la section <b>' + first + ' – ' + sectionNames[first] + '</b> — <a onclick="goToSection(' + first + ')">ouvrir le cours</a>';
@@ -2987,14 +3256,19 @@ const quizGenerators = {
     })();
 
     /* ---------- 3. contrôle blanc chronométré ---------- */
-    const CB_SECONDS = 900;
+    const CB_SECONDS = 1080;
     let cbState = null;
     function cbIdle() {
         const z = document.getElementById('cb-zone'); if (!z) return;
         z.dataset.mode = 'idle';
         if (passedQuizCount() < NSEC) {
-            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les ' + NSEC + ' quiz du cours</strong>, dans l\'ordre, puis t\'es entraîné(e) avec les exercices.</p>' +
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les ' + NSEC + ' quiz du cours</strong>, dans l\'ordre, puis validé les automatismes et t\'es entraîné(e) avec les exercices.</p>' +
                 '<div class="lock-bar"><i style="width:' + Math.round(100 * passedQuizCount() / NSEC) + '%;"></i></div><p>Quiz réussis : <strong>' + passedQuizCount() + ' / ' + NSEC + '</strong></p></div>';
+            return;
+        }
+        if (!autoDone()) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Valide d\'abord les <strong>automatismes</strong> (' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length + ' séries réussies).</p>' +
+                '<button type="button" class="auto-btn" onclick="closeCB(); openTab(\'automatismes\')">Aller aux automatismes</button></div>';
             return;
         }
         if (!bilanReady()) {
@@ -3008,7 +3282,7 @@ const quizGenerators = {
             const best = Math.max.apply(null, hist.map(h => h.note));
             prev = '<div class="feedback-info">Dernier contrôle : <b>' + num(last.note) + ' / 20</b> (' + new Date(last.date).toLocaleDateString('fr-FR') + ') · Meilleure note : <b>' + num(best) + ' / 20</b> · ' + hist.length + ' contrôle(s) passé(s)</div>';
         }
-        z.innerHTML = '<div class="utilite-box"><strong>📝 Comme le jour J :</strong> 12 questions tirées au hasard (2 par notion), <strong>15 minutes</strong>, une note sur 20 et un bilan par notion. Pas de cours ni de calculatrice : réponds seul(e) !</div>' + prev +
+        z.innerHTML = '<div class="utilite-box"><strong>📝 Comme le jour J :</strong> 12 questions tirées au hasard (2 par notion), <strong>18 minutes</strong>, une note sur 20 et un bilan par notion. Pas de cours ni de calculatrice : réponds seul(e) !</div>' + prev +
             '<button type="button" class="auto-btn" onclick="startCB()">▶️ Commencer le contrôle blanc</button>';
     }
     function startCB() {
@@ -3017,7 +3291,7 @@ const quizGenerators = {
         const qs = [];
         for (let n = 1; n <= NSEC; n++) shuffleArray(quizGenerators[n]()).slice(0, 2).forEach(q => qs.push(Object.assign({ n }, q)));
         cbState = { qs: shuffleArray(qs), start: Date.now(), end: Date.now() + CB_SECONDS * 1000, done: false, timer: null };
-        let h = '<div class="cb-bar"><span>📝 Contrôle blanc — 12 questions</span><span class="cb-timer" id="cb-timer">15:00</span></div>';
+        let h = '<div class="cb-bar"><span>📝 Contrôle blanc — 12 questions</span><span class="cb-timer" id="cb-timer">18:00</span></div>';
         cbState.qs.forEach((it, i) => {
             h += '<div class="quiz-question cb-q"><p>' + (i + 1) + '. ' + it.q + '</p><div class="quiz-options">' +
                 it.options.map((o, oi) => '<label><input type="radio" name="cb_' + i + '" value="' + oi + '"> ' + o + '</label>').join('') + '</div></div>';
