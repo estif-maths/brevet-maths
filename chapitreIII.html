@@ -565,6 +565,10 @@
         .fs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .panel-lock-msg { text-align: center; background: #fff8e6; border: 2px dashed #f59f00; border-radius: 15px; padding: 28px 20px; }
         .panel-lock-msg h3 { margin-top: 0; }
+        .key-unique { color: #d6336c; font-weight: 800; }
+        .auto-card.auto-ok { border-color: #2f9e44; box-shadow: 0 0 0 2px rgba(47,158,68,.15); }
+        .video-block { margin: 18px auto; }
+        @media print { .video-block { display: none !important; } }
         .lock-bar { height: 12px; border-radius: 8px; background: #e9ecef; overflow: hidden; max-width: 420px; margin: 10px auto; }
         .lock-bar > i { display: block; height: 100%; background: #f59f00; }
         @media print { .mastery-strip, #bilan, .toast, .panel-lock-msg, .back-top-row { display: none !important; } }
@@ -785,7 +789,7 @@
 
         <div class="utilite-box" id="cours-completion-box">
             <strong>🏆 Un certificat t'attend !</strong> Termine les 7 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page.<br>
-Réussir ces quiz débloque aussi les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent ensuite dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
+Ensuite, réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série, certificat à la clé) pour débloquer les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
         </div>
 
 <div class="course-section" id="section-1" data-section="1">
@@ -837,6 +841,15 @@ Pour obtenir l'écriture décimale d'une fraction, on <strong>effectue la divisi
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : placer une fraction sur une droite graduée</strong><br>
 <ul class="step-list"><li>Étape 1 : on partage chaque unité en 4 intervalles égaux (le dénominateur est 4).</li><li>Étape 2 : on avance de 7 intervalles à partir de 0 (le numérateur est 7).</li><li>Étape 3 : 7 intervalles = 1 unité (4 intervalles) + 3 intervalles : on est à 1 unité et \(\dfrac{3}{4}\).</li><li><strong>Conclusion : \(\dfrac{7}{4}=1+\dfrac{3}{4}=1{,}75\) : le point est entre 1 et 2.</strong></li></ul>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Le tiers de 18 (Sujet zéro 2026)</strong><br>
+<ul class="step-list"><li>Calculer le tiers de 18, c’est prendre \(\dfrac{1}{3}\) de 18 : \(\dfrac{1}{3}\times 18 = 18 \div 3 = 6\).</li><li><strong>Conclusion : le tiers de 18 vaut 6.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Le quart de 24 (Métropole 2026)</strong><br>
+<ul class="step-list"><li>\(24\times\dfrac{1}{4} = 24 \div 4 = 6\).</li><li><strong>Conclusion : le quart de 24 vaut 6.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Écrire 0,75 sous forme de fraction (Métropole 2026)</strong><br>
+<ul class="step-list"><li>\(0{,}75 = \dfrac{75}{100}\).</li><li>On simplifie par 25 : \(\dfrac{75}{100} = \dfrac{3}{4}\).</li><li><strong>Conclusion : \(0{,}75 = \dfrac{3}{4}\).</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>Le dénominateur ne peut <strong>jamais être 0</strong> : on ne partage pas en 0 part.</li><li>Les parts doivent être <strong>égales</strong> : un cercle coupé en deux morceaux inégaux ne représente pas \(\dfrac{1}{2}\).</li><li>Ne pas inverser : dans \(\dfrac{3}{8}\), le <strong>8</strong> (en bas) est le nombre total de parts.</li><li>\(\dfrac{1}{3}\) n'est pas égal à 0,33 : c'est seulement une valeur approchée.</li></ul>
@@ -908,6 +921,15 @@ Une fraction est <strong>irréductible</strong> quand on ne peut plus la simplif
 <li>on simplifie <strong>toujours</strong> le résultat final d'un calcul ;</li>
 <li>la fraction irréductible d'un nombre est <strong>unique</strong> : c'est la forme attendue.</li>
 </ul>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Simplifier une fraction</strong><br>
+<ul class="step-list"><li>On cherche un diviseur commun de 36 et 48 : le plus grand est 12.</li><li>\(\dfrac{36}{48} = \dfrac{36\div 12}{48\div 12} = \dfrac{3}{4}\).</li><li><strong>Conclusion : \(\dfrac{36}{48} = \dfrac{3}{4}\), fraction irréductible.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Une probabilité en fraction irréductible (Sujet zéro 2026)</strong><br>
+<ul class="step-list"><li>Une urne contient 21 jetons numérotés de 1 à 21. On tire un jeton au hasard. A : « obtenir 2, 3 ou 10 ».</li><li>Il y a 3 issues favorables sur 21 : \(P(A) = \dfrac{3}{21} = \dfrac{1}{7}\).</li><li><strong>Conclusion : \(P(A) = \dfrac{1}{7}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Compléter une égalité de fractions</strong><br>
+<ul class="step-list"><li>\(\dfrac{5}{6} = \dfrac{\ldots}{42}\) : on passe de 6 à 42 en multipliant par 7.</li><li>Donc \(\dfrac{5}{6} = \dfrac{5\times 7}{6\times 7} = \dfrac{35}{42}\).</li><li><strong>Conclusion : le numérateur manquant est 35.</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>On ne peut <strong>pas</strong> ajouter ou soustraire le même nombre en haut et en bas : \(\dfrac{3}{4}\neq\dfrac{3+2}{4+2}\).</li><li>On doit diviser (ou multiplier) le haut <strong>et</strong> le bas : si on oublie l'un des deux, la valeur change.</li><li>On ne « barre » pas des chiffres au hasard : \(\dfrac{16}{64}\) n'est pas \(\dfrac{1}{4}\) parce que les 6 « se simplifient » (c'est un hasard).</li><li>\(\dfrac{18}{24}\) n'est pas irréductible : il faut aller jusqu'à \(\dfrac{3}{4}\) (PGCD 6), pas seulement \(\dfrac{9}{12}\).</li></ul>
@@ -955,9 +977,15 @@ Une fraction est <strong>irréductible</strong> quand on ne peut plus la simplif
 <ul class="step-list"><li><strong>Exemple 1 :</strong> \(\dfrac{9}{8}\) : le numérateur 9 dépasse le dénominateur 8 : \(\dfrac{9}{8}&gt;1\).</li><li><strong>Exemple 2 :</strong> \(\dfrac{7}{8}\) : le numérateur 7 est plus petit que 8 : \(\dfrac{7}{8}&lt;1\).</li></ul>
 </div><div class="remark-box">
 <strong>Avec un décimal :</strong> on peut aussi comparer en passant en écriture décimale : \(\dfrac{3}{4}=0{,}75\) et \(\dfrac{4}{5}=0{,}8\), donc \(\dfrac{3}{4}&lt;\dfrac{4}{5}\) (0,75 &lt; 0,8).<br>Cette méthode est pratique quand les divisions « tombent juste ».
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Classer des nombres (Sujet de référence 2027)</strong><br>
+<ul class="step-list"><li>Classer par ordre croissant : \(1{,}25\) ; \(1+\dfrac{3}{100}\) ; \(1{,}3\) ; \(\dfrac{7}{4}\).</li><li>On passe tout en écriture décimale : \(1+\dfrac{3}{100} = 1{,}03\) et \(\dfrac{7}{4} = 1{,}75\).</li><li>Rangement : \(1{,}03 < 1{,}25 < 1{,}3 < 1{,}75\).</li><li><strong>Conclusion : \(1+\dfrac{3}{100} < 1{,}25 < 1{,}3 < \dfrac{7}{4}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Comparer deux fractions</strong><br>
+<ul class="step-list"><li>Comparer \(\dfrac{5}{6}\) et \(\dfrac{7}{9}\) : dénominateur commun 18.</li><li>\(\dfrac{5}{6} = \dfrac{15}{18}\) et \(\dfrac{7}{9} = \dfrac{14}{18}\).</li><li><strong>Conclusion : \(\dfrac{5}{6} > \dfrac{7}{9}\) car 15 &gt; 14.</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
-<ul><li>Avec des dénominateurs différents, <strong>on ne compare pas les numérateurs</strong> : \(\dfrac{3}{8}\) n'est pas plus grand que \(\dfrac{2}{3}\) parce que 3 &gt; 2.</li><li>Plus le dénominateur est grand, plus les parts sont <strong>petites</strong> : \(\dfrac{1}{10}&lt;\dfrac{1}{5}\).</li><li>Si on met au même dénominateur, on obtient bien des fractions <strong>égales</strong> aux fractions de départ (on multiplie haut et bas).</li></ul>
+<ul><li>Avec des dénominateurs différents, <strong class="key-unique">on ne compare pas les numérateurs</strong> : \(\dfrac{3}{8}\) n'est pas plus grand que \(\dfrac{2}{3}\) parce que 3 &gt; 2.</li><li>Plus le dénominateur est grand, plus les parts sont <strong>petites</strong> : \(\dfrac{1}{10}&lt;\dfrac{1}{5}\).</li><li>Si on met au même dénominateur, on obtient bien des fractions <strong>égales</strong> aux fractions de départ (on multiplie haut et bas).</li></ul>
 </div><div class="redaction-box">
 <strong>🧠 À retenir :</strong>
 <ul><li>même dénominateur : on compare les numérateurs ;</li><li>même numérateur : le plus petit dénominateur donne la plus grande fraction ;</li><li>sinon : dénominateur commun, puis comparaison des numérateurs.</li></ul>
@@ -1010,6 +1038,15 @@ Une fraction est <strong>irréductible</strong> quand on ne peut plus la simplif
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : un problème : la tarte</strong><br>
 <ul class="step-list"><li>Étape 1 : Ana mange \(\dfrac{1}{3}\) d'une tarte et Ben en mange \(\dfrac{1}{4}\) : on additionne, PPCM(3 ; 4) = 12.</li><li>Étape 2 : \(\dfrac{1}{3}+\dfrac{1}{4}=\dfrac{4}{12}+\dfrac{3}{12}=\dfrac{7}{12}\).</li><li>Étape 3 : il reste : \(1-\dfrac{7}{12}=\dfrac{12}{12}-\dfrac{7}{12}=\dfrac{5}{12}\).</li><li><strong>Conclusion : ils ont mangé \(\dfrac{7}{12}\) de la tarte, il en reste \(\dfrac{5}{12}\).</strong></li></ul>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Calculer une différence (Sujet de référence 2027)</strong><br>
+<ul class="step-list"><li>Calculer \(A = \dfrac{3}{5} - \dfrac{1}{4}\). Dénominateur commun : 20.</li><li>\(A = \dfrac{12}{20} - \dfrac{5}{20} = \dfrac{7}{20}\).</li><li><strong>Conclusion : \(A = \dfrac{7}{20}\), fraction irréductible.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Additionner</strong><br>
+<ul class="step-list"><li>\(\dfrac{2}{3} + \dfrac{1}{4} = \dfrac{8}{12} + \dfrac{3}{12} = \dfrac{11}{12}\).</li><li><strong>Conclusion : \(\dfrac{11}{12}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Un problème : le tissu</strong><br>
+<ul class="step-list"><li>On utilise \(\dfrac{1}{3}\) puis \(\dfrac{1}{4}\) d’un tissu : \(\dfrac{1}{3}+\dfrac{1}{4} = \dfrac{4}{12}+\dfrac{3}{12} = \dfrac{7}{12}\).</li><li>Il reste \(1 - \dfrac{7}{12} = \dfrac{12}{12}-\dfrac{7}{12} = \dfrac{5}{12}\).</li><li><strong>Conclusion : il reste \(\dfrac{5}{12}\) du tissu.</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>On n'additionne <strong>jamais les dénominateurs</strong> : \(\dfrac{1}{3}+\dfrac{1}{4}\neq\dfrac{2}{7}\).</li><li>On ne peut additionner que des fractions de <strong>même dénominateur</strong> : il faut d'abord les ramener au même dénominateur.</li><li>Après la soustraction, vérifie que le résultat est <strong>positif</strong> (au collège, le premier terme est plus grand) et simplifie-le.</li><li>Pour un entier : \(3=\dfrac{3}{1}\), puis on met au dénominateur voulu.</li></ul>
@@ -1032,7 +1069,7 @@ Une fraction est <strong>irréductible</strong> quand on ne peut plus la simplif
 <div class="utilite-box">
 <strong>💡 Ça sert à quoi ?</strong><br>Multiplier des fractions sert à calculer <strong>une fraction d'une fraction</strong> (la moitié du tiers d'un gâteau), une <strong>fraction d'une quantité</strong> (les \(\dfrac{3}{4}\) de 60 €) ou un <strong>pourcentage</strong>.
 </div><div class="property-box">
-<strong>Propriété :</strong> pour <strong>multiplier</strong> deux fractions, on multiplie les <strong>numérateurs</strong> entre eux et les <strong>dénominateurs</strong> entre eux.<div class="formula-line">\(\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}\) (b ≠ 0 et d ≠ 0).</div>
+<strong>Propriété :</strong> pour <strong>multiplier</strong> deux fractions, on multiplie <strong class="key-unique">les numérateurs entre eux</strong> et <strong class="key-unique">les dénominateurs entre eux</strong>.<div class="formula-line">\(\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}\) (b ≠ 0 et d ≠ 0).</div>
 <strong>Aucun dénominateur commun n'est nécessaire.</strong>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : calculer \(\dfrac{2}{3}\times\dfrac{5}{7}\)</strong><br>
@@ -1062,6 +1099,15 @@ Une fraction est <strong>irréductible</strong> quand on ne peut plus la simplif
 <li>multiplier par une fraction inférieure à 1 donne un résultat <strong>plus petit</strong> ;</li>
 <li>« la moitié de » = \(\dfrac{1}{2}\times\) ; « le quart de » = \(\dfrac{1}{4}\times\).</li>
 </ul>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Prendre une fraction d'une quantité</strong><br>
+<ul class="step-list"><li>Les \(\dfrac{3}{5}\) de 40 € : \(\dfrac{3}{5}\times 40 = \dfrac{120}{5} = 24\).</li><li><strong>Conclusion : 24 €.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Multiplier deux fractions</strong><br>
+<ul class="step-list"><li>\(\dfrac{2}{3}\times\dfrac{9}{10} = \dfrac{2\times 9}{3\times 10} = \dfrac{18}{30} = \dfrac{3}{5}\).</li><li>Avec simplification en croisé : \(\dfrac{2}{3}\times\dfrac{9}{10} = \dfrac{1}{1}\times\dfrac{3}{5} = \dfrac{3}{5}\).</li><li><strong>Conclusion : \(\dfrac{3}{5}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Une fraction d'une fraction</strong><br>
+<ul class="step-list"><li>Les \(\dfrac{2}{3}\) des \(\dfrac{3}{4}\) d'un terrain : \(\dfrac{2}{3}\times\dfrac{3}{4} = \dfrac{6}{12} = \dfrac{1}{2}\).</li><li><strong>Conclusion : la moitié du terrain.</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>Pour multiplier, il ne faut <strong>pas</strong> de dénominateur commun (c'est pour l'addition) : \(\dfrac{1}{2}\times\dfrac{1}{3}=\dfrac{1}{6}\), pas \(\dfrac{1}{5}\).</li><li>Pour une fraction d'une quantité, on <strong>multiplie</strong> : les \(\dfrac{3}{4}\) de 60 se calculent \(\dfrac{3}{4}\times 60\), pas 60 ÷ \(\dfrac{3}{4}\).</li><li>On n'oublie pas de <strong>simplifier</strong> le résultat (ou de simplifier avant de multiplier).</li></ul>
@@ -1090,7 +1136,7 @@ Le produit d'une fraction par son inverse vaut <strong>1</strong> : \(\dfrac{a}{
 <strong>📌 Exemple détaillé : trouver des inverses</strong><br>
 <ul class="step-list"><li><strong>Exemple 1 :</strong> l'inverse de \(\dfrac{3}{7}\) est \(\dfrac{7}{3}\) (on échange numérateur et dénominateur).</li><li><strong>Exemple 2 :</strong> l'inverse de 5 = \(\dfrac{5}{1}\) est \(\dfrac{1}{5}\).</li><li><strong>Exemple 3 :</strong> l'inverse de \(\dfrac{1}{4}\) est 4.</li></ul>
 </div><div class="property-box">
-<strong>Propriété :</strong> <strong>diviser</strong> par une fraction, c'est <strong>multiplier</strong> par son <strong>inverse</strong>.<div class="formula-line">\(\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\times\dfrac{d}{c}=\dfrac{a\times d}{b\times c}\) (a, b, c, d non nuls).</div>
+<strong>Propriété :</strong> <strong>diviser</strong> par une fraction, c'est <strong class="key-unique">multiplier par son inverse</strong>.<div class="formula-line">\(\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\times\dfrac{d}{c}=\dfrac{a\times d}{b\times c}\) (a, b, c, d non nuls).</div>
 </div><div class="example-box">
 <strong>📌 Exemple détaillé : calculer \(\dfrac{3}{4}\div\dfrac{5}{7}\)</strong><br>
 <ul class="step-list"><li>Étape 1 : diviser par \(\dfrac{5}{7}\), c'est multiplier par son inverse \(\dfrac{7}{5}\).</li><li>Étape 2 : \(\dfrac{3}{4}\div\dfrac{5}{7}=\dfrac{3}{4}\times\dfrac{7}{5}=\dfrac{21}{20}\).</li><li><strong>Conclusion : \(\dfrac{3}{4}\div\dfrac{5}{7}=\dfrac{21}{20}\).</strong></li></ul>
@@ -1110,6 +1156,15 @@ Le produit d'une fraction par son inverse vaut <strong>1</strong> : \(\dfrac{a}{
 <li>on ne peut jamais diviser par 0, ni par une fraction de numérateur 0 ;</li>
 <li>\(\dfrac{a}{b}\div c=\dfrac{a}{b\times c}\) : diviser par c revient à multiplier le dénominateur par c.</li>
 </ul>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Diviser deux fractions</strong><br>
+<ul class="step-list"><li>\(\dfrac{5}{6}\div\dfrac{10}{9} = \dfrac{5}{6}\times\dfrac{9}{10} = \dfrac{45}{60} = \dfrac{3}{4}\).</li><li><strong>Conclusion : \(\dfrac{3}{4}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Combien de verres ?</strong><br>
+<ul class="step-list"><li>Combien de verres de \(\dfrac{1}{4}\) L peut-on remplir avec 3 L ?</li><li>\(3\div\dfrac{1}{4} = 3\times 4 = 12\).</li><li><strong>Conclusion : 12 verres.</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Diviser par un entier</strong><br>
+<ul class="step-list"><li>\(\dfrac{7}{3}\div 14 = \dfrac{7}{3}\times\dfrac{1}{14} = \dfrac{7}{42} = \dfrac{1}{6}\).</li><li><strong>Conclusion : \(\dfrac{1}{6}\).</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>On inverse le <strong>deuxième</strong> nombre (le diviseur), jamais le premier.</li><li>L'ordre compte : \(\dfrac{3}{4}\div\dfrac{1}{8}=6\) mais \(\dfrac{1}{8}\div\dfrac{3}{4}=\dfrac{1}{6}\).</li><li>On <strong>transforme la division en multiplication</strong> d'abord, puis on simplifie.</li></ul>
@@ -1159,17 +1214,74 @@ Chaque fraction se calcule comme si elle était entre parenthèses : le trait de
 <li><strong>Étape 3 :</strong> simplifier à chaque étape quand c'est possible ;</li>
 <li><strong>Étape 4 :</strong> donner le résultat sous forme irréductible.</li>
 </ul>
+</div><h3>🎓 Exemples niveau Brevet</h3><div class="example-box">
+<strong>🎓 Parenthèses et division</strong><br>
+<ul class="step-list"><li>Calculer \(E = \left(\dfrac{2}{3}-\dfrac{1}{2}\right)\div\dfrac{1}{4}\).</li><li>Parenthèses : \(\dfrac{2}{3}-\dfrac{1}{2} = \dfrac{4}{6}-\dfrac{3}{6} = \dfrac{1}{6}\).</li><li>Division : \(\dfrac{1}{6}\div\dfrac{1}{4} = \dfrac{1}{6}\times 4 = \dfrac{4}{6} = \dfrac{2}{3}\).</li><li><strong>Conclusion : \(E = \dfrac{2}{3}\).</strong></li></ul>
+</div><div class="example-box">
+<strong>🎓 Multiplication prioritaire</strong><br>
+<ul class="step-list"><li>Calculer \(F = \dfrac{3}{4}-\dfrac{1}{2}\times\dfrac{1}{3}\).</li><li>Multiplication d'abord : \(\dfrac{1}{2}\times\dfrac{1}{3} = \dfrac{1}{6}\).</li><li>\(F = \dfrac{3}{4}-\dfrac{1}{6} = \dfrac{9}{12}-\dfrac{2}{12} = \dfrac{7}{12}\).</li><li><strong>Conclusion : \(F = \dfrac{7}{12}\).</strong></li></ul>
 </div><div class="warning-box">
 <strong>⚠️ Pièges à éviter :</strong>
 <ul><li>On ne calcule pas de gauche à droite sans réfléchir : \(\dfrac{1}{2}+\dfrac{3}{4}\times\dfrac{2}{5}\) n'est pas \(\dfrac{5}{4}\times\dfrac{2}{5}\).</li><li>Les parenthèses changent le résultat : \(\left(\dfrac{1}{2}+\dfrac{3}{4}\right)\times\dfrac{2}{5}\neq\dfrac{1}{2}+\dfrac{3}{4}\times\dfrac{2}{5}\).</li><li>Avec « ÷ », on inverse seulement la fraction <strong>juste après</strong> le signe ÷.</li></ul>
-</div><div class="property-box"><strong>🗂️ Récapitulatif du chapitre</strong><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Définition / méthode</th><th>Exemple</th></tr><tr><td>Fraction</td><td>\(\dfrac{a}{b}\) : a parts sur b parts égales, b ≠ 0 ; \(\dfrac{a}{b}=a\div b\)</td><td>\(\dfrac{3}{4}=0{,}75\)</td></tr><tr><td>Fractions égales</td><td>même facteur en haut et en bas ; produits en croix</td><td>\(\dfrac{3}{5}=\dfrac{12}{20}\)</td></tr><tr><td>Simplifier</td><td>diviser par le PGCD ; irréductible ⟺ PGCD = 1</td><td>\(\dfrac{18}{24}=\dfrac{3}{4}\)</td></tr><tr><td>Comparer</td><td>même dénominateur : numérateurs ; sinon dénominateur commun</td><td>\(\dfrac{3}{4}&lt;\dfrac{5}{6}\)</td></tr><tr><td>Additionner / soustraire</td><td>dénominateur commun, puis on calcule les numérateurs</td><td>\(\dfrac{3}{4}+\dfrac{5}{6}=\dfrac{19}{12}\)</td></tr><tr><td>Multiplier</td><td>haut × haut, bas × bas</td><td>\(\dfrac{2}{3}\times\dfrac{9}{10}=\dfrac{3}{5}\)</td></tr><tr><td>Fraction d'une quantité</td><td>\(\dfrac{a}{b}\times N\) : ÷ b puis × a</td><td>les \(\dfrac{3}{4}\) de 60 = 45</td></tr><tr><td>Diviser</td><td>multiplier par l'inverse</td><td>\(\dfrac{3}{4}\div\dfrac{1}{8}=6\)</td></tr><tr><td>Priorités</td><td>parenthèses, × et ÷, puis + et −</td><td>\(\dfrac{1}{2}+\dfrac{3}{4}\times\dfrac{2}{5}=\dfrac{4}{5}\)</td></tr></table></div></div><div class="redaction-box">
+</div><div class="quiz-block" id="quiz-7">
+<h3>🤔 Ai-je bien compris ? (Section 7)</h3>
+<div class="quiz-container" id="quiz-container-7"></div>
+</div>
+<div class="property-box"><strong>🗂️ Récapitulatif du chapitre</strong><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Définition / méthode</th><th>Exemple</th></tr><tr><td>Fraction</td><td>\(\dfrac{a}{b}\) : a parts sur b parts égales, b ≠ 0 ; \(\dfrac{a}{b}=a\div b\)</td><td>\(\dfrac{3}{4}=0{,}75\)</td></tr><tr><td>Fractions égales</td><td>même facteur en haut et en bas ; produits en croix</td><td>\(\dfrac{3}{5}=\dfrac{12}{20}\)</td></tr><tr><td>Simplifier</td><td>diviser par le PGCD ; irréductible ⟺ PGCD = 1</td><td>\(\dfrac{18}{24}=\dfrac{3}{4}\)</td></tr><tr><td>Comparer</td><td>même dénominateur : numérateurs ; sinon dénominateur commun</td><td>\(\dfrac{3}{4}&lt;\dfrac{5}{6}\)</td></tr><tr><td>Additionner / soustraire</td><td>dénominateur commun, puis on calcule les numérateurs</td><td>\(\dfrac{3}{4}+\dfrac{5}{6}=\dfrac{19}{12}\)</td></tr><tr><td>Multiplier</td><td>haut × haut, bas × bas</td><td>\(\dfrac{2}{3}\times\dfrac{9}{10}=\dfrac{3}{5}\)</td></tr><tr><td>Fraction d'une quantité</td><td>\(\dfrac{a}{b}\times N\) : ÷ b puis × a</td><td>les \(\dfrac{3}{4}\) de 60 = 45</td></tr><tr><td>Diviser</td><td>multiplier par l'inverse</td><td>\(\dfrac{3}{4}\div\dfrac{1}{8}=6\)</td></tr><tr><td>Priorités</td><td>parenthèses, × et ÷, puis + et −</td><td>\(\dfrac{1}{2}+\dfrac{3}{4}\times\dfrac{2}{5}=\dfrac{4}{5}\)</td></tr></table></div></div><div class="redaction-box">
 <strong>🧠 À retenir :</strong>
 <ul><li>les parenthèses, puis × et ÷, puis + et − ;</li><li>on réécrit le calcul étape par étape ;</li><li>on donne toujours un résultat irréductible.</li></ul>
 </div>
 
-<div class="quiz-block" id="quiz-7">
-<h3>🤔 Ai-je bien compris ? (Section 7)</h3>
-<div class="quiz-container" id="quiz-container-7"></div>
+
+<div class="redaction-box">
+<strong>✍️ Modèles de rédaction (à recopier sur ta copie)</strong>
+<div class="copy-model">
+<em>Simplifier une fraction</em> — Simplifie \(\dfrac{36}{48}\).<br>
+Le plus grand diviseur commun de 36 et 48 est 12.<br>
+\(\dfrac{36}{48} = \dfrac{36\div 12}{48\div 12} = \dfrac{3}{4}\).<br>
+<strong>Donc \(\dfrac{36}{48} = \dfrac{3}{4}\), fraction irréductible.</strong>
+</div>
+<div class="copy-model">
+<em>Additionner ou soustraire</em> — Calcule \(\dfrac{3}{5}-\dfrac{1}{4}\).<br>
+Le dénominateur commun est 20 : \(\dfrac{3}{5}=\dfrac{12}{20}\) et \(\dfrac{1}{4}=\dfrac{5}{20}\).<br>
+\(\dfrac{12}{20}-\dfrac{5}{20} = \dfrac{7}{20}\).<br>
+<strong>Donc \(\dfrac{3}{5}-\dfrac{1}{4} = \dfrac{7}{20}\).</strong>
+</div>
+<div class="copy-model">
+<em>Prendre une fraction d'une quantité</em> — Les \(\dfrac{3}{5}\) de 40 €.<br>
+\(\dfrac{3}{5}\times 40 = \dfrac{3\times 40}{5} = \dfrac{120}{5} = 24\).<br>
+<strong>Donc les \(\dfrac{3}{5}\) de 40 € valent 24 €.</strong>
+</div>
+<div class="copy-model">
+<em>Diviser par une fraction</em> — Calcule \(\dfrac{5}{6}\div\dfrac{10}{9}\).<br>
+Diviser par une fraction, c'est multiplier par son inverse : \(\dfrac{5}{6}\times\dfrac{9}{10}\).<br>
+\(=\dfrac{45}{60} = \dfrac{3}{4}\).<br>
+<strong>Donc \(\dfrac{5}{6}\div\dfrac{10}{9} = \dfrac{3}{4}\).</strong>
+</div>
+<div class="copy-model">
+<em>Un calcul avec priorités</em> — \(F = \dfrac{3}{4}-\dfrac{1}{2}\times\dfrac{1}{3}\).<br>
+Je calcule d'abord la multiplication : \(\dfrac{1}{2}\times\dfrac{1}{3}=\dfrac{1}{6}\), donc \(F = \dfrac{3}{4}-\dfrac{1}{6}\).<br>
+Dénominateur commun 12 : \(F = \dfrac{9}{12}-\dfrac{2}{12} = \dfrac{7}{12}\).<br>
+<strong>Donc \(F = \dfrac{7}{12}\).</strong>
+</div>
+<ul class="check">
+<li>J'écris <strong>chaque étape</strong> et je réécris le calcul à chaque ligne.</li>
+<li>Je donne le résultat sous forme de <strong>fraction irréductible</strong>.</li>
+<li>Je vérifie avec un <strong>ordre de grandeur</strong> ou une écriture décimale.</li>
+<li>Je termine par une <strong>phrase réponse</strong> (avec l'unité).</li>
+</ul>
+</div>
+<div class="warning-box">
+<strong>⚠️ Pièges classiques :</strong>
+<ul>
+<li>Additionner <strong>numérateurs et dénominateurs</strong> : \(\dfrac{1}{3}+\dfrac{1}{4}\neq\dfrac{2}{7}\).</li>
+<li>Oublier de <strong>mettre au même dénominateur</strong> avant d'additionner ou de comparer.</li>
+<li>Comparer deux fractions en ne regardant que les numérateurs (ou que les dénominateurs).</li>
+<li>Multiplier en <strong>croix</strong> au lieu de multiplier numérateur par numérateur.</li>
+<li>Diviser par une fraction sans prendre son <strong>inverse</strong> (ou inverser la mauvaise fraction).</li>
+<li>Faire les calculs de gauche à droite sans respecter les <strong>priorités</strong>.</li>
+<li>Oublier de <strong>simplifier</strong> le résultat final.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -1178,7 +1290,7 @@ Chaque fraction se calcule comme si elle était entre parenthèses : le trait de
             <h3>🎉 Félicitations, tu as terminé tout le chapitre !</h3>
             <div class="score-display">Tu as validé les 7 sections avec au moins 75% de réussite à chaque quiz.<br>
 Télécharge ton certificat de réussite.<br>
-Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
+Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :<br><strong>Prochaine étape :</strong> relis la fiche récapitulative, puis réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série) pour débloquer les exercices interactifs.</div>
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
                 <button class="download-cert-btn" id="download-cours" onclick="downloadCoursCompletion()">🏆 Télécharger mon certificat du cours</button>
                 <a class="download-cert-btn" id="download-cours-complet-pdf" href="N3%20Fractions%20cours%20complet.pdf" download="N3 Fractions cours complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N3 Fractions cours complet.pdf »</a>
@@ -1192,9 +1304,14 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
          ============================================================ -->
     <div id="automatismes" role="tabpanel" class="content-section">
         <h2>⚡ Automatismes</h2>
-        <p style="margin-bottom: 20px;">Comme au Brevet : chaque série est <strong>chronométrée</strong>. Réponds le plus vite et le plus juste possible avant la fin du temps imparti ! Écris une fraction avec le signe / (ex : 3/4, toujours sous forme irréductible), un décimal avec une virgule (ex : 0,75) et, pour comparer, le signe &lt; ou &gt;.</p>
+        <p style="margin-bottom: 20px;">Comme au Brevet : chaque série est <strong>chronométrée</strong>. <strong>Pour débloquer les exercices interactifs, réussis chaque série avec au moins 6 / 10</strong> : tu peux recommencer autant de fois que tu veux, les nombres changent à chaque essai. Réponds le plus vite et le plus juste possible avant la fin du temps imparti ! Écris une fraction avec le signe / (ex : 3/4, toujours sous forme irréductible), un décimal avec une virgule (ex : 0,75) et, pour comparer, le signe &lt; ou &gt;.</p>
+
+        <div class="scoreboard" id="auto-status-box" style="text-align:left;"><div id="auto-status"></div></div>
 
         <div id="auto1-container"></div>
+
+        <div class="scoreboard" style="text-align:center;"><h3>🏆 Certificat de réussite — Automatismes</h3><div class="score-display">Valide toutes les séries (au moins 6 / 10 à chacune) pour obtenir ton certificat.</div>
+            <p style="margin-top:12px;"><button class="download-cert-btn" id="download-auto" disabled onclick="downloadAutoCertificate()">🏆 Certificat des automatismes</button></p></div>
     </div>
 
     <div id="exercices" role="tabpanel" class="content-section">
@@ -1212,14 +1329,19 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série</h3>
-            <div class="score-display" id="score-interactifs">Score : 0 / 47 (0%) — 0/47 questions faites</div>
+            <div class="score-display" id="score-interactifs">Score : 0 / 66 (0%) — 0/66 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('interactifs')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 47 questions restantes</button>
+            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 66 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-interactifs" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu as bien maîtrisé ces exercices. Continue avec les exercices type Brevet !</div>
+            <div class="score-display">Tu as bien maîtrisé ces exercices.<br>
+Continue avec les exercices type Brevet !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-interactifs-pdf" href="N3%20Fractions%20exercices%20interactifs.pdf" download="N3 Fractions exercices interactifs.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N3 Fractions exercices interactifs.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -1236,14 +1358,19 @@ Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou 
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série Brevet</h3>
-            <div class="score-display" id="score-brevet">Score : 0 / 19 (0%) — 0/19 questions faites</div>
+            <div class="score-display" id="score-brevet">Score : 0 / 38 (0%) — 0/38 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('brevet')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 19 questions restantes</button>
+            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 38 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-brevet" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu es bien préparé(e) pour le Brevet. Continue à t'entraîner régulièrement !</div>
+            <div class="score-display">Tu es bien préparé(e) pour le Brevet.<br>
+Continue à t'entraîner régulièrement !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-brevet-pdf" href="N3%20Fractions%20exercices%20type%20brevet.pdf" download="N3 Fractions exercices type brevet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N3 Fractions exercices type brevet.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -1318,6 +1445,7 @@ function decStr(n, d) {                                            // écriture 
     let [a, b] = redu(n, d), c = b; while (c % 2 === 0) c /= 2; while (c % 5 === 0) c /= 5; if (c !== 1) return null;
     return String(Math.round(1e9 * a / b) / 1e9).replace('.', ',');
 }
+const CONC = t => '✅ <strong>' + t + '</strong>';
 const stepN = (k, title, body) => '<strong>Étape ' + k + ' – ' + title + ' :</strong> ' + body;
 const J = lines => lines.join('<br>');
 const pickF = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -1522,7 +1650,35 @@ card('interactifs', 'prob7', '💶', 'Problème 7 – Le budget', 'Priorités', 
     Nq('p7a', 7, 'Loyer (en €) :', 200, J(ofLines(1, 3, 600, ' €'))),
     Nq('p7b', 7, 'Nourriture (en €) :', 100, J(['Reste après le loyer : 600 − 200 = 400 €.'].concat(ofLines(1, 4, 400, ' €')))),
     Nq('p7c', 7, 'Somme restante (en €) :', 300, J(['600 − 200 − 100 = 300.', '✅ <strong>300 €</strong>']))]);
-group('interactifs', 'IV. 🎲 Variantes à nombres aléatoires (entraînement libre)');
+
+group('interactifs', 'IV. Entraînement supplémentaire');
+card('interactifs', 'e1', '🍰', 'Application 8 – Fractions d\'une quantité', 'Notion de fraction', 'Réponds aux questions.', [
+    Nq('e1a', 1, 'a) Le tiers de 45 :', 15, J([M('\\dfrac{1}{3}\\times45=45\\div3=15'), CONC('15')])),
+    Nq('e1b', 1, 'b) Les ' + M('\\dfrac{3}{4}') + ' de 52 :', 39, J([M('52\\div4=13') + ' puis ' + M('3\\times13=39') + '.', CONC('39')])),
+    Fq('e1c', 1, 'c) Écris 0,6 sous forme de fraction irréductible :', [3, 5], J([M('0{,}6=\\dfrac{6}{10}=\\dfrac{3}{5}'), CONC(M('\\dfrac{3}{5}'))]))]);
+card('interactifs', 'e2', '🟰', 'Application 9 – Égalités et simplifications', 'Fractions égales', 'Réponds aux questions.', [
+    Fq('e2a', 2, 'a) Simplifie ' + FL(36, 48) + ' :', [3, 4], J([M('\\dfrac{36}{48}=\\dfrac{36\\div12}{48\\div12}=\\dfrac{3}{4}'), CONC(M('\\dfrac{3}{4}'))])),
+    Nq('e2b', 2, 'b) ' + M('\\dfrac{5}{6}=\\dfrac{\\ldots}{42}') + ' : le numérateur manquant est :', 35, J([M('6\\times7=42') + ', donc ' + M('5\\times7=35') + '.', CONC('35')])),
+    Tq('e2c', 2, 'c) Les fractions ' + FL(21, 28) + ' et ' + FL(3, 4) + ' sont-elles égales ? (oui / non)', ['oui'], J([M('21\\times4=84') + ' et ' + M('28\\times3=84') + ' : produits en croix égaux.', CONC('Oui')]), { ph: 'oui / non' })]);
+card('interactifs', 'e3', '⚖️', 'Application 10 – Comparer', 'Comparer', 'Réponds aux questions.', [
+    Cq('e3a', 3, 'a) ' + FL(5, 6) + ' … ' + FL(7, 9) + ' (écris &lt; ou &gt;)', '>', J([M('\\dfrac{5}{6}=\\dfrac{15}{18}') + ' et ' + M('\\dfrac{7}{9}=\\dfrac{14}{18}') + '.', CONC(M('\\dfrac{5}{6}>\\dfrac{7}{9}'))])),
+    Nq('e3b', 3, 'b) Le plus grand des nombres 1,3 ; ' + M('\\dfrac{5}{4}') + ' ; ' + M('\\dfrac{6}{5}') + ' (écris-le en décimal) :', 1.3, J([M('\\dfrac{5}{4}=1{,}25') + ' et ' + M('\\dfrac{6}{5}=1{,}2') + '.', CONC('1,3')]))]);
+card('interactifs', 'e4', '➕', 'Application 11 – Additions et soustractions', 'Additionner', 'Donne chaque résultat sous forme irréductible.', [
+    Fq('e4a', 4, 'a) ' + M('\\dfrac{2}{3}+\\dfrac{1}{4}') + ' :', [11, 12], J([M('\\dfrac{8}{12}+\\dfrac{3}{12}=\\dfrac{11}{12}'), CONC(M('\\dfrac{11}{12}'))])),
+    Fq('e4b', 4, 'b) ' + M('\\dfrac{5}{6}-\\dfrac{1}{4}') + ' :', [7, 12], J([M('\\dfrac{10}{12}-\\dfrac{3}{12}=\\dfrac{7}{12}'), CONC(M('\\dfrac{7}{12}'))])),
+    Fq('e4c', 4, 'c) On utilise ' + FL(1, 3) + ' puis ' + FL(1, 4) + ' d\'un tissu. Fraction restante :', [5, 12], J([M('\\dfrac{1}{3}+\\dfrac{1}{4}=\\dfrac{7}{12}'), M('1-\\dfrac{7}{12}=\\dfrac{5}{12}'), CONC(M('\\dfrac{5}{12}'))]))]);
+card('interactifs', 'e5', '✖️', 'Application 12 – Multiplications', 'Multiplier', 'Calcule et simplifie.', [
+    Fq('e5a', 5, 'a) ' + M('\\dfrac{2}{3}\\times\\dfrac{9}{10}') + ' :', [3, 5], J([M('\\dfrac{18}{30}=\\dfrac{3}{5}'), CONC(M('\\dfrac{3}{5}'))])),
+    Nq('e5b', 5, 'b) Les ' + M('\\dfrac{3}{5}') + ' de 40 € (en €) :', 24, J([M('\\dfrac{3}{5}\\times40=\\dfrac{120}{5}=24'), CONC('24 €')])),
+    Fq('e5c', 5, 'c) Les ' + FL(2, 3) + ' des ' + FL(3, 4) + ' d\'un terrain, en fraction du terrain :', [1, 2], J([M('\\dfrac{2}{3}\\times\\dfrac{3}{4}=\\dfrac{6}{12}=\\dfrac{1}{2}'), CONC(M('\\dfrac{1}{2}'))]))]);
+card('interactifs', 'e6', '➗', 'Application 13 – Divisions', 'Diviser', 'Divise en multipliant par l\'inverse.', [
+    Fq('e6a', 6, 'a) ' + M('\\dfrac{5}{6}\\div\\dfrac{10}{9}') + ' :', [3, 4], J([M('\\dfrac{5}{6}\\times\\dfrac{9}{10}=\\dfrac{45}{60}=\\dfrac{3}{4}'), CONC(M('\\dfrac{3}{4}'))])),
+    Nq('e6b', 6, 'b) Combien de verres de ' + M('\\dfrac{1}{4}') + ' L dans 3 L ?', 12, J([M('3\\div\\dfrac{1}{4}=3\\times4=12'), CONC('12 verres')])),
+    Fq('e6c', 6, 'c) ' + M('\\dfrac{7}{3}\\div14') + ' :', [1, 6], J([M('\\dfrac{7}{3}\\times\\dfrac{1}{14}=\\dfrac{7}{42}=\\dfrac{1}{6}'), CONC(M('\\dfrac{1}{6}'))]))]);
+card('interactifs', 'e7', '🔗', 'Application 14 – Priorités', 'Priorités', 'Respecte les priorités et simplifie.', [
+    Fq('e7a', 7, 'a) ' + M('\\left(\\dfrac{2}{3}-\\dfrac{1}{2}\\right)\\div\\dfrac{1}{4}') + ' :', [2, 3], J([M('\\dfrac{2}{3}-\\dfrac{1}{2}=\\dfrac{1}{6}'), M('\\dfrac{1}{6}\\div\\dfrac{1}{4}=\\dfrac{4}{6}=\\dfrac{2}{3}'), CONC(M('\\dfrac{2}{3}'))])),
+    Fq('e7b', 7, 'b) ' + M('\\dfrac{3}{4}-\\dfrac{1}{2}\\times\\dfrac{1}{3}') + ' :', [7, 12], J([M('\\dfrac{1}{2}\\times\\dfrac{1}{3}=\\dfrac{1}{6}'), M('\\dfrac{3}{4}-\\dfrac{1}{6}=\\dfrac{9}{12}-\\dfrac{2}{12}=\\dfrac{7}{12}'), CONC(M('\\dfrac{7}{12}'))]))]);
+group('interactifs', 'V. 🎲 Variantes à nombres aléatoires (entraînement libre)');
 
 /* ---------------------------------------------------------------- BREVET */
 card('brevet', 'br1', '🚲', 'Exercice Brevet 1 – Comment vont-ils au collège ?', 'Brevet (inspiré)', 'Dans une classe de <strong>32 élèves</strong>, les ' + FL(3, 8) + ' viennent à pied, ' + FL(1, 4) + ' viennent en bus et les autres à vélo.', [
@@ -1549,6 +1705,32 @@ card('brevet', 'br5', '⛽', 'Exercice Brevet 5 – Le réservoir', 'Brevet (ins
     Fq('b5a', 4, '1) Fraction de la capacité représentée par les 35 litres versés :', [7, 20], J(addSubLines(3, 4, 2, 5, '-'))),
     Nq('b5b', 6, '2) Capacité totale du réservoir (en litres) :', 100, J([stepN(1, 'Traduire', M('\\dfrac{7}{20}') + ' de la capacité valent 35 L.'), stepN(2, 'Diviser', M('35\\div\\dfrac{7}{20}=35\\times\\dfrac{20}{7}=\\dfrac{700}{7}=100') + '.'), '✅ <strong>100 litres</strong>'])),
     Nq('b5c', 5, '3) Quantité d\'eau au départ (en litres) :', 40, J(ofLines(2, 5, 100, ' L').slice(0, -1).concat(['✅ <strong>40 L</strong> (contrôle : 40 + 35 = 75 = ' + M('\\dfrac{3}{4}\\times 100') + ')'])))]);
+
+
+card('brevet', 'br6', '🧮', 'Exercice Brevet 6 – Automatismes (Sujet de référence 2027)', 'Brevet 2026', 'Cet exercice regroupe des questions à réponses courtes, sans calculatrice.', [
+    Fq('b6a', 4, '1) Calculer ' + M('A=\\dfrac{3}{5}-\\dfrac{1}{4}') + ' (fraction irréductible) :', [7, 20], J([M('\\dfrac{3}{5}-\\dfrac{1}{4}=\\dfrac{12}{20}-\\dfrac{5}{20}=\\dfrac{7}{20}'), CONC(M('A=\\dfrac{7}{20}'))])),
+    Nq('b6b', 3, '2) Parmi 1,25 ; ' + M('1+\\dfrac{3}{100}') + ' ; 1,3 ; ' + M('\\dfrac{7}{4}') + ', quel est le plus petit nombre (en décimal) ?', 1.03, J([M('1+\\dfrac{3}{100}=1{,}03') + ' et ' + M('\\dfrac{7}{4}=1{,}75') + '.', CONC('Le plus petit est 1,03')])),
+    Nq('b6c', 3, '3) Quel est le plus grand de ces quatre nombres (en décimal) ?', 1.75, J([M('1{,}03<1{,}25<1{,}3<1{,}75'), CONC('Le plus grand est ' + M('\\dfrac{7}{4}=1{,}75'))])),
+    Fq('b6d', 1, '4) Écrire 0,75 sous la forme d\'une fraction irréductible :', [3, 4], J([M('0{,}75=\\dfrac{75}{100}=\\dfrac{3}{4}'), CONC(M('\\dfrac{3}{4}'))]))]);
+card('brevet', 'br7', '🎟️', 'Exercice Brevet 7 – Une urne (Sujet zéro 2026)', 'Brevet 2026', 'Une urne contient <strong>21 jetons</strong> numérotés de 1 à 21, indiscernables au toucher. On tire un jeton au hasard. A est l\'événement « obtenir 2, 3 ou 10 » et B l\'événement « obtenir un diviseur de 24 ».', [
+    Fq('b7a', 2, '1) Probabilité de A (fraction irréductible) :', [1, 7], J(['3 issues favorables sur 21.', M('P(A)=\\dfrac{3}{21}=\\dfrac{1}{7}'), CONC(M('\\dfrac{1}{7}'))])),
+    Nq('b7b', 2, '2) Combien d\'issues réalisent B (diviseurs de 24 compris entre 1 et 21) ?', 7, J(['Diviseurs de 24 : 1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 24.', '24 n\'est pas dans l\'urne : il reste 7 issues.', CONC('7 issues')])),
+    Fq('b7c', 2, '3) Probabilité de B (fraction irréductible) :', [1, 3], J([M('P(B)=\\dfrac{7}{21}=\\dfrac{1}{3}'), CONC(M('\\dfrac{1}{3}'))])),
+    Fq('b7d', 5, '4) Probabilité de ne pas obtenir un diviseur de 24 :', [2, 3], J([M('1-\\dfrac{1}{3}=\\dfrac{2}{3}'), CONC(M('\\dfrac{2}{3}') + ' (soit 14 jetons sur 21)')]))]);
+card('brevet', 'br8', '🏫', 'Exercice Brevet 8 – L\'olympiade (Sujet zéro 2026)', 'Brevet 2026', 'Dans un collège de <strong>300 élèves</strong>, <strong>25 %</strong> des élèves participent à une olympiade de mathématiques.', [
+    Fq('b8a', 1, '1) Écris 25 % sous la forme d\'une fraction irréductible :', [1, 4], J([M('25\\ \\%=\\dfrac{25}{100}=\\dfrac{1}{4}'), CONC(M('\\dfrac{1}{4}'))])),
+    Nq('b8b', 5, '2) Nombre d\'élèves qui participent :', 75, J([M('\\dfrac{1}{4}\\times300=75'), CONC('75 élèves')])),
+    Fq('b8c', 4, '3) Fraction des élèves qui ne participent pas :', [3, 4], J([M('1-\\dfrac{1}{4}=\\dfrac{3}{4}'), CONC(M('\\dfrac{3}{4}'))])),
+    Nq('b8d', 5, '4) Nombre d\'élèves qui ne participent pas :', 225, J([M('\\dfrac{3}{4}\\times300=225'), CONC('225 élèves (contrôle : 75 + 225 = 300)')]))]);
+card('brevet', 'br9', '🤖', 'Exercice Brevet 9 – Reconnaissance d\'images (Amérique du Nord 2026)', 'Brevet 2026', 'Une base de données de <strong>50 000 images</strong> contient <strong>28 000</strong> « Objets du quotidien », <strong>12 000</strong> « Animaux », <strong>8 000</strong> « Véhicules » et des images « Autres ».', [
+    Fq('b9a', 2, '1) Fraction des images qui sont des « Objets du quotidien » (irréductible) :', [14, 25], J([M('\\dfrac{28\\,000}{50\\,000}=\\dfrac{28}{50}=\\dfrac{14}{25}'), CONC(M('\\dfrac{14}{25}'))])),
+    Fq('b9b', 2, '2) Fraction des images qui sont des « Animaux » (irréductible) :', [6, 25], J([M('\\dfrac{12\\,000}{50\\,000}=\\dfrac{12}{50}=\\dfrac{6}{25}'), CONC(M('\\dfrac{6}{25}'))])),
+    Fq('b9c', 4, '3) Fraction des images « Autres » (irréductible) :', [1, 25], J(['Autres : ' + M('50\\,000-48\\,000=2\\,000') + '.', M('\\dfrac{2\\,000}{50\\,000}=\\dfrac{1}{25}'), CONC(M('\\dfrac{1}{25}'))])),
+    Nq('b9d', 5, '4) L\'IA reconnaît les ' + M('\\dfrac{5}{8}') + ' des images « Véhicules ». Combien d\'images ?', 5000, J([M('\\dfrac{5}{8}\\times8\\,000=5\\,000'), CONC('5 000 images')]))]);
+card('brevet', 'br10', '🦜', 'Exercice Brevet 10 – Un parc animalier (série professionnelle Métropole 2026)', 'Brevet 2026', 'Un parc animalier compte <strong>1 500 animaux</strong>, dont <strong>546 oiseaux</strong> et <strong>300 reptiles</strong>.', [
+    Fq('b10a', 2, '1) Fraction des animaux qui sont des oiseaux (irréductible) :', [91, 250], J([M('\\dfrac{546}{1\\,500}=\\dfrac{546\\div6}{1\\,500\\div6}=\\dfrac{91}{250}'), CONC(M('\\dfrac{91}{250}'))])),
+    Fq('b10b', 4, '2) Fraction des animaux qui sont des oiseaux ou des reptiles (irréductible) :', [141, 250], J([M('546+300=846'), M('\\dfrac{846}{1\\,500}=\\dfrac{141}{250}'), CONC(M('\\dfrac{141}{250}'))])),
+    Tq('b10c', 3, '3) Les oiseaux et les reptiles représentent-ils plus de la moitié des animaux ? (oui / non)', ['oui'], J([M('\\dfrac{1\\,500}{2}=750') + ' et ' + M('846>750') + '.', CONC('Oui')]), { ph: 'oui / non' })]);
 
     /* ================= RENDU DES CARTES D'EXERCICES (à partir des données ci-dessus) ================= */
     const interactifsKeys = EXLIST.interactifs.filter(c => c.qs).flatMap(c => c.qs.map(q => q.key));
@@ -1929,6 +2111,63 @@ const quizGenerators = {
     }
 };
 
+/* ===== Questions complémentaires : chaque quiz passe de 5 à 7 questions ===== */
+const quizExtraGen = {
+    1: function () {
+        const qs = [];
+        { const P = pickOne([['la moitié', 1, 2], ['le tiers', 1, 3], ['le quart', 1, 4], ['les trois quarts', 3, 4], ['les deux tiers', 2, 3], ['le cinquième', 1, 5]]);
+          qs.push(mcq('Quelle fraction représente « ' + P[0] + ' » ?', Fm(P[1], P[2]), [Fm(P[2], P[1]), Fm(P[1] + 1, P[2]), Fm(P[1], P[2] + 2), Fm(P[2] + 1, P[1])])); }
+        { const N = pickOne([12, 20, 24, 36, 40]); qs.push(mcq('Calculer le quart de ' + N + '.', String(N / 4), [String(N * 4), String(N - 4), String(N / 2), String(N / 3 | 0)])); }
+        return qs;
+    },
+    2: function () {
+        const qs = [];
+        { const P = pickOne([['0,75', 3, 4], ['0,5', 1, 2], ['0,25', 1, 4], ['0,6', 3, 5], ['0,8', 4, 5], ['1,5', 3, 2], ['0,2', 1, 5], ['2,5', 5, 2]]);
+          qs.push(mcq('Quelle est l\'écriture fractionnaire irréductible de ' + P[0] + ' ?', Fm(P[1], P[2]), [Fm(P[2], P[1]), Fm(P[1] + 1, P[2]), Fm(P[1], P[2] + 1), Fm(P[1] * 5, P[2] * 5 + 1)])); }
+        { const g = pickOne([3, 4, 5, 6, 7]), f = rfrac(2, 9), a = g * f[0], b = g * f[1];
+          qs.push(mcq('Pour rendre irréductible la fraction ' + Fm(a, b) + ', par quel nombre faut-il diviser le numérateur et le dénominateur ?', String(g), [String(g + 1), String(g + 2), String(g * 2), String(Math.min(a, b))])); }
+        return qs;
+    },
+    3: function () {
+        const qs = [];
+        { const d = pickOne([8, 10, 12]), h = d / 2;
+          qs.push(mcq('Quelle fraction est strictement supérieure à ' + Fm(1, 2) + ' ?', Fm(h + randInt(1, 2), d), [Fm(h - 1, d), Fm(h - 2, d), Fm(h, d)])); }
+        { const t = Math.random() < 0.5; qs.push(vf(t ? 'Vrai ou faux ? « Deux fractions ayant le même dénominateur : la plus grande est celle qui a le plus grand numérateur ».' : 'Vrai ou faux ? « Deux fractions ayant le même numérateur : la plus grande est celle qui a le plus grand dénominateur ».', t)); }
+        return qs;
+    },
+    4: function () {
+        const qs = [];
+        { const d = randInt(6, 12), b = randInt(1, 3), a = b + randInt(1, 3);
+          qs.push(mcq('Calculer ' + Fm(a, d) + ' − ' + Fm(b, d) + '.', FI(a - b, d), [Fm(a + b, d), Fm(a - b, d * 2), Fm(a * b, d), Fm(a - b + 1, d)])); }
+        { const P = pickOne([[1, 3, 1, 4], [1, 2, 1, 5], [2, 5, 1, 4], [1, 6, 1, 3], [3, 8, 1, 4]]), L = lcm(P[1], P[3]), s = P[0] * (L / P[1]) + P[2] * (L / P[3]);
+          qs.push(mcq('On utilise ' + Fm(P[0], P[1]) + ' puis ' + Fm(P[2], P[3]) + ' d\'un tissu. Quelle fraction du tissu reste-t-il ?', FI(L - s, L), [FI(s, L), Fm(L - s, L * 2), Fm(1, P[1] + P[3]), Fm(P[0] + P[2], P[1] + P[3])])); }
+        return qs;
+    },
+    5: function () {
+        const qs = [];
+        { const k = pickOne([2, 3, 4, 5]), f = rfrac(7, 11);
+          qs.push(mcq('Calculer ' + k + ' × ' + Fm(f[0], f[1]) + '.', FI(k * f[0], f[1]), [Fm(k * f[0], k * f[1]), Fm(f[0], k * f[1]), Fm(k + f[0], f[1]), Fm(k * f[0], f[1] + k)])); }
+        { const t = Math.random() < 0.5; qs.push(vf(t ? 'Vrai ou faux ? « Multiplier par ' + Fm(1, 2) + ' revient à diviser par 2 ».' : 'Vrai ou faux ? « Multiplier par ' + Fm(1, 2) + ' revient à multiplier par 2 ».', t)); }
+        return qs;
+    },
+    6: function () {
+        const qs = [];
+        { const f = rfrac(3, 9); qs.push(mcq('Pour diviser par ' + Fm(f[0], f[1]) + ', par quelle fraction doit-on multiplier ?', Fm(f[1], f[0]), [Fm(f[0], f[1]), Fm(f[1] + 1, f[0]), Fm(f[1], f[0] + 1), Fm(f[0] + 1, f[1] + 1)])); }
+        { const n = randInt(2, 5), d = pickOne([3, 4, 5, 8]); qs.push(mcq('Combien de morceaux de ' + Fm(1, d) + ' peut-on obtenir avec ' + n + ' ?', String(n * d), [String(n + d), String(d), String(n * d + 1), String(n)])); }
+        return qs;
+    },
+    7: function () {
+        const qs = [];
+        { const A = pickOne([[1, 2], [1, 3], [2, 3], [1, 4]]), B = pickOne([[1, 2], [2, 3], [3, 4]]), C = pickOne([[2, 5], [1, 3], [3, 5], [4, 5]]);
+          const pn = B[0] * C[0], pd = B[1] * C[1], L = lcm(A[1], pd), num = A[0] * (L / A[1]) + pn * (L / pd);
+          const L2 = lcm(A[1], B[1]), s2 = A[0] * (L2 / A[1]) + B[0] * (L2 / B[1]);
+          qs.push(mcq('Calculer ' + M(df(A[0], A[1]) + '+' + df(B[0], B[1]) + '\\times' + df(C[0], C[1])) + '.', FI(num, L), [FI(s2 * C[0], L2 * C[1]), Fm(num, L + 1), Fm(A[0] + B[0] * C[0], A[1] + B[1] * C[1]), Fm(num + 1, L)])); }
+        { qs.push(mcq('Dans ' + M('\\dfrac{1}{2}+\\dfrac{3}{4}\\div\\dfrac{3}{8}') + ', quelle opération effectue-t-on en premier ?', 'La division de ' + Fm(3, 4) + ' par ' + Fm(3, 8), ['L\'addition de ' + Fm(1, 2) + ' et ' + Fm(3, 4), 'On calcule de gauche à droite', 'On ajoute les numérateurs'])); }
+        return qs;
+    }
+};
+(function () { const base = quizGenerators; Object.keys(quizExtraGen).forEach(n => { const g = base[n], x = quizExtraGen[n]; base[n] = () => g().concat(x()); }); })();
+
     // Contient les questions actuellement affichées pour chaque section (régénérées à chaque renderQuiz).
     const quizData = {};
     function resetCoursProgress() {
@@ -2288,9 +2527,28 @@ const quizGenerators = {
     const autoLcm = (x, y) => x / autoGcd(x, y) * y;
     function isPrimeNumber(n) { if (n < 2) return false; for (let i = 2; i * i <= n; i++) { if (n % i === 0) return false; } return true; }
 
+    const AUTO_PASS = 6;
     const autoSession = {}, autoCur = {}, AUTO_TOTAL = 10, AUTO_BEST_KEY = 'chapitre3_auto_best';
     const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     function loadBest() { try { return JSON.parse(localStorage.getItem(AUTO_BEST_KEY)) || {}; } catch (e) { return {}; } }
+    function autoValidatedCount() { const b = loadBest(); return Object.keys(AUTO1).filter(t => (b[t] || 0) >= AUTO_PASS).length; }
+    function autoDone() { return autoValidatedCount() === Object.keys(AUTO1).length; }
+    function renderAutoStatus() {
+        const el = document.getElementById('auto-status'); if (!el) return;
+        const b = loadBest(), n = Object.keys(AUTO1).length, v = autoValidatedCount();
+        const todo = Object.keys(AUTO1).filter(t => (b[t] || 0) < AUTO_PASS).map(t => AUTO1[t].icon + ' ' + AUTO1[t].title);
+        el.innerHTML = '<div class="lock-bar"><i style="width:' + Math.round(100 * v / n) + '%;"></i></div><p><strong>Séries validées : ' + v + ' / ' + n + '</strong> (il faut au moins ' + AUTO_PASS + ' / 10 à chaque série).</p>' +
+            (v < n ? '<p style="font-size:0.9rem;color:#6c757d;">Il te reste : ' + todo.join(' · ') + '</p>' : '<p>✅ Bravo, toutes les séries sont validées : les exercices interactifs sont débloqués !</p>');
+        const cb = document.getElementById('download-auto'); if (cb) { cb.disabled = !autoDone(); cb.innerText = autoDone() ? '🏆 Télécharger mon certificat des automatismes' : 'Valide les ' + n + ' séries pour obtenir ton certificat (' + v + ' / ' + n + ')'; }
+        document.querySelectorAll('.auto-card').forEach((c, i) => { const t = Object.keys(AUTO1)[i]; c.classList.toggle('auto-ok', (b[t] || 0) >= AUTO_PASS); });
+    }
+    function downloadAutoCertificate() {
+        if (!autoDone()) return;
+        const name = askForCertificateName(), b = loadBest(), keys = Object.keys(AUTO1);
+        const avg = Math.round(keys.reduce((a, t) => a + 10 * Math.min(10, b[t] || 0), 0) / keys.length);
+        const doc = generateCertificatePDF({ title: 'Automatismes — ' + CHAP_TITLE, name, scoreLine: keys.length + ' séries validées — moyenne des meilleurs scores : ' + avg + ' %', detailLine: 'Détail : ' + keys.map(t => AUTO1[t].title + ' ' + Math.min(10, b[t]) + '/10').join('  ·  '), notionsList: notionsDuChapitre });
+        if (doc) doc.save('Certificat_' + CHAP_TITLE.replace(/ :.*$/, '').replace(/\s+/g, '') + '_automatismes_' + name + '.pdf');
+    }
     function renderAutoCards() {
         const c = document.getElementById('auto1-container'); if (!c) return; const best = loadBest();
         c.innerHTML = Object.keys(AUTO1).map(t => {
@@ -2333,9 +2591,12 @@ const quizGenerators = {
         const sb = document.getElementById(`auto-${t}-start`); sb.disabled = false; sb.innerText = '🔄 Recommencer';
         const pct = Math.round(s.correct / s.total * 100), best = loadBest(); let rec = '';
         if (best[t] === undefined || s.correct > best[t]) { best[t] = s.correct; try { localStorage.setItem(AUTO_BEST_KEY, JSON.stringify(best)); } catch (e) {} rec = best[t] > 0 ? ' — 🏅 Nouveau record !' : ''; }
+        if (s.correct >= AUTO_PASS) rec += ' — ✅ Série validée'; else rec += ' — il faut au moins ' + AUTO_PASS + ' / 10 pour valider';
         document.getElementById(`auto-${t}-final`).innerHTML = (timeUp ? '⏰ Temps écoulé ! ' : '🏁 Série terminée ! ') + `Score final : ${s.correct}/${s.total} (${pct}%)${rec}`;
+        renderAutoStatus(); try { updateLocks(); } catch (e) {}
     }
     renderAutoCards();
+    renderAutoStatus();
 
 
     /* ================= L'ÉLÈVE DOIT ESSAYER DE RÉPONDRE AVANT DE VÉRIFIER ================= */
@@ -2759,6 +3020,7 @@ const quizGenerators = {
             ['Quiz du cours réussis', passedQuizCount() + ' / ' + NSEC],
             ['Exercices interactifs', interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' (' + attemptedCount('interactifs') + ' tentés)'],
             ['Exercices type Brevet', brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' bonnes réponses sur ' + brevetKeys.length + ' (' + attemptedCount('brevet') + ' tentés)'],
+            ['Automatismes validés', autoValidatedCount() + ' / ' + Object.keys(AUTO1).length],
             ['Contrôle blanc', cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'],
             ['Erreurs à revoir', String(collectErrors().length)]
         ];
@@ -2795,6 +3057,7 @@ const quizGenerators = {
         }
         const cb = lsGet(LS.cb, null);
         L.push('');
+        L.push('Automatismes validés : ' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length);
         L.push('Contrôle blanc : ' + (cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'));
         L.push('Quiz du cours réussis : ' + passedQuizCount() + ' / ' + NSEC);
         L.push('Exercices interactifs : ' + interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' — exercices type Brevet : ' + brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' sur ' + brevetKeys.length);
@@ -2867,7 +3130,7 @@ const quizGenerators = {
     }
 
     /* ---------- verrouillage : exercices interactifs (quiz du cours réussis) et Brevet (50 % des exercices interactifs) ---------- */
-    const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
+    const LOCK_LABELS = { automatismes: '⚡ Automatismes', exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
     // « Mon bilan » s'ouvre quand l'élève a tenté au moins la moitié des exercices interactifs ET la moitié des exercices type Brevet
     const attemptedCount = tab => (tab === 'interactifs' ? interactifsKeys : brevetKeys).filter(k => scoreTracker[tab][k] !== undefined).length;
     const bilanNeeded = tab => Math.ceil((tab === 'interactifs' ? interactifsKeys : brevetKeys).length * 0.5);
@@ -2891,18 +3154,23 @@ const quizGenerators = {
             let h = '<h3>🔒 Mon bilan verrouillé</h3><p>Pour que ton bilan soit juste, tu dois d\'abord <strong>t\'entraîner</strong> : tente au moins la moitié des exercices interactifs et la moitié des exercices type Brevet.</p>' +
                 '<p>Exercices interactifs tentés : <strong>' + Math.min(ai, ni) + ' / ' + ni + '</strong></p>' + bar(ai, ni) +
                 '<p>Exercices type Brevet tentés : <strong>' + Math.min(ab, nb) + ' / ' + nb + '</strong></p>' + bar(ab, nb);
-            if (L.exercices) h += '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+            if (L.exercices) h += L.quizOK ? '<button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>' : '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
             else if (ai < ni) h += '<button type="button" class="auto-btn" onclick="openTab(\'exercices\')">📝 Aller aux exercices interactifs</button>';
             else h += '<button type="button" class="auto-btn" onclick="openTab(\'brevet\')">🎓 Aller aux exercices type Brevet</button>';
             return h;
         }
+        if (id === 'automatismes') {
+            return '<h3>🔒 Automatismes verrouillés</h3><p>Les automatismes se débloquent quand tu as <strong>terminé tout le cours détaillé</strong> : réussis les ' + NSEC + ' quiz (75 % minimum à chacun).</p>' +
+                bar(L.passed, NSEC) + '<p>Quiz réussis : <strong>' + L.passed + ' / ' + NSEC + '</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+        }
         if (id === 'exercices') {
+            if (L.quizOK) { const nv = autoValidatedCount(), na = Object.keys(AUTO1).length; return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Dernière étape avant les exercices : réussis les <strong>automatismes</strong> (au moins ' + AUTO_PASS + ' / 10 à chaque série).</p>' + bar(nv, na) + '<p>Séries validées : <strong>' + nv + ' / ' + na + '</strong></p><button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>'; }
             return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Pour t\'entraîner avec les exercices interactifs, tu dois d\'abord <strong>réussir les ' + NSEC + ' quiz du cours détaillé</strong> (75 % minimum à chacun).</p>' +
                 bar(L.passed, NSEC) + '<p>Quiz réussis : <strong>' + L.passed + ' / ' + NSEC + '</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
         }
         if (L.exercices) {
-            return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Termine d\'abord les <strong>' + NSEC + ' quiz du cours</strong> (quiz réussis : ' + L.passed + ' / ' + NSEC + '), puis réussis au moins <strong>50 %</strong> des exercices interactifs.</p>' +
-                '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+            return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Termine d\'abord les <strong>' + NSEC + ' quiz du cours</strong> (quiz réussis : ' + L.passed + ' / ' + NSEC + ') et valide les <strong>automatismes</strong>, puis réussis au moins <strong>50 %</strong> des exercices interactifs.</p>' +
+                (L.quizOK ? '<button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>' : '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>');
         }
         const need = interactifsNeeded(), pct = Math.round(100 * L.ok / interactifsKeys.length);
         return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Pour t\'entraîner avec les exercices type Brevet, tu dois d\'abord <strong>réussir au moins 50 % des exercices interactifs</strong> : ' + need + ' bonnes réponses sur ' + interactifsKeys.length + '.</p>' +
@@ -2910,10 +3178,10 @@ const quizGenerators = {
     }
     function updateLocks() {
         const passed = passedQuizCount(), ok = interactifsCorrect();
-        const L = { passed, ok, exercices: passed < NSEC };
+        const L = { passed, ok, quizOK: passed >= NSEC, autoOK: autoDone(), automatismes: passed < NSEC, exercices: passed < NSEC || !autoDone() };
         L.brevet = L.exercices || ok < interactifsNeeded();
         L.bilan = L.exercices || !bilanReady();
-        ['exercices', 'brevet', 'bilan'].forEach(id => {
+        ['automatismes', 'exercices', 'brevet', 'bilan'].forEach(id => {
             const locked = L[id], panel = document.getElementById(id), btn = document.querySelector('.tab-btn[aria-controls="' + id + '"]');
             if (!panel || !btn) return;
             btn.textContent = (locked ? '🔒 ' : '') + LOCK_LABELS[id];
@@ -2934,7 +3202,8 @@ const quizGenerators = {
         const order = NOTIONS.filter(n => progress.unlocked.includes(n)).sort((x, y) => (eff(x) - eff(y)) || (x - y));
         const first = order[0];
         let adv;
-        if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours terminé. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
+        if (eff(first) >= 75 && order.length === NSEC && !autoDone()) adv = '✅ Cours terminé. Réussis maintenant les <strong>automatismes</strong> pour débloquer les exercices interactifs. <a onclick="openTab(\'automatismes\')">Ouvrir les automatismes</a>';
+        else if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours et automatismes validés. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
         else if (eff(first) >= 75 && order.length === NSEC) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !<div class="m-cb-link"><button type="button" class="auto-btn cb-go" onclick="openCB()">📝 Contrôle blanc chronométré</button></div>';
         else if (eff(first) >= 75) adv = '✅ Bien joué ! Passe à la suite du cours.';
         else if (M[first].pct == null) adv = '👉 Conseil : commence par la section <b>' + first + ' – ' + sectionNames[first] + '</b> — <a onclick="goToSection(' + first + ')">ouvrir le cours</a>';
@@ -3020,8 +3289,13 @@ const quizGenerators = {
         const z = document.getElementById('cb-zone'); if (!z) return;
         z.dataset.mode = 'idle';
         if (passedQuizCount() < NSEC) {
-            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les ' + NSEC + ' quiz du cours</strong>, dans l\'ordre, puis t\'es entraîné(e) avec les exercices.</p>' +
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les ' + NSEC + ' quiz du cours</strong>, dans l\'ordre, puis validé les automatismes et t\'es entraîné(e) avec les exercices.</p>' +
                 '<div class="lock-bar"><i style="width:' + Math.round(100 * passedQuizCount() / NSEC) + '%;"></i></div><p>Quiz réussis : <strong>' + passedQuizCount() + ' / ' + NSEC + '</strong></p></div>';
+            return;
+        }
+        if (!autoDone()) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Valide d\'abord les <strong>automatismes</strong> (' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length + ' séries réussies).</p>' +
+                '<button type="button" class="auto-btn" onclick="closeCB(); openTab(\'automatismes\')">Aller aux automatismes</button></div>';
             return;
         }
         if (!bilanReady()) {
