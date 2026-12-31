@@ -565,6 +565,10 @@
         .fs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .panel-lock-msg { text-align: center; background: #fff8e6; border: 2px dashed #f59f00; border-radius: 15px; padding: 28px 20px; }
         .panel-lock-msg h3 { margin-top: 0; }
+        .key-unique { color: #d6336c; font-weight: 800; }
+        .auto-card.auto-ok { border-color: #2f9e44; box-shadow: 0 0 0 2px rgba(47,158,68,.15); }
+        .video-block { margin: 18px auto; }
+        @media print { .video-block { display: none !important; } }
         .lock-bar { height: 12px; border-radius: 8px; background: #e9ecef; overflow: hidden; max-width: 420px; margin: 10px auto; }
         .lock-bar > i { display: block; height: 100%; background: #f59f00; }
         @media print { .mastery-strip, #bilan, .toast, .panel-lock-msg, .back-top-row { display: none !important; } }
@@ -886,7 +890,8 @@
         </div>
 
         <div class="utilite-box" id="cours-completion-box">
-            <strong>🏆 Un certificat t'attend !</strong> Termine les 7 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page. Réussir ces quiz débloque aussi les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent ensuite dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
+            <strong>🏆 Un certificat t'attend !</strong> Termine les 7 quiz du cours (75% minimum à chacun) pour débloquer ton certificat de réussite, téléchargeable tout en bas de cette page.<br>
+Ensuite, réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série, certificat à la clé) pour débloquer les <strong>exercices interactifs</strong> ; les exercices <strong>type Brevet</strong> s'ouvrent dès que tu as réussi au moins <strong>50 %</strong> des exercices interactifs.
         </div>
 
 <div class="utilite-box" style="background: #eef2ff;">
@@ -902,14 +907,14 @@
 <h2>1. La proportionnalité</h2>
         <div class="definition-box">
             <strong>📘 Définition</strong><br>
-            Deux grandeurs sont <strong>proportionnelles</strong> si l’on passe de l’une à l’autre en multipliant <strong>toujours par le même nombre</strong> : le <strong class="highlight">coefficient de proportionnalité</strong>.
+            Deux grandeurs sont <strong>proportionnelles</strong> si l’on passe de l’une à l’autre en multipliant <strong class="key-unique">toujours par le même nombre</strong> : le <strong class="highlight">coefficient de proportionnalité</strong>.
         </div>
         <div class="example-box">
             <strong>✍️ Exemple : masse et prix</strong>
             <div class="table-wrapper">
                 <table class="propo-table">
                     <thead><tr><th>Masse (kg)</th><th>2</th><th>5</th><th>11</th><th>14</th></tr></thead>
-                    <tbody><tr><th>Prix (€)</th><td>3</th><th>7,5</th><th>16,5</th><th>21</th></tr></tbody>
+                    <tbody><tr><th>Prix (€)</th><td>3</td><td>7,5</td><td>16,5</td><td>21</td></tr></tbody>
                 </table>
             </div>
             <p>\[ \frac{3}{2}=1,5 \quad \frac{7,5}{5}=1,5 \quad \frac{16,5}{11}=1,5 \quad \frac{21}{14}=1,5 \] → coefficient = <strong>1,5</strong></p>
@@ -922,7 +927,7 @@
             <div class="table-wrapper">
                 <table class="propo-table">
                     <thead><tr><th>Masse (kg)</th><th>4</th><th>3</th></tr></thead>
-                    <tbody><tr><th>Prix (€)</th><td>6,4</th><th>?</th></tr></tbody>
+                    <tbody><tr><th>Prix (€)</th><td>6,4</td><td>?</td></tr></tbody>
                 </table>
             </div>
             <div class="step"><strong>Étape 1 :</strong> Coefficient = \(6,4 \div 4 = 1,6\)</div>
@@ -935,7 +940,7 @@
             <div class="table-wrapper">
                 <table class="propo-table">
                     <thead><tr><th>Masse (kg)</th><th>4</th><th>5</th><th>9</th></tr></thead>
-                    <tbody><tr><th>Prix (€)</th><td>6,4</th><th>8</th><th>?</th></tr></tbody>
+                    <tbody><tr><th>Prix (€)</th><td>6,4</td><td>8</td><td>?</td></tr></tbody>
                 </table>
             </div>
             <div class="step">\(4 + 5 = 9\) donc \(6,4 + 8 = 14,4\) €</div>
@@ -947,7 +952,7 @@
             <div class="table-wrapper">
                 <table class="propo-table">
                     <thead><tr><th>Masse (kg)</th><th>4</th><th>2</th><th>12</th></tr></thead>
-                    <tbody><tr><th>Prix (€)</th><td>6,4</th><th>?</th><th>?</th></tr></tbody>
+                    <tbody><tr><th>Prix (€)</th><td>6,4</td><td>?</td><td>?</td></tr></tbody>
                 </table>
             </div>
             <div class="step">De 4 à 2 : division par 2 → \(6,4 \div 2 = 3,2\) €</div>
@@ -965,6 +970,7 @@
             </div>
         </div>
 
+<div class="method-box"><strong>🎓 Exemples niveau Brevet</strong><div class="enonce">Tableau de proportionnalité (Brevet 2026). Dans le tableau, quelle est la valeur de \(a\) ?</div><div class="table-wrapper"><table class="propo-table"><thead><tr><th>Grandeur 1</th><th>6</th><th>12</th></tr></thead><tbody><tr><th>Grandeur 2</th><td>18</td><td>a</td></tr></tbody></table></div><div class="step"><strong>Méthode multiplicative :</strong> on passe de 6 à 12 en multipliant par 2, donc \(a = 18 \times 2 = 36\).</div><div class="step"><strong>Produit en croix :</strong> \(a = \frac{12 \times 18}{6} = 36\).</div><p><strong>✅ Donc a = 36.</strong></p><hr><div class="enonce">Ce tableau est-il un tableau de proportionnalité ?</div><div class="table-wrapper"><table class="propo-table"><thead><tr><th>Nombre de places</th><th>2</th><th>4</th><th>7</th></tr></thead><tbody><tr><th>Prix (€)</th><td>5</td><td>9</td><td>16</td></tr></tbody></table></div><div class="step">\(\frac{5}{2} = 2,5\) ; \(\frac{9}{4} = 2,25\) ; \(\frac{16}{7} \approx 2,29\). Les quotients sont <strong>différents</strong>.</div><p><strong>✅ Ce n’est pas un tableau de proportionnalité</strong> : il suffit d’un seul quotient différent pour le prouver.</p><hr><div class="enonce">Une recette pour 4 personnes demande 250 g de farine et 60 g de beurre. Quelles quantités pour 10 personnes ?</div><div class="table-wrapper"><table class="propo-table"><thead><tr><th>Personnes</th><th>4</th><th>1</th><th>10</th></tr></thead><tbody><tr><th>Farine (g)</th><td>250</td><td>62,5</td><td>625</td></tr></tbody></table></div><div class="step">Passage à l’unité : \(250 \div 4 = 62,5\) g par personne ; puis \(62,5 \times 10 = 625\) g.</div><div class="step">Beurre : \(60 \div 4 = 15\) g par personne ; \(15 \times 10 = 150\) g.</div><p><strong>✅ Il faut 625 g de farine et 150 g de beurre.</strong></p></div>
 <div class="utilite-box"><strong>💡 Ça sert à quoi ?</strong> Recettes de cuisine, prix à la pesée, change de monnaie, vitesse constante… la proportionnalité est partout dans la vie quotidienne.</div>
 <div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Deux grandeurs qui augmentent ensemble ne sont pas forcément proportionnelles (l’âge et la taille).</li><li>Vérifie <strong>tous</strong> les rapports d’un tableau, pas un seul.</li><li>Écris toujours les grandeurs dans les mêmes unités.</li></ul></div>
 <div class="quiz-block" id="quiz-1"><h3>🤔 Ai-je bien compris ? (Section 1 : La proportionnalité)</h3><div class="quiz-container" id="quiz-container-1"></div></div>
@@ -972,7 +978,7 @@
 <div class="course-section locked" id="section-2" data-section="2"><div class="lock-overlay"><i class="fas fa-lock"></i>Termine le quiz de la section précédente avec au moins 75% de bonnes réponses pour débloquer cette section.</div><div class="section-inner">
 <h2>2. Représentation graphique</h2>
         <div class="definition-box">
-            <p>✔️ Situation proportionnelle ⇔ points <strong>alignés avec l’origine</strong>.<br>
+            <p>✔️ Situation proportionnelle ⇔ points <strong class="key-unique">alignés avec l’origine</strong>.<br>
             ❌ Alignés sans origine ou non alignés ⇒ non proportionnel.</p>
         </div>
         <div class="svg-group">
@@ -1016,6 +1022,7 @@
  <label>Ordonnée à l’origine b = <output id="wg-g-bv"></output><input type="range" id="wg-g-b" min="0" max="6" step="1" value="0" aria-label="Ordonnée à l’origine b"></label>
  <label class="row"><input type="checkbox" id="wg-g-mv"> Déplacer un point (le rendre non aligné)</label></div>
  <canvas id="wg-g-cv" width="720" height="340" role="img" aria-label="Graphique de y = a x + b"></canvas><div id="wg-g-tab"></div><div class="wg-out" id="wg-g-out"></div></div>
+<div class="method-box"><strong>🎓 Exemple niveau Brevet : trois tarifs (Antilles-Guyane 2026)</strong><div class="enonce">Un centre de loisirs propose : <strong>tarif A</strong> 5,50 € par demi-journée ; <strong>tarif B</strong> abonnement de 15 € puis 3,50 € par demi-journée ; <strong>tarif C</strong> forfait de 64 €. On note \(x\) le nombre de demi-journées. Lesquels sont représentés par une droite passant par l’origine ?</div><div class="step">Tarif A : \(5,5x\) → pour \(x = 0\), le prix est 0 : la droite passe par <strong>l’origine</strong>. Points : (2 ; 11), (4 ; 22), (8 ; 44) → quotient constant 5,5.</div><div class="step">Tarif B : \(15 + 3,5x\) → pour \(x = 0\), le prix est 15 : la droite passe par le point (0 ; 15), pas par l’origine.</div><div class="step">Tarif C : \(64\) → droite horizontale, ne passe pas par l’origine.</div><p><strong>✅ Seul le tarif A est proportionnel.</strong> Pour le tarif B, il n’existe aucun nombre \(k\) tel que \(k \times 0 = 15\).</p></div>
 <div class="utilite-box"><strong>💡 Ça sert à quoi ?</strong> Lire un graphique de consommation, un tarif, une vitesse : une droite passant par l’origine se lit d’un coup d’œil.</div>
 <div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Des points <strong>alignés</strong> ne suffisent pas : la droite doit passer par l’<strong>origine O(0 ; 0)</strong>.</li><li>Un point « presque aligné » ne compte pas : regarde chaque point.</li></ul></div>
 <div class="quiz-block" id="quiz-2"><h3>🤔 Ai-je bien compris ? (Section 2 : Représentation graphique)</h3><div class="quiz-container" id="quiz-container-2"></div></div>
@@ -1067,12 +1074,13 @@
  <label class="row"><input type="checkbox" id="wg-p-two"> Ajouter une 2ᵉ évolution</label>
  <label>2ᵉ évolution <output id="wg-p-2v"></output><input type="range" id="wg-p-2" min="-80" max="100" step="5" value="-20" disabled aria-label="Deuxième évolution en pourcentage"></label></div>
  <div id="wg-p-bars"></div><div class="wg-out" id="wg-p-out"></div></div>
+<div class="method-box"><strong>🎓 Exemples niveau Brevet</strong><div class="enonce"><strong>Prendre un pourcentage.</strong> Dans un collège, 25 % des 300 élèves participent à une olympiade. Combien d’élèves n’y participent pas ?</div><div class="step">75 % des élèves ne participent pas : \(300 \times 0,75 = 225\).</div><p><strong>✅ 225 élèves ne participent pas à l’olympiade.</strong></p><hr><div class="enonce"><strong>Calculer un pourcentage.</strong> La Grande-Bretagne a obtenu 124 médailles dont 31 en bronze. Plus de 20 % de ses médailles sont-elles en bronze ?</div><div class="step">\(\frac{31}{124} = 0,25 = 25\ \%\).</div><p><strong>✅ Oui : 25 % &gt; 20 %.</strong></p><hr><div class="enonce"><strong>Taux d’évolution.</strong> Le Brésil est passé de 20 à 26 médailles d’argent. Quel est le pourcentage d’augmentation ?</div><div class="step">Augmentation : \(26 - 20 = 6\) médailles, soit \(\frac{6}{20} = 0,3 = 30\ \%\).</div><div class="step">Autre méthode : \(\frac{26}{20} = 1,3 = 1 + 0,30\) : le coefficient multiplicateur 1,3 correspond à une hausse de 30 %.</div><p><strong>✅ L’augmentation est de 30 %.</strong></p><hr><div class="enonce"><strong>Réduction.</strong> Un article coûte 45 €. Quel est son prix après une réduction de 10 % ?</div><div class="step">Coefficient : \(1 - 0,10 = 0,90\) ; prix : \(45 \times 0,9 = 40,50\) €.</div><p><strong>✅ Le nouveau prix est 40,50 €.</strong></p></div>
 <div class="utilite-box"><strong>💡 Ça sert à quoi ?</strong> Soldes, TVA, intérêts, statistiques, résultats d’une élection : les pourcentages servent à comparer des proportions.</div>
 <div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Les pourcentages <strong>ne s’additionnent pas</strong> : on multiplie les coefficients (−30 % puis −20 % ≠ −50 %).</li><li>+20 % puis −20 % ne ramène pas à la valeur de départ (1,2 × 0,8 = 0,96).</li><li>Précise toujours <strong>« de quoi »</strong> on prend le pourcentage (la valeur de référence).</li></ul></div>
 <div class="quiz-block" id="quiz-3"><h3>🤔 Ai-je bien compris ? (Section 3 : Pourcentages)</h3><div class="quiz-container" id="quiz-container-3"></div></div>
 </div></div>
 <div class="course-section locked" id="section-4" data-section="4"><div class="lock-overlay"><i class="fas fa-lock"></i>Termine le quiz de la section précédente avec au moins 75% de bonnes réponses pour débloquer cette section.</div><div class="section-inner">
-<h2>4. Échelles – Définition et exemple détaillé</h2>
+<h2>4. Les échelles</h2>
         <div class="definition-box">
             <strong>📐 Définition</strong><br>
             L’<strong>échelle</strong> d’une carte (ou d’un plan) est le coefficient de proportionnalité qui permet de passer des distances réelles aux distances sur le plan. Elle s’écrit généralement sous la forme \(1 / k\) (par exemple \(1/25000\)).<br>
@@ -1092,12 +1100,13 @@
  <label class="row"><input type="radio" name="wg-s-dir" value="cr" checked> carte → réalité</label><label class="row"><input type="radio" name="wg-s-dir" value="rc"> réalité → carte</label>
  <label>Distance : <output id="wg-s-dv"></output><input type="range" id="wg-s-d" min="1" max="30" step="0.5" value="12" aria-label="Distance"></label></div>
  <div class="wg-ruler"><i id="wg-s-bar"></i></div><div class="wg-out" id="wg-s-out"></div></div>
+<div class="method-box"><strong>🎓 Exemples niveau Brevet</strong><div class="enonce"><strong>Trouver l’échelle.</strong> Sur une carte, 4 cm représentent 2 km dans la réalité. Quelle est l’échelle ?</div><div class="step">2 km = 200 000 cm. Échelle = \(\frac{4}{200\,000} = \frac{1}{50\,000}\).</div><p><strong>✅ L’échelle est 1/50 000.</strong></p><hr><div class="enonce"><strong>Lire un plan.</strong> Sur un plan à l’échelle 1/200, une pièce mesure 6 cm de long. Quelle est sa longueur réelle ?</div><div class="step">\(6 \times 200 = 1\,200\) cm = 12 m.</div><p><strong>✅ La pièce mesure 12 m.</strong></p><hr><div class="enonce"><strong>Une maquette.</strong> Une tour de 30 m de haut est reproduite à l’échelle 1/50. Quelle est la hauteur de la maquette ?</div><div class="step">30 m = 3 000 cm ; \(3\,000 \div 50 = 60\) cm.</div><p><strong>✅ La maquette mesure 60 cm.</strong></p><p>⚠️ <strong>Méthode :</strong> convertis toujours dans la même unité avant de calculer (1 km = 100 000 cm ; 1 m = 100 cm).</p></div>
 <div class="utilite-box"><strong>💡 Ça sert à quoi ?</strong> Cartes routières, plans de maison, maquettes, randonnées : l’échelle relie la carte à la réalité.</div>
 <div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Convertis toujours les deux distances dans la <strong>même unité</strong> avant de calculer.</li><li>Échelle 1/25 000 : 1 cm sur la carte = 25 000 <strong>cm</strong> (250 m), pas 25 000 m.</li><li>Ne pas inverser carte et réalité : la carte est plus petite, donc on <strong>multiplie</strong> pour trouver le réel.</li></ul></div>
 <div class="quiz-block" id="quiz-4"><h3>🤔 Ai-je bien compris ? (Section 4 : Échelles)</h3><div class="quiz-container" id="quiz-container-4"></div></div>
 </div></div>
 <div class="course-section locked" id="section-5" data-section="5"><div class="lock-overlay"><i class="fas fa-lock"></i>Termine le quiz de la section précédente avec au moins 75% de bonnes réponses pour débloquer cette section.</div><div class="section-inner">
-<h2>5. Grandeurs produit et quotient – Définitions et exemples détaillés</h2>
+<h2>5. Grandeurs produit et grandeurs quotient</h2>
         <div class="flex-cols">
             <div class="definition-box">
                 <strong>✖️ Grandeur produit – Définition</strong><br>
@@ -1131,12 +1140,13 @@
             <p>✅ Grandeur quotient : volume ÷ temps.</p>
         </div>
 
+<div class="method-box"><strong>🎓 Exemples niveau Brevet</strong><div class="enonce"><strong>Durée d’un trajet (Antilles-Guyane 2026).</strong> Un vélo roule à la vitesse moyenne de 20 km/h. Quelle est la durée d’un trajet de 15 km ?</div><div class="step">\(t = \frac{d}{v} = \frac{15}{20} = 0,75\) h. Or \(0,75 \times 60 = 45\) min.</div><p><strong>✅ Le trajet dure 45 minutes.</strong></p><hr><div class="enonce"><strong>Vitesse moyenne (Asie-Pacifique 2026).</strong> Une personne a couru 9 km en 45 minutes. Quelle est sa vitesse moyenne en km/h ?</div><div class="step">45 min = 0,75 h ; \(v = \frac{9}{0,75} = 12\) km/h.</div><div class="step">Par proportionnalité : en 60 min, elle parcourt \(9 \times \frac{60}{45} = 12\) km.</div><p><strong>✅ Sa vitesse moyenne est 12 km/h.</strong></p><hr><div class="enonce"><strong>Distance (Centres étrangers 2026).</strong> Charlie roule 2 h 30 min à 40 km/h de moyenne. Quelle distance parcourt-il ?</div><div class="step">2 h 30 min = 2,5 h ; \(d = v \times t = 40 \times 2,5 = 100\) km.</div><p><strong>✅ Il parcourt 100 km.</strong></p><hr><div class="enonce"><strong>Masse volumique.</strong> Un plastique a une masse volumique de 0,9 g/cm³ : 1 cm³ de matière a une masse de 0,9 g. Quelle est la masse d’un objet de 250 cm³ ?</div><div class="step">\(m = 0,9 \times 250 = 225\) g.</div><p><strong>✅ L’objet a une masse de 225 g.</strong></p><hr><div class="enonce"><strong>Convertir une vitesse.</strong> 36 km/h en m/s ?</div><div class="step">36 km = 36 000 m et 1 h = 3 600 s ; \(\frac{36\,000}{3\,600} = 10\) m/s.</div><p><strong>✅ 36 km/h = 10 m/s.</strong></p></div>
 <div class="utilite-box"><strong>💡 Ça sert à quoi ?</strong> Vitesse, débit, consommation, énergie, masse volumique : les grandeurs composées décrivent le monde physique.</div>
 <div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Convertis la durée en heures <strong>décimales</strong> : 2 h 30 = 2,5 h (et non 2,30).</li><li>Pense à l’unité : km/h est un quotient (km ÷ h), kWh est un produit (kW × h).</li></ul></div>
 <div class="quiz-block" id="quiz-5"><h3>🤔 Ai-je bien compris ? (Section 5 : Grandeurs produit et quotient)</h3><div class="quiz-container" id="quiz-container-5"></div></div>
 </div></div>
 <div class="course-section locked" id="section-6" data-section="6"><div class="lock-overlay"><i class="fas fa-lock"></i>Termine le quiz de la section précédente avec au moins 75% de bonnes réponses pour débloquer cette section.</div><div class="section-inner">
-<h2>6. Agrandissement & réduction</h2>
+<h2>6. Agrandissement et réduction</h2>
         <div class="definition-box">
             <strong>📏 Définition</strong><br>
             Agrandir ou réduire une figure, c’est multiplier toutes ses longueurs par un même nombre strictement positif \(k\), appelé <strong>rapport d’agrandissement ou de réduction</strong>.<br>
@@ -1154,12 +1164,13 @@
         </div>
 <div class="wg" id="wg-k"><h4>🔍 Agrandir ou réduire : longueurs, aires, volumes</h4><p class="wg-sub">Un cube d’arête 2 cm est transformé avec le rapport k. Compte les petits carrés : les aires ne se multiplient pas par k !</p><div class="wg-ctl"><label>Rapport k = <output id="wg-k-kv"></output><input type="range" id="wg-k-k" min="0.5" max="3" step="0.5" value="2" aria-label="Rapport k"></label></div>
  <canvas id="wg-k-cv" width="720" height="300" role="img" aria-label="Carré initial et carré transformé"></canvas><table class="wg-tab" id="wg-k-tab"></table><div class="wg-out" id="wg-k-out"></div></div>
+<div class="method-box"><strong>🎓 Exemples niveau Brevet</strong><div class="enonce"><strong>Rapport d’agrandissement.</strong> Un rectangle de 4 cm sur 6 cm est agrandi avec \(k = 3\). Quelle est sa nouvelle aire ?</div><div class="step">Dimensions : 12 cm sur 18 cm ; aire : \(12 \times 18 = 216\) cm².</div><div class="step">Contrôle : \(24 \times 3^2 = 24 \times 9 = 216\) cm².</div><p><strong>✅ La nouvelle aire est 216 cm².</strong></p><hr><div class="enonce"><strong>Retrouver le rapport.</strong> L’aire d’une figure passe de 12 cm² à 108 cm². Quel est le rapport d’agrandissement ?</div><div class="step">\(k^2 = \frac{108}{12} = 9\) donc \(k = 3\) (car \(3^2 = 9\)).</div><p><strong>✅ Les longueurs sont multipliées par 3.</strong></p><hr><div class="enonce"><strong>Une réduction.</strong> Un solide de volume 80 cm³ est réduit avec \(k = 0,5\). Quel est le nouveau volume ?</div><div class="step">\(80 \times 0,5^3 = 80 \times 0,125 = 10\) cm³.</div><p><strong>✅ Le nouveau volume est 10 cm³.</strong></p></div>
 <div class="utilite-box"><strong>💡 Ça sert à quoi ?</strong> Photos agrandies, maquettes, plans, réductions de figures : savoir comment changent aires et volumes évite de grosses erreurs.</div>
-<div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Les <strong>longueurs</strong> sont multipliées par k, les <strong>aires</strong> par <strong>k²</strong>, les <strong>volumes</strong> par <strong>k³</strong>.</li><li>Une réduction a un rapport k <strong>inférieur à 1</strong> (k = 0,5 : l’aire est multipliée par 0,25).</li></ul></div>
+<div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Les <strong>longueurs</strong> sont multipliées par k, les <strong>aires</strong> par <strong>k²</strong>, les <strong>volumes</strong> par <strong class="key-unique">k³</strong>.</li><li>Une réduction a un rapport k <strong>inférieur à 1</strong> (k = 0,5 : l’aire est multipliée par 0,25).</li></ul></div>
 <div class="quiz-block" id="quiz-6"><h3>🤔 Ai-je bien compris ? (Section 6 : Agrandissement & réduction)</h3><div class="quiz-container" id="quiz-container-6"></div></div>
 </div></div>
 <div class="course-section locked" id="section-7" data-section="7"><div class="lock-overlay"><i class="fas fa-lock"></i>Termine le quiz de la section précédente avec au moins 75% de bonnes réponses pour débloquer cette section.</div><div class="section-inner">
-<h2>7. Les ratios – Définition et exemples détaillés</h2>
+<h2>7. Les ratios</h2>
         <div class="definition-box">
             <strong>🔢 Définition</strong><br>
             Deux nombres \(a\) et \(b\) sont dans le <strong>ratio</strong> \(c : d\) (avec \(c\) et \(d\) strictement positifs) lorsque \(\frac{a}{c} = \frac{b}{d}\).<br>
@@ -1195,6 +1206,7 @@
             <p>✅ Vérification : \(60 + 120 + 150 = 330\) et \(60:120:150 = 2:4:5\) (en divisant par 30).</p>
         </div>
 
+<div class="method-box"><strong>🎓 Exemples niveau Brevet</strong><div class="enonce"><strong>Un ratio à trois termes.</strong> On mélange du sable, du ciment et du gravier dans le ratio 2 : 1 : 3. Quelles masses pour 12 kg de mélange ?</div><div class="step">Nombre de parts : \(2 + 1 + 3 = 6\) ; une part : \(12 \div 6 = 2\) kg.</div><div class="step">Sable : \(2 \times 2 = 4\) kg ; ciment : 2 kg ; gravier : \(3 \times 2 = 6\) kg.</div><p><strong>✅ 4 kg de sable, 2 kg de ciment, 6 kg de gravier</strong> (4 + 2 + 6 = 12).</p><hr><div class="enonce"><strong>Simplifier un ratio.</strong> Les quantités 80 : 60 : 50 donnent le ratio 16 : 12 : 10 (division par 5). Le ratio 16 : 12 : 8 est-il le même ?</div><div class="step">\(80 \div 5 = 16\) ; \(60 \div 5 = 12\) ; \(50 \div 5 = 10\) et non 8.</div><p><strong>✅ Non : le troisième terme est faux (10 et non 8).</strong></p><hr><div class="enonce"><strong>Connaître une seule quantité.</strong> Un mélange de peinture blanche et bleue respecte le ratio 3 : 2. Il y a 6 L de bleue. Quelle quantité de blanche ? Quel volume total ?</div><div class="step">2 parts de bleu = 6 L, donc 1 part = 3 L.</div><div class="step">Blanc : \(3 \times 3 = 9\) L ; total : \(9 + 6 = 15\) L.</div><p><strong>✅ Il faut 9 L de blanche ; le mélange fait 15 L.</strong></p></div>
         <hr>
         <div class="utilite-box">
             <strong>📌 Mémo final</strong><br>
@@ -1214,11 +1226,64 @@
 <div class="utilite-box"><strong>💡 Ça sert à quoi ?</strong> Recettes, mélanges de peinture, partage d’un gain, scénarios de dosage : un ratio partage ou compare des quantités.</div>
 <div class="warning-box"><strong>⚠️ Pièges à éviter :</strong><ul><li>Dans un ratio <strong>2 : 3</strong>, il y a <strong>5 parts</strong> au total (et non 2 ou 3).</li><li>La première part représente <strong>2/5</strong> du total, pas 2/3.</li></ul></div>
 <div class="quiz-block" id="quiz-7"><h3>🤔 Ai-je bien compris ? (Section 7 : Les ratios)</h3><div class="quiz-container" id="quiz-container-7"></div></div>
+<div class="property-box"><strong>🗂️ Récapitulatif du chapitre</strong><div class="table-scroll"><table class="recap-table"><tr><th>Notion</th><th>Définition / méthode</th><th>Exemple</th></tr><tr><td>Proportionnalité</td><td>on passe d'une grandeur à l'autre en multipliant par le <strong>même nombre</strong> (coefficient)</td><td>4 kg → 6,40 € : coefficient 1,6</td></tr><tr><td>Représentation graphique</td><td>points alignés <strong>avec l'origine</strong></td><td>15 + 3,5x ne passe pas par O</td></tr><tr><td>Prendre un pourcentage</td><td>multiplier par \(\frac{p}{100}\)</td><td>25 % de 300 = 75</td></tr><tr><td>Évolution</td><td>augmentation : \(\times (1 + \frac{p}{100})\) ; baisse : \(\times (1 - \frac{p}{100})\)</td><td>45 € − 10 % : 45 × 0,9 = 40,50 €</td></tr><tr><td>Échelle</td><td>\(\frac{\text{plan}}{\text{réel}}\), mêmes unités</td><td>1/50 000 : 1 cm → 500 m</td></tr><tr><td>Vitesse</td><td>\(v = \frac{d}{t}\) ; \(d = v \times t\) ; \(t = \frac{d}{v}\)</td><td>9 km en 0,75 h : 12 km/h</td></tr><tr><td>Agrandissement / réduction</td><td>longueurs × k ; aires × k² ; volumes × k³</td><td>k = 3 : aire × 9</td></tr><tr><td>Ratio \(c : d\)</td><td>parts = \(c + d\) ; une part = total ÷ parts</td><td>350 pièces en 3 : 4 → 150 et 200</td></tr></table></div></div>
+<div class="redaction-box">
+<strong>✍️ Modèles de rédaction (à recopier sur ta copie)</strong>
+<div class="copy-model">
+<em>Justifier une proportionnalité</em> — Le tableau est-il proportionnel ? 2 → 5 ; 4 → 9 ; 7 → 16.<br>
+Je calcule les quotients : 5 ÷ 2 = 2,5 et 9 ÷ 4 = 2,25.<br>
+Les quotients sont différents.<br>
+<strong>Donc ce n'est pas un tableau de proportionnalité.</strong>
+</div>
+<div class="copy-model">
+<em>Calculer un pourcentage d'évolution</em> — Un nombre passe de 20 à 26.<br>
+Variation : 26 − 20 = 6, puis 6 ÷ 20 = 0,3 = 30 %.<br>
+<strong>Donc le nombre a augmenté de 30 %.</strong>
+</div>
+<div class="copy-model">
+<em>Utiliser une échelle</em> — Sur un plan à l'échelle 1/200, une pièce mesure 6 cm.<br>
+Longueur réelle : 6 × 200 = 1 200 cm, soit 12 m.<br>
+<strong>Donc la pièce mesure 12 m.</strong>
+</div>
+<div class="copy-model">
+<em>Calculer une durée</em> — Un vélo roule à 20 km/h. Durée d'un trajet de 15 km ?<br>
+On sait que t = d ÷ v, donc t = 15 ÷ 20 = 0,75 h.<br>
+0,75 h = 0,75 × 60 min = 45 min.<br>
+<strong>Donc le trajet dure 45 minutes.</strong>
+</div>
+<div class="copy-model">
+<em>Partager selon un ratio</em> — 350 pièces dans le ratio 3 : 4.<br>
+Nombre de parts : 3 + 4 = 7 ; une part : 350 ÷ 7 = 50 pièces.<br>
+Premier : 3 × 50 = 150 ; second : 4 × 50 = 200.<br>
+<strong>Donc ils reçoivent 150 et 200 pièces.</strong>
+</div>
+<ul class="check">
+<li>Je <strong>convertis</strong> les unités avant de calculer (heures décimales, cm / km).</li>
+<li>J'écris la <strong>formule</strong> utilisée, puis le calcul avec les valeurs.</li>
+<li>Je <strong>vérifie</strong> avec un ordre de grandeur (le résultat est-il raisonnable ?).</li>
+<li>Je termine par une <strong>phrase réponse</strong> avec l'unité.</li>
+</ul>
+</div>
+<div class="warning-box">
+<strong>⚠️ Pièges classiques :</strong>
+<ul>
+<li>Croire que deux grandeurs qui augmentent ensemble sont <strong>proportionnelles</strong> : vérifie tous les quotients.</li>
+<li>Oublier que la droite doit passer par l'<strong>origine</strong>.</li>
+<li>Additionner deux pourcentages d'évolutions successives : on <strong>multiplie</strong> les coefficients (−25 % puis −20 % ≠ −45 %).</li>
+<li>Calculer un taux d'évolution avec la mauvaise référence : on divise par la valeur de <strong>départ</strong>.</li>
+<li>Oublier de convertir les unités dans une échelle (1 km = 100 000 cm).</li>
+<li>Écrire 2 h 30 min = 2,30 h : c'est <strong>2,5 h</strong>.</li>
+<li>Multiplier une aire par k au lieu de <strong>k²</strong> (et un volume par k au lieu de <strong>k³</strong>).</li>
+<li>Dans un ratio 2 : 3, il y a <strong>5 parts</strong> au total et la première vaut 2/5 (et non 2/3).</li>
+</ul>
+</div>
 </div></div>
 
         <div class="scoreboard" id="full-course-download-box" style="display:none;">
             <h3>🎉 Félicitations, tu as terminé tout le chapitre !</h3>
-            <div class="score-display">Tu as validé les 7 sections avec au moins 75% de réussite à chaque quiz. Télécharge ton certificat de réussite. Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :</div>
+            <div class="score-display">Tu as validé les 7 sections avec au moins 75% de réussite à chaque quiz.<br>
+Télécharge ton certificat de réussite.<br>
+Retrouve tout le cours de ce chapitre dans un seul document PDF, à imprimer ou à relire hors connexion :<br><strong>Prochaine étape :</strong> relis la fiche récapitulative, puis réussis les <strong>automatismes</strong> (au moins 6 / 10 à chaque série) pour débloquer les exercices interactifs.</div>
             <p style="text-align:center; margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center;">
                 <button class="download-cert-btn" id="download-cours" onclick="downloadCoursCompletion()">🏆 Télécharger mon certificat du cours</button>
                 <a class="download-cert-btn" id="download-cours-complet-pdf" href="N7%20Proportionnalité%20cours%20complet.pdf" download="N7 Proportionnalité cours complet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N7 Proportionnalité cours complet.pdf »</a>
@@ -1232,9 +1297,14 @@
          ============================================================ -->
     <div id="automatismes" role="tabpanel" class="content-section">
         <h2>⚡ Automatismes</h2>
-        <p style="margin-bottom: 20px;">Comme au Brevet : chaque série est <strong>chronométrée</strong>. Réponds le plus vite et le plus juste possible avant la fin du temps imparti ! Pour les questions « oui / non », écris simplement <strong>oui</strong> ou <strong>non</strong>.</p>
+        <p style="margin-bottom: 20px;">Comme au Brevet : chaque série est <strong>chronométrée</strong>. <strong>Pour débloquer les exercices interactifs, réussis chaque série avec au moins 6 / 10</strong> : tu peux recommencer autant de fois que tu veux, les nombres changent à chaque essai. Réponds le plus vite et le plus juste possible avant la fin du temps imparti ! Écris tes réponses avec une virgule pour les décimaux (ex : 2,5).</p>
+
+        <div class="scoreboard" id="auto-status-box" style="text-align:left;"><div id="auto-status"></div></div>
 
         <div id="auto1-container"></div>
+
+        <div class="scoreboard" style="text-align:center;"><h3>🏆 Certificat de réussite — Automatismes</h3><div class="score-display">Valide toutes les séries (au moins 6 / 10 à chacune) pour obtenir ton certificat.</div>
+            <p style="margin-top:12px;"><button class="download-cert-btn" id="download-auto" disabled onclick="downloadAutoCertificate()">🏆 Certificat des automatismes</button></p></div>
     </div>
 
     <div id="exercices" role="tabpanel" class="content-section">
@@ -1252,14 +1322,19 @@
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série</h3>
-            <div class="score-display" id="score-interactifs">Score : 0 / 63 (0%) — 0/63 questions faites</div>
+            <div class="score-display" id="score-interactifs">Score : 0 / 86 (0%) — 0/86 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('interactifs')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 63 questions restantes</button>
+            <button class="download-cert-btn" id="download-interactifs" disabled onclick="downloadCertificate('interactifs')">Termine les 86 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-interactifs" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu as bien maîtrisé ces exercices. Continue avec les exercices type Brevet !</div>
+            <div class="score-display">Tu as bien maîtrisé ces exercices.<br>
+Continue avec les exercices type Brevet !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-interactifs-pdf" href="N7%20Proportionnalité%20exercices%20interactifs.pdf" download="N7 Proportionnalité exercices interactifs.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N7 Proportionnalité exercices interactifs.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -1276,14 +1351,19 @@
 
         <div class="scoreboard">
             <h3>📊 Mon score sur cette série Brevet</h3>
-            <div class="score-display" id="score-brevet">Score : 0 / 29 (0%) — 0/29 questions faites</div>
+            <div class="score-display" id="score-brevet">Score : 0 / 55 (0%) — 0/55 questions faites</div>
             <button type="button" class="reset-scores-btn" onclick="resetScores('brevet')">🔄 Recommencer cette série</button>
-            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 29 questions restantes</button>
+            <button class="download-cert-btn" id="download-brevet" disabled onclick="downloadCertificate('brevet')">Termine les 55 questions restantes</button>
         </div>
 
         <div class="scoreboard" id="pdf-box-brevet" style="display:none;">
             <h3>🎉 Bravo, tu as réussi au moins 75 % des questions !</h3>
-            <div class="score-display">Tu es bien préparé(e) pour le Brevet. Continue à t'entraîner régulièrement !</div>
+            <div class="score-display">Tu es bien préparé(e) pour le Brevet.<br>
+Continue à t'entraîner régulièrement !<br>
+Retrouve ces exercices dans un document PDF, à imprimer ou à refaire hors connexion :</div>
+            <p style="text-align:center; margin-top:12px;">
+                <a class="download-cert-btn" id="download-brevet-pdf" href="N7%20Proportionnalité%20exercices%20type%20brevet.pdf" download="N7 Proportionnalité exercices type brevet.pdf" style="display:inline-block; text-decoration:none;">📄 Télécharger « N7 Proportionnalité exercices type brevet.pdf »</a>
+            </p>
         </div>
     </div>
 
@@ -1938,6 +2018,38 @@ card('interactifs', 'p3', '🛍️', 'Exercice 3 – Deux remises successives', 
 card('interactifs', 'p4', '🥾', 'Exercice 4 – La randonnée', 'Proportionnalité', 'Un randonneur boit <strong>1,5 L</strong> d\'eau en <strong>2 h</strong> de marche. Le club compte <strong>336</strong> licenciés, soit <strong>12 %</strong> de plus que l\'an dernier.', [
     Nq('p4a', 1, '1) Eau nécessaire pour 5 h de marche (en L) : ', 3.75, J([M('\\dfrac{5\\times1{,}5}{2}=3{,}75'), CONC('3,75 L')])),
     Nq('p4b', 3, '2) Nombre de licenciés l\'an dernier : ', 300, J(['Coefficient : ' + M('1+0{,}12=1{,}12') + '.', M('336\\div1{,}12=300'), CONC('300 licenciés')]))]);
+
+group('interactifs', 'IV. Entraînement supplémentaire');
+card('interactifs', 'e1', '🧮', 'Application 16 – Compléter et reconnaître', 'Tableau', 'Dans chaque situation, les grandeurs sont proportionnelles sauf si la question demande de le vérifier.', [
+    Nq('e1a', 1, '1) 5 stylos coûtent 3,50 €. Prix de 8 stylos (en €) : ', 5.6, J([M('3{,}50\\div5=0{,}70'), M('8\\times0{,}70=5{,}60'), CONC('8 stylos coûtent 5,60 €')])),
+    Nq('e1b', 1, '2) Une voiture consomme 6,3 L pour 90 km. Consommation pour 250 km (en L) : ', 17.5, J([M('6{,}3\\div90=0{,}07') + ' L par km.', M('250\\times0{,}07=17{,}5'), CONC('17,5 L')])),
+    Tq('e1c', 1, '3) Le tableau 3 → 7,5 ; 5 → 12,5 ; 8 → 21 est-il un tableau de proportionnalité ? ', NON, J([M('\\dfrac{7{,}5}{3}=2{,}5') + ' ; ' + M('\\dfrac{12{,}5}{5}=2{,}5') + ' ; ' + M('\\dfrac{21}{8}=2{,}625'), CONC('Non : les quotients ne sont pas tous égaux')]))]);
+card('interactifs', 'e2', '📈', 'Application 17 – Droites et origine', 'Graphique', 'On considère des droites tracées dans un repère.', [
+    Tq('e2a', 2, '1) Une droite passe par O(0 ; 0) et par A(4 ; 10). Représente-t-elle une situation de proportionnalité ? ', OUI, J(['Une droite qui passe par l\'origine représente une situation de proportionnalité.', CONC('Oui')])),
+    Nq('e2b', 2, '2) Coefficient de proportionnalité associé (ordonnée ÷ abscisse) : ', 2.5, J([M('\\dfrac{10}{4}=2{,}5'), CONC('Le coefficient est 2,5')])),
+    Tq('e2c', 2, '3) La droite de la fonction ' + M('y=2x+3') + ' représente-t-elle une situation de proportionnalité ? ', NON, J(['Pour ' + M('x=0') + ', on obtient ' + M('y=3') + ' : elle ne passe pas par l\'origine.', CONC('Non')]))]);
+card('interactifs', 'e3', '％', 'Application 18 – Pourcentages en situation', 'Pourcentage', 'Réponds aux questions.', [
+    Nq('e3a', 3, '1) 18 % de 250 : ', 45, J([M('250\\times0{,}18=45'), CONC('45')])),
+    Nq('e3b', 3, '2) Un article à 120 € augmente de 15 % : nouveau prix (en €) : ', 138, J([M('120\\times1{,}15=138'), CONC('138 €')])),
+    Nq('e3c', 3, '3) Un prix passe de 80 € à 68 € : pourcentage de baisse (en %) : ', 15, J(['Baisse : ' + M('80-68=12') + ' €.', M('\\dfrac{12}{80}=0{,}15=15\\ \\%'), CONC('La baisse est de 15 %')])),
+    Nq('e3d', 3, '4) Après une baisse de 20 %, un article coûte 56 € : prix initial (en €) : ', 70, J(['Coefficient : ' + M('1-0{,}20=0{,}8') + '.', M('56\\div0{,}8=70'), CONC('Le prix initial était de 70 €')]), { traps: [[67.2, 'On ne <strong>réaugmente pas de 20 %</strong> : on divise par le coefficient 0,8.']] })]);
+card('interactifs', 'e4', '🗺️', 'Application 19 – Cartes et plans', 'Échelle', 'Réponds aux questions.', [
+    Nq('e4a', 4, '1) Carte au 1/25 000 : 8 cm sur la carte représentent combien de km ? ', 2, J([M('8\\times25\\,000=200\\,000\\text{ cm}=2\\text{ km}'), CONC('2 km')])),
+    Nq('e4b', 4, '2) Carte au 1/100 000 : 15 km réels sont représentés par combien de cm ? ', 15, J([M('15\\text{ km}=1\\,500\\,000\\text{ cm}'), M('1\\,500\\,000\\div100\\,000=15'), CONC('15 cm')])),
+    Nq('e4c', 4, '3) 4 cm sur un plan représentent 600 m. L\'échelle est 1/k : k = ', 15000, J([M('600\\text{ m}=60\\,000\\text{ cm}'), M('60\\,000\\div4=15\\,000'), CONC('L\'échelle est 1/15 000')]))]);
+card('interactifs', 'e5', '⚡', 'Application 20 – Vitesse, débit, énergie', 'Grandeurs', 'Calcule.', [
+    Nq('e5a', 5, '1) 180 km en 2 h 30 min : vitesse moyenne (en km/h) : ', 72, J([M('2\\text{ h }30\\text{ min}=2{,}5\\text{ h}'), M('\\dfrac{180}{2{,}5}=72'), CONC('72 km/h')]), { traps: [[90, 'Tu as ignoré les <strong>30 minutes</strong> : 2 h 30 min = <strong>2,5 h</strong>.']] }),
+    Nq('e5b', 5, '2) Un robinet de débit 12 L/min remplit un bassin de 150 L : durée (en min) : ', 12.5, J([M('t=\\dfrac{150}{12}=12{,}5'), CONC('12,5 minutes')])),
+    Nq('e5c', 5, '3) Un appareil de 1,5 kW fonctionne 4 h : énergie consommée (en kWh) : ', 6, J([M('1{,}5\\times4=6'), CONC('6 kWh')])),
+    Nq('e5d', 5, '4) 72 km/h en m/s : ', 20, J([M('\\dfrac{72\\,000}{3\\,600}=20'), CONC('72 km/h = 20 m/s')]))]);
+card('interactifs', 'e6', '🔍', 'Application 21 – Aires et volumes', 'Agrandissement', 'Réponds aux questions.', [
+    Nq('e6a', 6, '1) Réduction de rapport 0,5 : une aire de 40 cm² devient (en cm²) : ', 10, J([M('0{,}5^{2}=0{,}25'), M('40\\times0{,}25=10'), CONC('10 cm²')])),
+    Nq('e6b', 6, '2) Agrandissement de rapport 2 : un volume de 15 cm³ devient (en cm³) : ', 120, J([M('2^{3}=8'), M('15\\times8=120'), CONC('120 cm³')])),
+    Nq('e6c', 6, '3) Une aire est multipliée par 25 : rapport d\'agrandissement : ', 5, J([M('k^{2}=25'), M('k=5'), CONC('Les longueurs sont multipliées par 5')]))]);
+card('interactifs', 'e7', '🍰', 'Application 22 – Ratios', 'Ratio', 'Réponds aux questions.', [
+    Nq('e7a', 7, '1) 420 € sont partagés dans le ratio 3 : 4. La plus grande part (en €) : ', 240, J([M('3+4=7') + ' parts ; ' + M('420\\div7=60'), M('4\\times60=240'), CONC('240 €')])),
+    Nq('e7b', 7, '2) Un mélange est dans le ratio 5 : 2. Il y a 8 L du 2ᵉ produit : volume du 1ᵉʳ (en L) : ', 20, J(['2 parts = 8 L, donc 1 part = 4 L.', M('5\\times4=20'), CONC('20 L')])),
+    Nq('e7c', 7, '3) 200 g dans le ratio 2 : 3 : 5. La plus petite quantité (en g) : ', 40, J([M('2+3+5=10') + ' parts ; ' + M('200\\div10=20'), M('2\\times20=40'), CONC('40 g')]))]);
 /* ================================================================ EXERCICES TYPE BREVET */
 function figDownload() {
     return FIGW(340, 96, sR(6, 6, 328, 84, '#fff') + sR(36, 28, 268, 12, '#fff') + sR(36, 28, 268 * 9.7 / 115.2, 12, '#b0b5c0') + sT(36, 70, 'Téléchargé : 9,7 sur 115,2 Mo (1,3 Mo/s)', { a: 'start', s: 12, b: 1 }), 340);
@@ -2013,6 +2125,43 @@ card('brevet', 'b8', '🎨', 'Exercice 8 – Peinture et plan', 'Ratio et échel
     Nq('b8b', 7, '2) Avec 20 L de peinture blanche, quel volume de bleue faut-il (en L) ? ', 8, J(['5 parts de blanc : 20 L, donc une part : ' + M('20\\div5=4') + ' L.', M('2\\times4=8'), CONC('8 L de peinture bleue')])),
     Nq('b8c', 4, '3) Longueur réelle du mur (en m) : ', 4.5, J([M('9\\times50=450\\text{ cm}'), M('450\\text{ cm}=4{,}5\\text{ m}'), CONC('Le mur mesure 4,5 m')])),
     Nq('b8d', 6, '4) On réalise une maquette agrandie de la pièce avec un rapport k = 2 : par combien l\'aire du sol est-elle multipliée ? ', 4, J([M('k^{2}=2^{2}=4'), CONC('L\'aire est multipliée par 4')]))]);
+
+card('brevet', 'b9', '🔢', 'Exercice 9 – Tableau de proportionnalité (Métropole 2026)', 'Proportionnalité', 'On considère le tableau de proportionnalité ci-dessous.' +
+    '<table class="recap-table" style="margin-top:8px"><tr><th>Grandeur 1</th><td>6</td><td>12</td><td>20</td></tr><tr><th>Grandeur 2</th><td>18</td><td><em>a</em></td><td></td></tr></table>', [
+    Nq('b9a', 1, '1) Combien vaut a ? ', 36, J([M('12=6\\times2') + ', donc ' + M('a=18\\times2=36') + '.', CONC('a = 36')])),
+    Nq('b9b', 1, '2) Coefficient de proportionnalité (de la grandeur 1 à la grandeur 2) : ', 3, J([M('\\dfrac{18}{6}=3'), CONC('Le coefficient est 3')])),
+    Nq('b9c', 1, '3) Valeur associée à 20 dans la grandeur 2 : ', 60, J([M('20\\times3=60'), CONC('60')]))]);
+card('brevet', 'b10', '🏅', 'Exercice 10 – Les médailles (Métropole 2026)', 'Pourcentages', 'Le tableau donne le nombre de médailles obtenues par trois pays aux Jeux Paralympiques de Paris.' +
+    '<table class="recap-table" style="margin-top:8px"><tr><th>Pays</th><th>Or</th><th>Argent</th><th>Bronze</th><th>Total</th></tr><tr><td>Grande-Bretagne</td><td>49</td><td>44</td><td>31</td><td>124</td></tr><tr><td>Australie</td><td><em>?</em></td><td>17</td><td>28</td><td>63</td></tr></table>' +
+    'Le Brésil avait obtenu 20 médailles d\'argent à Tokyo (2021) et 26 à Paris (2024).', [
+    Nq('b10a', 3, '1) Nombre de médailles d\'or de l\'Australie : ', 18, J([M('63-(17+28)=63-45=18'), CONC('L\'Australie a obtenu 18 médailles d\'or')])),
+    Nq('b10b', 3, '2) Part des médailles de bronze de la Grande-Bretagne (en %) : ', 25, J([M('\\dfrac{31}{124}=0{,}25=25\\ \\%'), CONC('25 % des médailles sont en bronze')])),
+    Tq('b10c', 3, '3) « Plus de 20 % des médailles de la Grande-Bretagne sont en bronze » : vrai ou faux ? ', VRAI, J([M('25\\ \\%>20\\ \\%'), CONC('Vrai')]), { ph: 'vrai ou faux' }),
+    Nq('b10d', 3, '4) Pourcentage d\'augmentation des médailles d\'argent du Brésil entre 2021 et 2024 (en %) : ', 30, J(['Augmentation : ' + M('26-20=6') + '.', M('\\dfrac{6}{20}=0{,}3=30\\ \\%'), CONC('L\'augmentation est de 30 %')]))]);
+card('brevet', 'b11', '🤖', 'Exercice 11 – Reconnaissance d\'images (Amérique du Nord 2026)', 'Pourcentages', 'Une base de données de <strong>50 000 images</strong> est répartie en quatre catégories : <strong>28 000</strong> « Objets du quotidien », <strong>12 000</strong> « Animaux », <strong>8 000</strong> « Véhicules » et les « Autres ».', [
+    Nq('b11a', 3, '1) Nombre d\'images de la catégorie « Autres » : ', 2000, J([M('50\\,000-(28\\,000+12\\,000+8\\,000)=2\\,000'), CONC('Il y a 2 000 images « Autres »')])),
+    Nq('b11b', 3, '2) L\'IA reconnaît 90 % des « Objets du quotidien » : nombre d\'images reconnues : ', 25200, J([M('28\\,000\\times0{,}9=25\\,200'), CONC('25 200 images')])),
+    Nq('b11c', 3, '3) L\'IA reconnaît correctement 5 600 images de « Véhicules » : pourcentage de réussite (en %) : ', 70, J([M('\\dfrac{5\\,600}{8\\,000}=0{,}7=70\\ \\%'), CONC('Le taux de réussite est de 70 %')])),
+    Nq('b11d', 3, '4) On tire une image au hasard : probabilité d\'obtenir un « Objet du quotidien » (nombre décimal) : ', 0.56, J([M('\\dfrac{28\\,000}{50\\,000}=0{,}56'), CONC('La probabilité est 0,56')]))]);
+card('brevet', 'b12', '🎟️', 'Exercice 12 – Le centre de loisirs (Antilles-Guyane 2026)', 'Proportionnalité et tarifs', 'Un centre de loisirs propose trois tarifs : <strong>tarif A</strong> : 5,50 € par demi-journée ; <strong>tarif B</strong> : abonnement annuel de 15 € puis 3,50 € par demi-journée ; <strong>tarif C</strong> : forfait annuel de 64 €. On note <em>x</em> le nombre de demi-journées.', [
+    Nq('b12a', 2, '1) Prix pour 12 demi-journées avec le tarif B (en €) : ', 57, J([M('15+12\\times3{,}50=15+42=57'), CONC('57 €')])),
+    Tq('b12b', 2, '2) La droite qui représente le tarif B est-elle une situation de proportionnalité ? ', NON, J(['Pour ' + M('x=0') + ', le prix est 15 € : la droite ne passe pas par l\'origine.', CONC('Non')])),
+    Nq('b12c', 2, '3) À partir de combien de demi-journées le tarif A coûte-t-il plus cher que le tarif B ? ', 8, J([M('5{,}5x>15+3{,}5x \\iff 2x>15 \\iff x>7{,}5'), CONC('À partir de 8 demi-journées')])),
+    Nq('b12d', 2, '4) À partir de combien de demi-journées le tarif C devient-il plus avantageux que le tarif B ? ', 15, J([M('15+3{,}5\\times14=64') + ' : égalité pour 14 demi-journées.', 'Pour 15 : ' + M('15+3{,}5\\times15=67{,}5>64') + '.', CONC('À partir de 15 demi-journées')]))]);
+card('brevet', 'b13', '🚴', 'Exercice 13 – Vitesses et durées (Brevet 2026)', 'Grandeurs quotients', 'Trois situations de vitesse constante.', [
+    Nq('b13a', 5, '1) Un vélo roule à 20 km/h : durée d\'un trajet de 15 km (en minutes) : ', 45, J([M('t=\\dfrac{15}{20}=0{,}75\\text{ h}'), M('0{,}75\\times60=45\\text{ min}'), CONC('Le trajet dure 45 minutes')])),
+    Nq('b13b', 5, '2) Une personne court 9 km en 45 min : vitesse moyenne (en km/h) : ', 12, J([M('45\\text{ min}=0{,}75\\text{ h}'), M('\\dfrac{9}{0{,}75}=12'), CONC('12 km/h')])),
+    Nq('b13c', 5, '3) Charlie roule 2 h 30 min à 40 km/h : distance (en km) : ', 100, J([M('2\\text{ h }30\\text{ min}=2{,}5\\text{ h}'), M('40\\times2{,}5=100'), CONC('Il parcourt 100 km')])),
+    Nq('b13d', 5, '4) Convertir 36 km/h en m/s : ', 10, J([M('\\dfrac{36\\,000}{3\\,600}=10'), CONC('36 km/h = 10 m/s')]))]);
+card('brevet', 'b14', '🧴', 'Exercice 14 – Masse volumique (Métropole 2026)', 'Grandeurs quotients', 'Un plastique a une masse volumique de <strong>0,9 g/cm³</strong> : 1 cm³ de ce plastique a une masse de 0,9 g. Une pièce a un volume de <strong>250 cm³</strong>.', [
+    Nq('b14a', 5, '1) Masse d\'une pièce (en g) : ', 225, J([M('250\\times0{,}9=225'), CONC('Une pièce pèse 225 g')])),
+    Nq('b14b', 5, '2) Masse de 40 pièces (en kg) : ', 9, J([M('40\\times225=9\\,000\\text{ g}'), M('9\\,000\\text{ g}=9\\text{ kg}'), CONC('40 pièces pèsent 9 kg')])),
+    Nq('b14c', 5, '3) Volume d\'une pièce de 180 g du même plastique (en cm³) : ', 200, J([M('180\\div0{,}9=200'), CONC('Le volume est de 200 cm³')]))]);
+card('brevet', 'b15', '🏷️', 'Exercice 15 – Réductions de 10 % (Brevet 2026)', 'Évolutions', 'Une boutique applique une réduction de <strong>10 %</strong> sur trois articles à <strong>45 €</strong>, <strong>60 €</strong> et <strong>80 €</strong>.', [
+    Nq('b15a', 3, '1) Coefficient multiplicateur d\'une baisse de 10 % : ', 0.9, J([M('1-\\dfrac{10}{100}=0{,}9'), CONC('Le coefficient est 0,9')])),
+    Nq('b15b', 3, '2) Nouveau prix de l\'article à 45 € (en €) : ', 40.5, J([M('45\\times0{,}9=40{,}5'), CONC('40,50 €')])),
+    Nq('b15c', 3, '3) Nouveau prix de l\'article à 60 € (en €) : ', 54, J([M('60\\times0{,}9=54'), CONC('54 €')])),
+    Nq('b15d', 3, '4) Économie réalisée sur l\'article à 80 € (en €) : ', 8, J([M('80\\times0{,}10=8'), CONC('On économise 8 €')]))]);
 
     /* ================= RENDU DES CARTES D'EXERCICES (à partir des données ci-dessus) ================= */
     const interactifsKeys = EXLIST.interactifs.filter(c => c.qs).flatMap(c => c.qs.map(q => q.key));
@@ -2415,6 +2564,68 @@ const quizGenerators = {
   }
 };
 
+/* ===== Questions complémentaires : chaque quiz passe de 4 à 7 questions ===== */
+const quizExtraGen = {
+  1: () => {
+    const k = o_pick([5,6,7]), a1 = o_pick([2,3,4]), a2 = a1 * o_pick([2,3]), p = o_pick([4,5,8]), u = o_pick([1.5,2.5,3.5]), q = o_pick([3,6,10]);
+    return [
+      o_num(`Dans un tableau de proportionnalité, à ${a1} correspond ${a1*k}. Quel nombre correspond à ${a2} ?`, a2*k, [a2+k, a2*k+a1, a2/k, a1*k+a2], ''),
+      o_mc('À quelle condition un tableau est-il un tableau de proportionnalité ?', 'Tous les quotients entre les deux lignes sont égaux', ['Les nombres de la 2e ligne sont plus grands que ceux de la 1re','Un seul quotient est égal aux autres','Les deux lignes augmentent']),
+      o_num(`${p} objets identiques coûtent ${o_fr(p*u)} €. Quel est le prix de ${q} objets ?`, q*u, [q+u, p*u+q, p*u/q, q*u+p], ' €')
+    ];
+  },
+  2: () => {
+    const k = o_pick([2,3,4,5]), x1 = o_pick([2,3,4,5]);
+    return [
+      o_mc('La droite d’équation y = a x + b représente une situation de proportionnalité lorsque…', 'b = 0 : la droite passe par l’origine', ['a = 0','b = 1','la droite est très inclinée']),
+      o_num(`Une droite passe par O et par le point (${x1} ; ${x1*k}). Quel est son coefficient de proportionnalité ?`, k, [x1*k, x1, k+1, x1+k]),
+      o_mc('Les points O(0 ; 0), A(2 ; 5), B(4 ; 10) et C(6 ; 16) sont-ils alignés avec l’origine ?', 'Non : 16 ÷ 6 n’est pas égal à 2,5', ['Oui : tous les points sont alignés avec O','Oui : les abscisses sont des multiples de 2','Non : il manque le point (1 ; 1)'])
+    ];
+  },
+  3: () => {
+    const N = o_pick([40,60,80,100,200]), p = o_pick([10,20,25,50]), n = N*p/100, a = o_pick([20,50,80,200]), pc = o_pick([10,20,25,50]), b = a*(1+pc/100), q = o_pick([10,20,25,30,40]);
+    return [
+      o_num(`Dans une classe de ${N} élèves, ${o_fr(n)} sont des filles. Quel pourcentage de filles ?`, p, [n, N-n, p+10, N/n], ' %'),
+      o_num(`Un nombre passe de ${a} à ${o_fr(b)}. Quel est le pourcentage d’augmentation ?`, pc, [b-a, pc+10, pc*2, a*pc/100], ' %'),
+      o_mc(`Quel est le coefficient multiplicateur d’une baisse de ${q} % ?`, o_fr(1-q/100), [o_fr(q/100), o_fr(1+q/100), o_fr(q)])
+    ];
+  },
+  4: () => {
+    const c = o_pick([[4,2],[5,1],[2,1],[4,1],[2,2],[5,2]]), k = c[1]*100000/c[0], L = o_pick([6,10,12,15]), H = o_pick([10,20,30,40]);
+    const F = x => '1/' + x.toLocaleString('fr-FR');
+    return [
+      o_mc(`Sur une carte, ${c[0]} cm représentent ${c[1]} km dans la réalité. Quelle est l’échelle ?`, F(k), [F(k*2), F(k/2), F(k*10), F(k/10)]),
+      o_num(`Sur un plan à l’échelle 1/200, une longueur réelle de ${L} m est représentée par combien de cm ?`, L/2, [L*200, L*2, L, L/20], ' cm'),
+      o_num(`Une tour de ${H} m de haut est reproduite à l’échelle 1/50. Quelle est la hauteur de la maquette ?`, 2*H, [H*50, H/2, H, H*5], ' cm')
+    ];
+  },
+  5: () => {
+    const v = o_pick([20,30,40,60]), d = o_pick([10,15,20,30]), w = o_pick([18,36,72,108]), r = o_pick([0.8,0.9,2,2.5]), V = o_pick([100,200,250,400]);
+    return [
+      o_num(`Un vélo roule à ${v} km/h. Combien de minutes pour parcourir ${d} km ?`, d/v*60, [d/v, d*v, v/d*60, d*60], ' min'),
+      o_num(`Convertis ${w} km/h en m/s.`, w/3.6, [w*3.6, w/60, w, w/36], ' m/s'),
+      o_num(`Un matériau a une masse volumique de ${o_fr(r)} g/cm³. Quelle est la masse d’un objet de ${V} cm³ ?`, r*V, [V/r, r+V, V*r*10, V], ' g')
+    ];
+  },
+  6: () => {
+    const k = o_pick([2,3,4,5]), A = o_pick([4,6,10,12]), a = o_pick([2,3,4]), b = o_pick([5,6,8]);
+    return [
+      o_num(`L’aire d’une figure passe de ${A} cm² à ${A*k*k} cm². Quel est le rapport d’agrandissement ?`, k, [k*k, A*k*k/A+1, k+1, A], ''),
+      o_num(`Un rectangle de ${a} cm sur ${b} cm est agrandi avec k = ${k}. Quelle est la nouvelle aire ?`, a*b*k*k, [a*b*k, a*b+k, (a+b)*k, a*b*k*k*k], ' cm²'),
+      o_mc('Lors d’un agrandissement ou d’une réduction, les angles…', 'restent inchangés', ['sont multipliés par k','sont multipliés par k²','sont divisés par k'])
+    ];
+  },
+  7: () => {
+    const a = o_pick([2,3,4]), b = o_pick([5,6,7].filter(x=>x!==a)), u = o_pick([4,5,8,10]), tr = o_pick([[1,2,3],[2,3,5],[1,3,4],[2,2,6]]), T = (tr[0]+tr[1]+tr[2])*u;
+    return [
+      o_num(`Dans un ratio ${a}:${b}, la première part vaut ${a*u}. Quel est le total ?`, (a+b)*u, [a*u*b, a*u+b, a*u+u, (a+b)*u+u], ''),
+      o_num(`On partage ${T} dans le ratio ${tr[0]}:${tr[1]}:${tr[2]}. Quelle est la plus petite part ?`, Math.min(...tr)*u, [T/3, Math.min(...tr)*T/10, u, Math.max(...tr)*u], ''),
+      o_mc('Le ratio 80 : 60 : 50 se simplifie en…', '8 : 6 : 5', ['4 : 3 : 2','16 : 12 : 8','8 : 6 : 4'])
+    ];
+  }
+};
+(function () { const base = quizGenerators; Object.keys(quizExtraGen).forEach(n => { const g = base[n], x = quizExtraGen[n]; base[n] = () => g().concat(x()); }); })();
+
 
     // Contient les questions actuellement affichées pour chaque section (régénérées à chaque renderQuiz).
     const quizData = {};
@@ -2767,9 +2978,28 @@ const quizGenerators = {
     const autoLcm = (x, y) => x / autoGcd(x, y) * y;
     function isPrimeNumber(n) { if (n < 2) return false; for (let i = 2; i * i <= n; i++) { if (n % i === 0) return false; } return true; }
 
+    const AUTO_PASS = 6;
     const autoSession = {}, autoCur = {}, AUTO_TOTAL = 10, AUTO_BEST_KEY = 'chapitre7_auto_best';
     const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     function loadBest() { try { return JSON.parse(localStorage.getItem(AUTO_BEST_KEY)) || {}; } catch (e) { return {}; } }
+    function autoValidatedCount() { const b = loadBest(); return Object.keys(AUTO1).filter(t => (b[t] || 0) >= AUTO_PASS).length; }
+    function autoDone() { return autoValidatedCount() === Object.keys(AUTO1).length; }
+    function renderAutoStatus() {
+        const el = document.getElementById('auto-status'); if (!el) return;
+        const b = loadBest(), n = Object.keys(AUTO1).length, v = autoValidatedCount();
+        const todo = Object.keys(AUTO1).filter(t => (b[t] || 0) < AUTO_PASS).map(t => AUTO1[t].icon + ' ' + AUTO1[t].title);
+        el.innerHTML = '<div class="lock-bar"><i style="width:' + Math.round(100 * v / n) + '%;"></i></div><p><strong>Séries validées : ' + v + ' / ' + n + '</strong> (il faut au moins ' + AUTO_PASS + ' / 10 à chaque série).</p>' +
+            (v < n ? '<p style="font-size:0.9rem;color:#6c757d;">Il te reste : ' + todo.join(' · ') + '</p>' : '<p>✅ Bravo, toutes les séries sont validées : les exercices interactifs sont débloqués !</p>');
+        const cb = document.getElementById('download-auto'); if (cb) { cb.disabled = !autoDone(); cb.innerText = autoDone() ? '🏆 Télécharger mon certificat des automatismes' : 'Valide les ' + n + ' séries pour obtenir ton certificat (' + v + ' / ' + n + ')'; }
+        document.querySelectorAll('.auto-card').forEach((c, i) => { const t = Object.keys(AUTO1)[i]; c.classList.toggle('auto-ok', (b[t] || 0) >= AUTO_PASS); });
+    }
+    function downloadAutoCertificate() {
+        if (!autoDone()) return;
+        const name = askForCertificateName(), b = loadBest(), keys = Object.keys(AUTO1);
+        const avg = Math.round(keys.reduce((a, t) => a + 10 * Math.min(10, b[t] || 0), 0) / keys.length);
+        const doc = generateCertificatePDF({ title: 'Automatismes — ' + CHAP_TITLE, name, scoreLine: keys.length + ' séries validées — moyenne des meilleurs scores : ' + avg + ' %', detailLine: 'Détail : ' + keys.map(t => AUTO1[t].title + ' ' + Math.min(10, b[t]) + '/10').join('  ·  '), notionsList: notionsDuChapitre });
+        if (doc) doc.save('Certificat_' + CHAP_TITLE.replace(/ :.*$/, '').replace(/\s+/g, '') + '_automatismes_' + name + '.pdf');
+    }
     function renderAutoCards() {
         const c = document.getElementById('auto1-container'); if (!c) return; const best = loadBest();
         c.innerHTML = Object.keys(AUTO1).map(t => {
@@ -2812,9 +3042,12 @@ const quizGenerators = {
         const sb = document.getElementById(`auto-${t}-start`); sb.disabled = false; sb.innerText = '🔄 Recommencer';
         const pct = Math.round(s.correct / s.total * 100), best = loadBest(); let rec = '';
         if (best[t] === undefined || s.correct > best[t]) { best[t] = s.correct; try { localStorage.setItem(AUTO_BEST_KEY, JSON.stringify(best)); } catch (e) {} rec = best[t] > 0 ? ' — 🏅 Nouveau record !' : ''; }
+        if (s.correct >= AUTO_PASS) rec += ' — ✅ Série validée'; else rec += ' — il faut au moins ' + AUTO_PASS + ' / 10 pour valider';
         document.getElementById(`auto-${t}-final`).innerHTML = (timeUp ? '⏰ Temps écoulé ! ' : '🏁 Série terminée ! ') + `Score final : ${s.correct}/${s.total} (${pct}%)${rec}`;
+        renderAutoStatus(); try { updateLocks(); } catch (e) {}
     }
     renderAutoCards();
+    renderAutoStatus();
 
 
     /* ================= L'ÉLÈVE DOIT ESSAYER DE RÉPONDRE AVANT DE VÉRIFIER ================= */
@@ -3238,6 +3471,7 @@ const quizGenerators = {
             ['Quiz du cours réussis', passedQuizCount() + ' / ' + NSEC],
             ['Exercices interactifs', interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' (' + attemptedCount('interactifs') + ' tentés)'],
             ['Exercices type Brevet', brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' bonnes réponses sur ' + brevetKeys.length + ' (' + attemptedCount('brevet') + ' tentés)'],
+            ['Automatismes validés', autoValidatedCount() + ' / ' + Object.keys(AUTO1).length],
             ['Contrôle blanc', cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'],
             ['Erreurs à revoir', String(collectErrors().length)]
         ];
@@ -3274,6 +3508,7 @@ const quizGenerators = {
         }
         const cb = lsGet(LS.cb, null);
         L.push('');
+        L.push('Automatismes validés : ' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length);
         L.push('Contrôle blanc : ' + (cb ? 'dernière note ' + String(cb.note).replace('.', ',') + ' / 20' : 'pas encore passé'));
         L.push('Quiz du cours réussis : ' + passedQuizCount() + ' / ' + NSEC);
         L.push('Exercices interactifs : ' + interactifsCorrect() + ' bonnes réponses sur ' + interactifsKeys.length + ' — exercices type Brevet : ' + brevetKeys.filter(k => scoreTracker.brevet[k] === true).length + ' sur ' + brevetKeys.length);
@@ -3346,7 +3581,7 @@ const quizGenerators = {
     }
 
     /* ---------- verrouillage : exercices interactifs (quiz du cours réussis) et Brevet (50 % des exercices interactifs) ---------- */
-    const LOCK_LABELS = { exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
+    const LOCK_LABELS = { automatismes: '⚡ Automatismes', exercices: '📝 Exercices Interactifs', brevet: '🎓 Exercices Type Brevet', bilan: '🎯 Mon bilan' };
     // « Mon bilan » s'ouvre quand l'élève a tenté au moins la moitié des exercices interactifs ET la moitié des exercices type Brevet
     const attemptedCount = tab => (tab === 'interactifs' ? interactifsKeys : brevetKeys).filter(k => scoreTracker[tab][k] !== undefined).length;
     const bilanNeeded = tab => Math.ceil((tab === 'interactifs' ? interactifsKeys : brevetKeys).length * 0.5);
@@ -3370,18 +3605,23 @@ const quizGenerators = {
             let h = '<h3>🔒 Mon bilan verrouillé</h3><p>Pour que ton bilan soit juste, tu dois d\'abord <strong>t\'entraîner</strong> : tente au moins la moitié des exercices interactifs et la moitié des exercices type Brevet.</p>' +
                 '<p>Exercices interactifs tentés : <strong>' + Math.min(ai, ni) + ' / ' + ni + '</strong></p>' + bar(ai, ni) +
                 '<p>Exercices type Brevet tentés : <strong>' + Math.min(ab, nb) + ' / ' + nb + '</strong></p>' + bar(ab, nb);
-            if (L.exercices) h += '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+            if (L.exercices) h += L.quizOK ? '<button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>' : '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
             else if (ai < ni) h += '<button type="button" class="auto-btn" onclick="openTab(\'exercices\')">📝 Aller aux exercices interactifs</button>';
             else h += '<button type="button" class="auto-btn" onclick="openTab(\'brevet\')">🎓 Aller aux exercices type Brevet</button>';
             return h;
         }
+        if (id === 'automatismes') {
+            return '<h3>🔒 Automatismes verrouillés</h3><p>Les automatismes se débloquent quand tu as <strong>terminé tout le cours détaillé</strong> : réussis les ' + NSEC + ' quiz (75 % minimum à chacun).</p>' +
+                bar(L.passed, NSEC) + '<p>Quiz réussis : <strong>' + L.passed + ' / ' + NSEC + '</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+        }
         if (id === 'exercices') {
+            if (L.quizOK) { const nv = autoValidatedCount(), na = Object.keys(AUTO1).length; return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Dernière étape avant les exercices : réussis les <strong>automatismes</strong> (au moins ' + AUTO_PASS + ' / 10 à chaque série).</p>' + bar(nv, na) + '<p>Séries validées : <strong>' + nv + ' / ' + na + '</strong></p><button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>'; }
             return '<h3>🔒 Exercices interactifs verrouillés</h3><p>Pour t\'entraîner avec les exercices interactifs, tu dois d\'abord <strong>réussir les ' + NSEC + ' quiz du cours détaillé</strong> (75 % minimum à chacun).</p>' +
                 bar(L.passed, NSEC) + '<p>Quiz réussis : <strong>' + L.passed + ' / ' + NSEC + '</strong></p><button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
         }
         if (L.exercices) {
-            return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Termine d\'abord les <strong>' + NSEC + ' quiz du cours</strong> (quiz réussis : ' + L.passed + ' / ' + NSEC + '), puis réussis au moins <strong>50 %</strong> des exercices interactifs.</p>' +
-                '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>';
+            return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Termine d\'abord les <strong>' + NSEC + ' quiz du cours</strong> (quiz réussis : ' + L.passed + ' / ' + NSEC + ') et valide les <strong>automatismes</strong>, puis réussis au moins <strong>50 %</strong> des exercices interactifs.</p>' +
+                (L.quizOK ? '<button type="button" class="auto-btn" onclick="openTab(\'automatismes\')">⚡ Aller aux automatismes</button>' : '<button type="button" class="auto-btn" onclick="goToSection(' + Math.min(NSEC, L.passed + 1) + ')">📖 Aller au cours</button>');
         }
         const need = interactifsNeeded(), pct = Math.round(100 * L.ok / interactifsKeys.length);
         return '<h3>🔒 Exercices type Brevet verrouillés</h3><p>Pour t\'entraîner avec les exercices type Brevet, tu dois d\'abord <strong>réussir au moins 50 % des exercices interactifs</strong> : ' + need + ' bonnes réponses sur ' + interactifsKeys.length + '.</p>' +
@@ -3389,10 +3629,10 @@ const quizGenerators = {
     }
     function updateLocks() {
         const passed = passedQuizCount(), ok = interactifsCorrect();
-        const L = { passed, ok, exercices: passed < NSEC };
+        const L = { passed, ok, quizOK: passed >= NSEC, autoOK: autoDone(), automatismes: passed < NSEC, exercices: passed < NSEC || !autoDone() };
         L.brevet = L.exercices || ok < interactifsNeeded();
         L.bilan = L.exercices || !bilanReady();
-        ['exercices', 'brevet', 'bilan'].forEach(id => {
+        ['automatismes', 'exercices', 'brevet', 'bilan'].forEach(id => {
             const locked = L[id], panel = document.getElementById(id), btn = document.querySelector('.tab-btn[aria-controls="' + id + '"]');
             if (!panel || !btn) return;
             btn.textContent = (locked ? '🔒 ' : '') + LOCK_LABELS[id];
@@ -3413,7 +3653,8 @@ const quizGenerators = {
         const order = NOTIONS.filter(n => progress.unlocked.includes(n)).sort((x, y) => (eff(x) - eff(y)) || (x - y));
         const first = order[0];
         let adv;
-        if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours terminé. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
+        if (eff(first) >= 75 && order.length === NSEC && !autoDone()) adv = '✅ Cours terminé. Réussis maintenant les <strong>automatismes</strong> pour débloquer les exercices interactifs. <a onclick="openTab(\'automatismes\')">Ouvrir les automatismes</a>';
+        else if (eff(first) >= 75 && order.length === NSEC && !bilanReady()) adv = '✅ Cours et automatismes validés. Entraîne-toi maintenant avec les exercices interactifs et type Brevet : le contrôle blanc se débloquera ensuite.';
         else if (eff(first) >= 75 && order.length === NSEC) adv = '🌟 Toutes les notions sont maîtrisées : tente le contrôle blanc pour vérifier !<div class="m-cb-link"><button type="button" class="auto-btn cb-go" onclick="openCB()">📝 Contrôle blanc chronométré</button></div>';
         else if (eff(first) >= 75) adv = '✅ Bien joué ! Passe à la suite du cours.';
         else if (M[first].pct == null) adv = '👉 Conseil : commence par la section <b>' + first + ' – ' + sectionNames[first] + '</b> — <a onclick="goToSection(' + first + ')">ouvrir le cours</a>';
@@ -3493,14 +3734,19 @@ const quizGenerators = {
     })();
 
     /* ---------- 3. contrôle blanc chronométré ---------- */
-    const CB_SECONDS = 900;
+    const CB_SECONDS = 1200;
     let cbState = null;
     function cbIdle() {
         const z = document.getElementById('cb-zone'); if (!z) return;
         z.dataset.mode = 'idle';
         if (passedQuizCount() < NSEC) {
-            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les ' + NSEC + ' quiz du cours</strong>, dans l\'ordre, puis t\'es entraîné(e) avec les exercices.</p>' +
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Le contrôle blanc porte sur tout le chapitre : il se débloque quand tu as <strong>réussi les ' + NSEC + ' quiz du cours</strong>, dans l\'ordre, puis validé les automatismes et t\'es entraîné(e) avec les exercices.</p>' +
                 '<div class="lock-bar"><i style="width:' + Math.round(100 * passedQuizCount() / NSEC) + '%;"></i></div><p>Quiz réussis : <strong>' + passedQuizCount() + ' / ' + NSEC + '</strong></p></div>';
+            return;
+        }
+        if (!autoDone()) {
+            z.innerHTML = '<div class="panel-lock-msg"><h3>🔒 Contrôle blanc verrouillé</h3><p>Valide d\'abord les <strong>automatismes</strong> (' + autoValidatedCount() + ' / ' + Object.keys(AUTO1).length + ' séries réussies).</p>' +
+                '<button type="button" class="auto-btn" onclick="closeCB(); openTab(\'automatismes\')">Aller aux automatismes</button></div>';
             return;
         }
         if (!bilanReady()) {
@@ -3514,7 +3760,7 @@ const quizGenerators = {
             const best = Math.max.apply(null, hist.map(h => h.note));
             prev = '<div class="feedback-info">Dernier contrôle : <b>' + num(last.note) + ' / 20</b> (' + new Date(last.date).toLocaleDateString('fr-FR') + ') · Meilleure note : <b>' + num(best) + ' / 20</b> · ' + hist.length + ' contrôle(s) passé(s)</div>';
         }
-        z.innerHTML = '<div class="utilite-box"><strong>📝 Comme le jour J :</strong> 12 questions tirées au hasard (2 par notion), <strong>15 minutes</strong>, une note sur 20 et un bilan par notion. Pas de cours ni de calculatrice : réponds seul(e) !</div>' + prev +
+        z.innerHTML = '<div class="utilite-box"><strong>📝 Comme le jour J :</strong> 14 questions tirées au hasard (2 par notion), <strong>20 minutes</strong>, une note sur 20 et un bilan par notion. Pas de cours ni de calculatrice : réponds seul(e) !</div>' + prev +
             '<button type="button" class="auto-btn" onclick="startCB()">▶️ Commencer le contrôle blanc</button>';
     }
     function startCB() {
@@ -3523,7 +3769,7 @@ const quizGenerators = {
         const qs = [];
         for (let n = 1; n <= NSEC; n++) shuffleArray(quizGenerators[n]()).slice(0, 2).forEach(q => qs.push(Object.assign({ n }, q)));
         cbState = { qs: shuffleArray(qs), start: Date.now(), end: Date.now() + CB_SECONDS * 1000, done: false, timer: null };
-        let h = '<div class="cb-bar"><span>📝 Contrôle blanc — 12 questions</span><span class="cb-timer" id="cb-timer">15:00</span></div>';
+        let h = '<div class="cb-bar"><span>📝 Contrôle blanc — ' + qs.length + ' questions</span><span class="cb-timer" id="cb-timer">20:00</span></div>';
         cbState.qs.forEach((it, i) => {
             h += '<div class="quiz-question cb-q"><p>' + (i + 1) + '. ' + it.q + '</p><div class="quiz-options">' +
                 it.options.map((o, oi) => '<label><input type="radio" name="cb_' + i + '" value="' + oi + '"> ' + o + '</label>').join('') + '</div></div>';
