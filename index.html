@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Estif-Maths — Brevet</title>
   <link rel="icon" type="image/png" href="Estif-Maths_icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --ink:#0f0e17; --paper:#fffcf5; --cream:#f5f0e8; --gold:#c8964c; --gold-lt:#e8c87a; --blue:#2563c8; --violet:#6b3fa0; --teal:#0d8a72; --rose:#c23b5a; --card:#ffffff; --border:rgba(0,0,0,.08); --shadow:0 4px 24px rgba(0,0,0,.07); }
@@ -119,20 +119,179 @@
     .grid > * { animation:cardIn .45s ease both; }
     .grid > *:nth-child(1) { animation-delay:.04s; } .grid > *:nth-child(2) { animation-delay:.08s; } .grid > *:nth-child(3) { animation-delay:.12s; }
     .grid > *:nth-child(4) { animation-delay:.16s; } .grid > *:nth-child(5) { animation-delay:.20s; } .grid > *:nth-child(6) { animation-delay:.24s; }
+
+    /* ===== ACCUEIL : AVERTISSEMENT, CONSEILS, SOMMAIRE ===== */
+    .notice { display:flex; gap:18px; align-items:flex-start; margin:8px 0 28px; padding:20px 24px; border-radius:18px; background:linear-gradient(135deg,#fff7e6,#fff1d6); border:1.5px solid #f0c36a; box-shadow:0 6px 22px rgba(200,150,76,.15); position:relative; overflow:hidden; }
+    .notice::before { content:''; position:absolute; left:0; top:0; bottom:0; width:6px; background:linear-gradient(#e8a317,#c8964c); }
+    .notice-ico { font-size:1.9rem; line-height:1; flex-shrink:0; margin-left:6px; }
+    .notice h2 { font-family:'DM Serif Display',serif; font-size:1.25rem; color:#8a5a00; margin-bottom:6px; }
+    .notice p { font-size:.9rem; line-height:1.65; color:#5b4a2a; }
+    .notice p + p { margin-top:6px; }
+    .notice strong { color:#7a4a00; }
+    .howto { background:var(--card); border:1.5px solid var(--border); border-radius:20px; padding:26px 28px; box-shadow:var(--shadow); margin-bottom:28px; }
+    .howto-head { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+    .howto-ico { width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#fff3d0,#ffe6a0); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+    .howto-head h2 { font-family:'DM Serif Display',serif; font-size:1.4rem; line-height:1.2; }
+    .howto-head p { font-size:.8rem; color:#888; margin-top:2px; }
+    .tips { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); }
+    .tip { display:flex; gap:12px; align-items:flex-start; background:var(--paper); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
+    .tip > b { width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--gold-lt); display:flex; align-items:center; justify-content:center; font-size:.8rem; flex-shrink:0; margin-top:1px; }
+    .tip strong { display:block; font-size:.9rem; margin-bottom:3px; }
+    .tip span { display:block; font-size:.8rem; line-height:1.55; color:#555; }
+    .tip em { font-style:normal; font-weight:700; color:var(--teal); }
+    .howto-note { margin-top:16px; font-size:.8rem; line-height:1.6; color:#666; background:#f0f7ff; border:1px dashed #9cc0ee; border-radius:12px; padding:10px 14px; }
+    .toc { background:var(--ink); color:#fff; border-radius:20px; padding:24px 26px 20px; margin-bottom:10px; background-image:radial-gradient(ellipse 60% 100% at 100% 0,#2a1f5a55,transparent 70%); }
+    .toc h2 { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--gold-lt); margin-bottom:14px; }
+    .toc-chips { display:flex; flex-wrap:wrap; gap:10px; }
+    .chip { text-decoration:none; color:#fff; font-size:.85rem; font-weight:600; padding:10px 16px; border-radius:100px; border:1.5px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); transition:transform .2s, background .2s, border-color .2s; display:inline-flex; align-items:center; gap:8px; }
+    .chip small { font-weight:400; font-size:.7rem; opacity:.65; }
+    .chip:hover { transform:translateY(-2px); background:rgba(255,255,255,.16); }
+    .chip.c-nombres:hover { border-color:#7fb0ff; } .chip.c-gestion:hover { border-color:#5fd6bb; } .chip.c-geo:hover { border-color:#c4a3f0; } .chip.c-algo:hover { border-color:#ffb066; } .chip.c-prof:hover { border-color:#ff8fa8; }
+    .toc-hint { margin-top:14px; font-size:.76rem; color:rgba(255,255,255,.55); }
+    .section-head { scroll-margin-top:12px; }
+    .grid-3 { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); align-items:start; }
+    .chap > .card { min-height:116px; }
+    .chap { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .som { background:#fff; border:1px solid var(--border); border-radius:12px; font-size:.78rem; }
+    .som summary { cursor:pointer; padding:8px 14px; font-weight:600; color:#555; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    .som summary::-webkit-details-marker { display:none; }
+    .som summary::after { content:'▾'; opacity:.6; font-size:.9rem; }
+    .som[open] summary::after { content:'▴'; }
+    .som summary:hover { color:var(--ink); }
+    .som ol { margin:0; padding:2px 14px 12px 34px; color:#555; line-height:1.55; }
+    .som li { padding:2px 0; }
+    .cat-nombres .som[open] { border-color:var(--blue); } .cat-gestion .som[open] { border-color:var(--teal); } .cat-geo .som[open] { border-color:var(--violet); }
+    .cat-prof .card-num { background:#fff0f3; color:var(--rose); }
+    .cat-prof .section-icon { background:#fff0f3; }
+    .section-head.cat-prof .section-label h2 { color:var(--rose); }
+    .card-soon { border-style:dashed; background:repeating-linear-gradient(135deg,#fff,#fff 12px,#fbfaf6 12px,#fbfaf6 24px); cursor:default; }
+    .card-soon .card-num { font-size:1.3rem; background:#f4efe4 !important; color:inherit !important; }
+    .badge-soon { display:inline-block; margin-top:6px; background:linear-gradient(135deg,#e8b84b,#c8964c); color:#fff; font-style:normal; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:20px; }
+    .card-info span { line-height:1.45; }
+    @media (max-width:560px) { .notice { flex-direction:column; gap:8px; padding:18px; } .howto { padding:20px 16px; } .toc { padding:20px 16px; } .chip { font-size:.8rem; padding:9px 13px; } }
+
+    /* ===== SOMMAIRE EN ONGLETS ===== */
+    .js .cat-panel { display:none; }
+    .js .cat-panel.open { display:block; animation:cardIn .4s ease both; }
+    .cat-panel { scroll-margin-top:14px; }
+    .chip { cursor:pointer; font-family:inherit; }
+    .chip[aria-expanded="true"] { background:rgba(232,200,122,.22); border-color:var(--gold-lt); transform:translateY(-2px); }
+    .chip[aria-expanded="true"]::after { content:'▴'; opacity:.7; font-size:.8rem; }
+    .chip[aria-expanded="false"]::after { content:'▾'; opacity:.5; font-size:.8rem; }
+
+    /* liste des chapitres dans le Sommaire */
+    .js .cat-panel { display:none !important; }
+    .toc-list { display:none; list-style:none; margin:16px 0 0; padding:0; gap:10px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+    .toc-list.open { display:grid; animation:cardIn .35s ease both; }
+    .toc-list a { display:flex; gap:12px; align-items:center; text-decoration:none; color:#fff; background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.16); border-radius:14px; padding:10px 14px; transition:transform .2s, background .2s, border-color .2s; }
+    .toc-list a:hover { transform:translateY(-2px); background:rgba(255,255,255,.16); border-color:var(--gold-lt); }
+    .toc-list b .star-final { color:#8a5a00; }
+    .toc-list b { min-width:36px; height:36px; border-radius:10px; background:var(--gold-lt); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:.9rem; flex-shrink:0; }
+    .toc-list span { display:block; min-width:0; }
+    .toc-list strong { display:block; font-size:.9rem; }
+    .toc-list small { display:block; font-size:.7rem; opacity:.6; line-height:1.4; margin-top:2px; }
+    .toc-close { grid-column:1/-1; display:flex; justify-content:flex-end; }
+    .toc-x { background:none; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); border-radius:100px; padding:5px 14px; font:inherit; font-size:.75rem; cursor:pointer; }
+    .toc-x:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .section-head .badge-soon { margin-top:0; flex-shrink:0; }
+    @media (max-width:560px) { .section-head { flex-wrap:wrap; } .section-head .section-line { display:none; } }
+
+    /* ===== THÈME « CAHIER & TABLEAU » ===== */
+    :root { --board:#17233a; --board2:#2b3f63; --wood:#9a6a35; --wood-dk:#6e4a22; --grid:rgba(86,140,205,.17); --margin:rgba(205,70,90,.38); }
+    body { background-color:#fdfbf4; background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:28px 28px; }
+    @media (min-width:1180px) { body::before { content:''; position:fixed; top:0; bottom:0; left:calc(50% - 578px); width:2px; background:var(--margin); z-index:0; pointer-events:none; } }
+    .container { position:relative; z-index:1; }
+    /* tableau */
+    .hero { background:var(--board); padding-bottom:42px; }
+    .hero::before { background:radial-gradient(ellipse 70% 100% at 50% 35%, var(--board2) 0%, transparent 75%), radial-gradient(ellipse 40% 50% at 90% 90%, #1d4a5a 0%, transparent 70%); }
+    .hero-deco { font-family:'Caveat',cursive; font-weight:700; color:rgba(255,255,255,.11); transform:rotate(-6deg); white-space:nowrap; }
+    .hero-deco.d1 { font-size:5.5rem; top:10px; left:2%; }
+    .hero-deco.d2 { font-size:4.5rem; bottom:14px; right:3%; transform:rotate(5deg); }
+    .hero-deco.d3 { font-size:4.5rem; top:18px; right:6%; transform:rotate(8deg); }
+    .hero-deco.d4 { font-size:3.6rem; bottom:16px; left:5%; color:rgba(255,255,255,.09); transform:rotate(4deg); }
+    .mission { border:1.5px dashed rgba(255,255,255,.4); background:rgba(255,255,255,.05); }
+    .ledge { position:relative; height:16px; background:linear-gradient(#b98246,var(--wood) 45%,var(--wood-dk)); box-shadow:0 5px 12px rgba(60,36,10,.3); margin-bottom:30px; }
+    .ledge i { position:absolute; top:-9px; display:block; }
+    .ledge .chalk { right:14%; width:40px; height:9px; border-radius:4px; background:#fff; transform:rotate(-4deg); box-shadow:0 1px 0 #ccc; }
+    .ledge .chalk.c2 { right:19%; width:28px; background:#ffe08a; transform:rotate(3deg); }
+    .ledge .eraser { right:6%; top:-14px; width:56px; height:14px; border-radius:3px; background:linear-gradient(#3b4f7a 0 55%,#e9e2cf 55%); }
+    @media (max-width:560px) { .hero-deco.d3,.hero-deco.d4 { display:none; } .ledge .chalk.c2 { display:none; } }
+    /* post-it */
+    .notice { background:#fff2a0; border:none; border-radius:4px 4px 18px 4px; transform:rotate(-.5deg); box-shadow:0 10px 22px rgba(120,90,0,.22); padding-top:26px; }
+    .notice::before { left:50%; top:-10px; bottom:auto; width:110px; height:24px; background:rgba(255,255,255,.55); transform:translateX(-50%) rotate(-2deg); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+    .notice h2 { font-family:'Caveat',cursive; font-size:2rem; color:#7a3b00; font-weight:700; }
+    /* feuille de classeur */
+    .howto { position:relative; border:1.5px solid #e6dcc6; padding-left:56px; box-shadow:0 8px 24px rgba(0,0,0,.08); background:#fff; }
+    .howto::before { content:''; position:absolute; left:16px; top:0; bottom:0; width:16px; background:radial-gradient(circle,#e9e1cf 0 6px,transparent 7px) 0 22px/16px 120px repeat-y; }
+    .howto-head h2 { font-family:'Caveat',cursive; font-size:2rem; font-weight:700; color:#1d3a78; }
+    .tip { background:#fffef8; border:1px solid #eadfc8; }
+    .tip > b { background:var(--rose); color:#fff; font-family:'Caveat',cursive; font-size:1.1rem; box-shadow:0 2px 4px rgba(194,59,90,.35); }
+    @media (max-width:560px) { .howto { padding-left:38px; } .howto::before { left:10px; } }
+    /* cahier à spirale : Sommaire */
+    .toc { position:relative; background:#fff; color:var(--ink); border:2px solid #e2d6bd; border-radius:18px; padding:42px 26px 22px; margin-top:18px; box-shadow:0 10px 28px rgba(0,0,0,.09); background-image:linear-gradient(var(--grid) 1px,transparent 1px); background-size:100% 30px; background-position:0 8px; }
+    .toc::before { content:''; position:absolute; left:18px; right:18px; top:-13px; height:26px; background:radial-gradient(ellipse 7px 11px at 50% 50%,#3a3f4b 0 70%,transparent 72%) 0 0/28px 26px repeat-x; }
+    .toc h2 { font-family:'Caveat',cursive; font-size:2.3rem; font-weight:700; color:#1d3a78; margin-bottom:10px; }
+    .chip { color:var(--ink); background:#fff; border:2px solid; border-radius:14px 14px 4px 4px; box-shadow:0 3px 0 rgba(0,0,0,.08); }
+    .chip small { opacity:.6; }
+    .chip.c-nombres { border-color:var(--blue); background:#eef4ff; } .chip.c-gestion { border-color:var(--teal); background:#eafaf5; } .chip.c-geo { border-color:var(--violet); background:#f5efff; }
+    .chip:hover { background:#fff; transform:translateY(-3px); }
+    .chip.c-nombres[aria-expanded="true"] { background:var(--blue); color:#fff; } .chip.c-gestion[aria-expanded="true"] { background:var(--teal); color:#fff; } .chip.c-geo[aria-expanded="true"] { background:var(--violet); color:#fff; }
+    .chip[aria-expanded="true"] { transform:translateY(-3px); box-shadow:0 5px 0 rgba(0,0,0,.14); }
+    .toc-list a { color:var(--ink); background:#fff; border:1.5px solid #e2d6bd; border-left-width:6px; box-shadow:0 3px 10px rgba(0,0,0,.06); }
+    .toc-list a:hover { background:#fffdf3; }
+    .toc-list strong { color:var(--ink); } .toc-list small { color:#777; opacity:1; }
+    .toc-list b { color:#fff; } .toc-list b .star-final { color:#ffe08a; }
+    #nombres a { border-left-color:var(--blue); } #nombres b { background:var(--blue); }
+    #fonctions a { border-left-color:var(--teal); } #fonctions b { background:var(--teal); }
+    #geometrie a { border-left-color:var(--violet); } #geometrie b { background:var(--violet); }
+    #nombres a:hover { border-color:var(--blue); } #fonctions a:hover { border-color:var(--teal); } #geometrie a:hover { border-color:var(--violet); }
+    .toc-hint { color:#7a6f58; font-family:'Caveat',cursive; font-size:1.15rem; }
+    .toc-x { color:#666; border-color:#cfc4aa; } .toc-x:hover { background:#f3ecd9; color:var(--ink); }
+    /* à très bientôt */
+    .section-head.cat-algo, .section-head.cat-prof { background:#fff; border:2px dashed #d8ccb0; border-radius:16px; padding:16px 20px; margin:26px 0; box-shadow:0 4px 14px rgba(0,0,0,.05); }
+    .section-head.cat-algo .section-label h2, .section-head.cat-prof .section-label h2 { font-family:'Caveat',cursive; font-size:1.8rem; font-weight:700; }
+    .section-head.cat-algo .section-line, .section-head.cat-prof .section-line { display:none; }
+    .section-head.cat-algo .section-label, .section-head.cat-prof .section-label { flex:1; }
+    .toc { background-image:linear-gradient(rgba(86,140,205,.10) 1px,transparent 1px); }
+    .soon-msg { grid-column:1/-1; text-align:center; background:#fff7e6; border:2px dashed #e0a94a; border-radius:16px; padding:22px 16px; }
+    .soon-msg span { display:block; font-size:2rem; }
+    .soon-msg strong { display:block; font-family:'Caveat',cursive; font-size:2.2rem; color:#d9730d; line-height:1.2; }
+    .soon-msg small { display:block; color:#7a6f58; font-size:.85rem; margin-top:4px; }
+    .chip.c-algo { border-color:#d9730d; background:#fff4e8; } .chip.c-algo[aria-expanded="true"] { background:#d9730d; color:#fff; }
+    /* pied de page : tableau */
+    footer { background:var(--board); border-top:12px solid var(--wood); box-shadow:inset 0 6px 0 var(--wood-dk); }
+
+    /* commentaires */
+    .feedback { position:relative; background:#fffef6; border:2px solid #e2d6bd; border-radius:18px; padding:26px 28px 24px; margin:0 0 28px; box-shadow:0 8px 24px rgba(0,0,0,.08); background-image:linear-gradient(rgba(86,140,205,.10) 1px,transparent 1px); background-size:100% 30px; background-position:0 6px; }
+    .fb-head { display:flex; gap:14px; align-items:center; margin-bottom:14px; }
+    .fb-ico { width:46px; height:46px; border-radius:14px; background:#e8f1ff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+    .fb-head h2 { font-family:'Caveat',cursive; font-size:2rem; font-weight:700; color:#1d3a78; line-height:1.15; }
+    .fb-head p { font-size:.82rem; color:#6b6450; margin-top:2px; }
+    #fb-form label { display:block; font-size:.82rem; font-weight:600; margin:12px 0 5px; color:#3a3a4a; }
+    #fb-form label em { font-style:normal; font-weight:400; color:#888; }
+    #fb-form select, #fb-form textarea, #fb-form input[type=email] { width:100%; font:inherit; font-size:.9rem; padding:10px 12px; border:1.5px solid #d8ccb0; border-radius:12px; background:#fff; color:var(--ink); }
+    #fb-form textarea { resize:vertical; min-height:110px; }
+    #fb-form select:focus, #fb-form textarea:focus, #fb-form input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,200,.15); }
+    .fb-note { margin-top:12px; font-size:.78rem; color:#6b6450; background:#fff7e6; border:1px dashed #e0a94a; border-radius:10px; padding:8px 12px; line-height:1.5; }
+    .fb-row { display:flex; align-items:center; gap:14px; margin-top:16px; flex-wrap:wrap; }
+    #fb-send { font:inherit; font-weight:700; font-size:.9rem; color:#fff; background:var(--blue); border:0; border-radius:100px; padding:11px 26px; cursor:pointer; box-shadow:0 4px 0 #1a47a0; transition:transform .15s; }
+    #fb-send:hover { transform:translateY(-2px); } #fb-send:disabled { opacity:.6; cursor:wait; }
+    #fb-status { font-size:.85rem; font-weight:600; } #fb-status.ok { color:var(--teal); } #fb-status.err { color:var(--rose); }
+    @media (max-width:560px) { .feedback { padding:20px 16px; } }
   </style>
 </head>
 <body>
 
 <!-- ═════════════ HERO ═════════════ -->
 <header class="hero">
-  <div class="hero-deco d1">∑</div>
-  <div class="hero-deco d2">π</div>
-  <div class="hero-deco d3">√</div>
-  <div class="hero-deco d4">∞</div>
+  <div class="hero-deco d1">a² + b² = c²</div>
+  <div class="hero-deco d2">π r²</div>
+  <div class="hero-deco d3">√x</div>
+  <div class="hero-deco d4">(a+b)²</div>
   <div class="hero-inner">
     <div class="hero-brand">
-      <img class="hero-logo" src="Estif-Maths_header_dark.svg" alt="Estif-Maths — Réussir ton brevet en toute autonomie">
-      <p class="hero-tagline">Réussir ton brevet en toute autonomie !!!</p>
+      <img class="hero-logo" src="Estif-Maths_header_dark.svg" alt="Estif-Maths — Ton compagnon de maths toute l’année, jusqu’au brevet">
+      <p class="hero-tagline">Ton compagnon de maths toute l’année, jusqu’au brevet</p>
     </div>
     <div class="free-badge">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
@@ -145,129 +304,82 @@
   </div>
 </header>
 
-<svg class="wave-divider" viewBox="0 0 1440 54" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-  <rect width="1440" height="54" fill="#0f0e17"/>
-  <path d="M0,54 C360,0 1080,54 1440,20 L1440,54 Z" fill="#fffcf5"/>
-</svg>
+<div class="ledge" aria-hidden="true"><i class="chalk"></i><i class="chalk c2"></i><i class="eraser"></i></div>
 
 <!-- ═════════════ CONTENT ═════════════ -->
 <div class="container">
 
-  <!-- ── NOMBRES & CALCULS ── -->
-  <div class="section-head cat-nombres">
-    <div class="section-icon">🔢</div>
-    <div class="section-label">
-      <h2>Nombres &amp; Calculs</h2>
-      <p>Fondamentaux arithmétiques et algébriques</p>
+  <!-- ── AVERTISSEMENT ── -->
+  <aside class="notice" role="note">
+    <div class="notice-ico">⚠️</div>
+    <div class="notice-body">
+      <h2>À lire avant de commencer</h2>
+      <p>Ce site est un espace pour <strong>t’entraîner et prendre confiance</strong> dans la maîtrise des chapitres proposés.</p>
+      <p><strong>Il ne remplace ni ton professeur, ni le travail fait en classe.</strong> Il les complète : écoute en classe, pose tes questions, puis viens t’entraîner ici !</p>
     </div>
+  </aside>
+
+  <!-- ── COMMENT BIEN UTILISER LE SITE ── -->
+  <section class="howto" id="conseils" aria-labelledby="howto-title">
+    <div class="howto-head">
+      <span class="howto-ico">💡</span>
+      <div><h2 id="howto-title">Comment bien utiliser ce site ?</h2><p>Six conseils pour réviser efficacement</p></div>
+    </div>
+    <div class="tips">
+      <div class="tip"><b>1</b><div><strong>🎒 Viens après la classe</strong><span>Suis d’abord le cours avec ton professeur, puis utilise le site pour revoir, comprendre et t’entraîner.</span></div></div>
+      <div class="tip"><b>2</b><div><strong>📖 Avance pas à pas</strong><span>Lis le cours section par section, regarde la vidéo, puis réponds au quiz : <em>75 %</em> de réussite débloquent la section suivante.</span></div></div>
+      <div class="tip"><b>3</b><div><strong>✏️ Prends ton cahier</strong><span>Fais tes calculs et tes schémas sur papier avant de répondre, comme le jour du brevet.</span></div></div>
+      <div class="tip"><b>4</b><div><strong>🔁 Essaie, corrige, recommence</strong><span>Tu as plusieurs essais par question. Lis la correction pour comprendre ton erreur, sans la regarder trop vite.</span></div></div>
+      <div class="tip"><b>5</b><div><strong>⏱️ Teste-toi</strong><span>Automatismes (certificat dès <em>6/10</em>), exercices type brevet et contrôle blanc chronométré te montrent où tu en es.</span></div></div>
+      <div class="tip"><b>6</b><div><strong>📅 Un peu chaque jour</strong><span>15 à 20 minutes régulières valent mieux qu’une longue séance la veille. Suis ta progression dans « Ma maîtrise ».</span></div></div>
+    </div>
+    <p class="howto-note">🔒 Ton prénom et ton nom sont <strong>facultatifs</strong> : ils servent seulement à personnaliser tes certificats et ton bilan, et restent sur ton appareil. Sans nom, tu seras « L’élève motivé(e) ».</p>
+  </section>
+
+  <!-- ── SOMMAIRE ── -->
+  <nav class="toc" aria-label="Sommaire du site">
+    <h2>📚 Sommaire</h2>
+    <div class="toc-chips">
+      <button type="button" class="chip c-nombres" data-target="nombres" aria-expanded="false" aria-controls="nombres">🔢 Nombres &amp; Calculs <small>chap. 1 à 6</small></button>
+      <button type="button" class="chip c-gestion" data-target="fonctions" aria-expanded="false" aria-controls="fonctions">📊 Organisation &amp; Fonctions <small>chap. 7 à 11</small></button>
+      <button type="button" class="chip c-geo" data-target="geometrie" aria-expanded="false" aria-controls="geometrie">📐 Espace &amp; Géométrie <small>chap. 12 à 15</small></button>
+      <button type="button" class="chip c-algo" data-target="algo" aria-expanded="false" aria-controls="algo">💻 Algorithmique &amp; programmation</button>
+    </div>
+    
+    <ul class="toc-list" id="nombres" data-cat="nombres"><li><a href="chapitreI.html"><b>1<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Nombres entiers</strong><small>Divisibilité, PGCD, PPCM</small></span></a></li><li><a href="chapitreII.html"><b>2<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Nombres relatifs</strong><small>Définition, comparaison, repérage, opérations</small></span></a></li><li><a href="chapitreIII.html"><b>3<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Fractions</strong><small>Notion de fraction, fractions égales, addition, soustraction, multiplication et division des fractions</small></span></a></li><li><a href="chapitreIV.html"><b>4<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Puissances</strong><small>Définitions et règles de calcul : produit, quotient, puissance de puissance, écriture scientifique</small></span></a></li><li><a href="chapitreV.html"><b>5<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Calcul littéral</strong><small>Introduction et conventions d'écriture, exprimer en fonction de x, développement et factorisation, identités remarquables</small></span></a></li><li><a href="chapitreVI.html"><b>6<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Équations</strong><small>Équations du premier degré, équation produit, x² = a, mise en équation d'un problème</small></span></a></li><li class="toc-close"><button type="button" class="toc-x">✕ Fermer la liste</button></li></ul>
+    <ul class="toc-list" id="fonctions" data-cat="fonctions"><li><a href="chapitreVII.html"><b>7<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Proportionnalité</strong><small>Tableaux, graphiques, pourcentages, échelles, grandeurs, agrandissements et ratios</small></span></a></li><li><a href="chapitreVIII.html"><b>8<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Notion de fonctions</strong><small>Image, antécédent, représentation graphique, tableau de valeurs et calculs</small></span></a></li><li><a href="chapitreIX.html"><b>9<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Fonctions linéaires et affines</strong><small>Fonctions linéaires et affines, proportionnalité, paramètres m et p, tarifs et droite par deux points</small></span></a></li><li><a href="chapitreX.html"><b>10<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Statistiques</strong><small>Moyenne, médiane, étendue, effectif, fréquence, pourcentage</small></span></a></li><li><a href="chapitreXI.html"><b>11<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Probabilités</strong><small>Expériences aléatoires, événements, événements contraires et expériences à deux épreuves</small></span></a></li><li class="toc-close"><button type="button" class="toc-x">✕ Fermer la liste</button></li></ul>
+    <ul class="toc-list" id="geometrie" data-cat="geometrie"><li><a href="chapitreXII.html"><b>12<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Transformations</strong><small>Symétries axiale et centrale, translation, rotation, homothétie</small></span></a></li><li><a href="chapitreXIII.html"><b>13<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Thalès</strong><small>Théorème de Thalès, réciproque, agrandissement-réduction, triangles semblables</small></span></a></li><li><a href="chapitreXIV.html"><b>14<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Triangles rectangles</strong><small>Pythagore &amp; trigonométrie</small></span></a></li><li><a href="chapitreXV.html"><b>15<sup class="star-final" title="Version finale testée">★</sup></b><span><strong>Solides</strong><small>Perspective cavalière, volumes, sphère, sections, agrandissement-réduction et repérage</small></span></a></li><li class="toc-close"><button type="button" class="toc-x">✕ Fermer la liste</button></li></ul>
+        <ul class="toc-list" id="algo" data-cat="algo"><li class="soon-msg"><span>💻</span><strong>À très bientôt !</strong><small>Algorithmique et programmation : de nouvelles activités Scratch arrivent.</small></li><li class="toc-close"><button type="button" class="toc-x">✕ Fermer la liste</button></li></ul>
+    <p class="toc-hint">Clique sur une catégorie, puis choisis le chapitre que tu veux réviser.</p>
+  </nav>
+
+          
+  <!-- ── ENSEIGNANTS (bientôt) ── -->
+  <div class="section-head cat-prof">
+    <div class="section-icon">🎓</div>
+    <div class="section-label"><h2>Ressources pour les enseignants du collège</h2><p>Un espace pensé pour partager du matériel prêt à l’emploi : cours, exercices par compétences et activités avec objectifs d’apprentissage.</p></div>
     <div class="section-line"></div>
+    <em class="badge-soon">À très bientôt</em>
   </div>
 
-  <div class="grid grid-3 cat-nombres">
-    <a href="chapitreI.html" class="card">
-      <div class="card-num">1<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Nombres entiers</strong><span>Divisibilité, PGCD, PPCM</span></div>
-    </a>
-    <a href="chapitreII.html" class="card">
-      <div class="card-num">2<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Nombres relatifs</strong><span>Définition, comparaison, repérage, opérations</span></div>
-    </a>
-    <a href="chapitreIII.html" class="card">
-      <div class="card-num">3<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Fractions</strong><span>Notion de fraction, fractions égales, addition, soustraction, multiplication et division des fractions</span></div>
-    </a>
-    <a href="chapitreIV.html" class="card">
-      <div class="card-num">4<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Puissances</strong><span>Définitions et règles de calcul : produit, quotient, puissance de puissance, écriture scientifique</span></div>
-    </a>
-    <a href="chapitreV.html" class="card">
-      <div class="card-num">5<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Calcul littéral</strong><span>Introduction et conventions d'écriture, exprimer en fonction de x, développement et factorisation, identités remarquables</span></div>
-    </a>
-    <a href="chapitreVI.html" class="card">
-      <div class="card-num">6<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Équations</strong><span>Équations du premier degré, équation produit, x² = a, mise en équation d'un problème</span></div>
-    </a>
-  </div><!-- fin grille Nombres & Calculs -->
-
-  <!-- ── ORGANISATION & FONCTIONS ── -->
-  <div class="section-head cat-gestion">
-    <div class="section-icon">📊</div>
-    <div class="section-label">
-      <h2>Organisation &amp; Fonctions</h2>
-      <p>Proportionnalité, fonctions, stats, probabilités</p>
-    </div>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="grid grid-3 cat-gestion">
-    <a href="chapitreVII.html" class="card">
-      <div class="card-num">7<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Proportionnalité</strong><span>Tableaux, graphiques, pourcentages, échelles, grandeurs, agrandissements et ratios</span></div>
-    </a>
-    <a href="chapitreVIII.html" class="card">
-      <div class="card-num">8<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Notion de fonctions</strong><span>Image, antécédent, représentation graphique, tableau de valeurs et calculs</span></div>
-    </a>
-    <a href="chapitreIX.html" class="card">
-      <div class="card-num">9<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Fonctions linéaires et affines</strong><span>Fonctions linéaires et affines, proportionnalité, paramètres m et p, tarifs et droite par deux points</span></div>
-    </a>
-    <a href="chapitreX.html" class="card">
-      <div class="card-num">10<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Statistiques</strong><span>Moyenne, médiane, étendue, effectif, fréquence, pourcentage</span></div>
-    </a>
-   <a href="chapitreXI.html" class="card">
-      <div class="card-num">11<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Probabilités</strong><span>Expériences aléatoires, événements, événements contraires et expériences à deux épreuves</span></div>
-    </a>
-  </div><!-- fin grille Organisation & Fonctions -->
-
-  <!-- ── ESPACE & GÉOMÉTRIE ── -->
-  <div class="section-head cat-geo">
-    <div class="section-icon">📐</div>
-    <div class="section-label">
-      <h2>Espace &amp; Géométrie</h2>
-      <p>Transformations, théorèmes, solides</p>
-    </div>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="grid grid-3 cat-geo">
-    <a href="chapitreXII.html" class="card">
-      <div class="card-num">12<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Transformations</strong><span>Symétries axiale et centrale, translation, rotation, homothétie</span></div>
-    </a>
-    <a href="chapitreXIII.html" class="card">
-      <div class="card-num">13<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Thalès</strong><span>Théorème de Thalès, réciproque, agrandissement-réduction, triangles semblables</span></div>
-    </a>
-    <a href="chapitreXIV.html" class="card">
-      <div class="card-num">14<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Triangles rectangles</strong><span>Pythagore &amp; trigonométrie</span></div>
-    </a>
-    <a href="chapitreXV.html" class="card">
-      <div class="card-num">15<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
-      <div class="card-info"><strong>Solides</strong><span>Perspective cavalière, volumes, sphère, sections, agrandissement-réduction et repérage</span></div>
-    </a>
-  </div><!-- fin grille Espace & Géométrie -->
-
-  <!-- ── ALGORITHMIQUE & PROGRAMMATION ── -->
-  <div class="section-head cat-algo">
-    <div class="section-icon">💻</div>
-    <div class="section-label">
-      <h2>Algorithmique &amp; programmation</h2>
-      <p>Algorithmes, Scratch</p>
-    </div>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="grid grid-3 cat-algo">
-    <a href="algo1.html" class="card">
-      <div class="card-num">1</div>
-      <div class="card-info"><strong>Notion d’algorithme</strong><span>Activités débranchées : ordonner des consignes, ordre des opérations, arbres de calcul, puis Scratch</span></div>
-    </a>
-  </div><!-- fin grille Algorithmique & programmation -->
+  <!-- ── COMMENTAIRES ── -->
+  <section class="feedback" id="avis" aria-labelledby="fb-title">
+    <div class="fb-head"><span class="fb-ico">💬</span><div><h2 id="fb-title">Une question ? Un commentaire ?</h2><p>Une erreur, une idée, un chapitre à améliorer ? Écris-moi, je lis tous les messages.</p></div></div>
+    <form id="fb-form" novalidate>
+      <input type="hidden" name="access_key" value="a382e11e-8325-44fe-9e1b-4c8d360429d5">
+      <input type="hidden" name="subject" value="Estif-Maths – Nouveau message du site">
+      <input type="hidden" name="from_name" value="Site Estif-Maths">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <label for="fb-chap">Chapitre concerné <em>(facultatif)</em></label>
+      <select id="fb-chap" name="chapitre"><option value="Non précisé">— Je ne sais pas / autre —</option><option value="Chapitre 1 – Nombres entiers">1. Nombres entiers</option><option value="Chapitre 2 – Nombres relatifs">2. Nombres relatifs</option><option value="Chapitre 3 – Fractions">3. Fractions</option><option value="Chapitre 4 – Puissances">4. Puissances</option><option value="Chapitre 5 – Calcul littéral">5. Calcul littéral</option><option value="Chapitre 6 – Équations">6. Équations</option><option value="Chapitre 7 – Proportionnalité">7. Proportionnalité</option><option value="Chapitre 8 – Notion de fonctions">8. Notion de fonctions</option><option value="Chapitre 9 – Fonctions linéaires et affines">9. Fonctions linéaires et affines</option><option value="Chapitre 10 – Statistiques">10. Statistiques</option><option value="Chapitre 11 – Probabilités">11. Probabilités</option><option value="Chapitre 12 – Transformations">12. Transformations</option><option value="Chapitre 13 – Thalès">13. Thalès</option><option value="Chapitre 14 – Triangles rectangles">14. Triangles rectangles</option><option value="Chapitre 15 – Solides">15. Solides</option></select>
+      <label for="fb-msg">Ton message</label>
+      <textarea id="fb-msg" name="message" rows="5" maxlength="2000" required placeholder="Écris ici ta question, ton commentaire ou l’erreur que tu as trouvée…"></textarea>
+      <label for="fb-mail">Ton e-mail <em>(facultatif, seulement si tu veux une réponse)</em></label>
+      <input id="fb-mail" type="email" name="email" maxlength="120" autocomplete="off" placeholder="nom@exemple.com">
+      <p class="fb-note">🔒 N’écris pas ton nom complet, ton adresse ni le nom de ton école. Si tu es jeune, demande l’avis d’un parent ou de ton professeur avant de donner ton e-mail.</p>
+      <div class="fb-row"><button type="submit" id="fb-send">✉️ Envoyer</button><span id="fb-status" role="status" aria-live="polite"></span></div>
+    </form>
+  </section>
 
   <!-- ── AI CREDITS ── -->
   <div class="ai-credits">
@@ -288,5 +400,77 @@
   <small>Fait avec ❤️ pour les élèves de 3ème</small></p>
 </footer>
 
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var chips=[].slice.call(document.querySelectorAll('.chip[data-target]'));
+  var panels=[].slice.call(document.querySelectorAll('.toc-list'));
+  function show(id,scroll){
+    var cur=id&&document.getElementById(id), wasOpen=cur&&cur.classList.contains('open');
+    panels.forEach(function(p){p.classList.remove('open');});
+    chips.forEach(function(c){c.setAttribute('aria-expanded','false');});
+    if(!cur||wasOpen) return;
+    cur.classList.add('open');
+    chips.forEach(function(c){ if(c.dataset.target===id) c.setAttribute('aria-expanded','true'); });
+    
+  }
+  chips.forEach(function(c){ c.addEventListener('click',function(){ show(c.dataset.target,true); }); });
+  function closeAll(){ show(null); panels.forEach(function(p){p.classList.remove('open');}); chips.forEach(function(c){c.setAttribute('aria-expanded','false');}); }
+  var toc=document.querySelector('.toc'), timer=null;
+  function anyOpen(){ return panels.some(function(p){return p.classList.contains('open');}); }
+  function arm(){ clearTimeout(timer); if(anyOpen()) timer=setTimeout(closeAll,30000); }
+  [].forEach.call(document.querySelectorAll('.toc-x'),function(b){ b.addEventListener('click',closeAll); });
+  document.addEventListener('click',function(e){ if(anyOpen() && toc && !toc.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAll(); });
+  ['click','mousemove','touchstart','scroll','keydown'].forEach(function(ev){ document.addEventListener(ev,arm,{passive:true}); });
+  chips.forEach(function(c){ c.addEventListener('click',function(){ setTimeout(arm,0); }); });
+  var h=(location.hash||'').slice(1);
+  if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('toc-list')) show(h,false);
+})();
+</script>
+<script>
+/* Mode enseignant : index.html?prof=1 -> tous les liens de chapitres s'ouvrent avec ?prof=1 (0 pour quitter). */
+(function(){
+  try{
+    var q=location.search, on=false;
+    if(/[?&]prof=1(&|#|$)/.test(q)){ sessionStorage.setItem('estif_prof','1'); }
+    else if(/[?&]prof=0(&|#|$)/.test(q)){ sessionStorage.removeItem('estif_prof'); }
+    on=sessionStorage.getItem('estif_prof')==='1';
+    if(!on) return;
+    [].forEach.call(document.querySelectorAll('a[href^="chapitre"]'),function(a){
+      var h=a.getAttribute('href'); if(h.indexOf('prof=1')<0) a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'prof=1');
+    });
+    var b=document.createElement('div');
+    b.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;background:#0d8a72;color:#fff;font:600 .78rem Sora,sans-serif;padding:8px 14px;border-radius:100px;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+    b.innerHTML='👩‍🏫 Mode enseignant · <a href="?prof=0" style="color:#fff;text-decoration:underline">quitter</a>';
+    document.body.appendChild(b);
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('fb-form'); if(!f) return;
+  var st=document.getElementById('fb-status'), btn=document.getElementById('fb-send');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=f.message.value.trim();
+    if(msg.length<5){ st.className='err'; st.textContent='Écris d’abord ton message (quelques mots au moins).'; f.message.focus(); return; }
+    if(f.botcheck.checked) return;
+    try{ var last=+sessionStorage.getItem('estif_fb_t')||0; if(Date.now()-last<30000){ st.className='err'; st.textContent='Un instant avant d’envoyer un autre message.'; return; } }catch(x){}
+    btn.disabled=true; st.className=''; st.textContent='Envoi en cours…';
+    var data={}; new FormData(f).forEach(function(v,k){ data[k]=v; });
+    if(!data.email) delete data.email;
+    data.message='[Chapitre : '+data.chapitre+']\n\n'+msg;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j&&j.success){ st.className='ok'; st.textContent='✅ Merci ! Ton message a bien été envoyé.'; f.reset(); try{sessionStorage.setItem('estif_fb_t',String(Date.now()));}catch(x){} }
+        else { throw new Error('fail'); }
+      })
+      .catch(function(){ st.className='err'; st.textContent='Oups, l’envoi a échoué. Vérifie ta connexion et réessaie.'; })
+      .then(function(){ btn.disabled=false; });
+  });
+})();
+</script>
 </body>
 </html>
