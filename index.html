@@ -86,6 +86,10 @@
     .cat-geo .card:hover { border-color:var(--violet); }
     .cat-geo .section-icon { background:#f5f0ff; }
     .section-head.cat-geo .section-label h2 { color:var(--violet); }
+    .cat-algo .card-num { background:#fff4e8; color:#d9730d; }
+    .cat-algo .card:hover { border-color:#d9730d; }
+    .cat-algo .section-icon { background:#fff4e8; }
+    .section-head.cat-algo .section-label h2 { color:#d9730d; }
 
     /* LOCKED CARD */
     .card-locked { opacity:.55; filter:grayscale(.4); pointer-events:none; cursor:not-allowed; }
@@ -231,22 +235,39 @@
 
   <div class="grid grid-3 cat-geo">
     <a href="chapitreXII.html" class="card">
-      <div class="card-num">12</div>
+      <div class="card-num">12<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
       <div class="card-info"><strong>Transformations</strong><span>Symétries axiale et centrale, translation, rotation, homothétie</span></div>
     </a>
     <a href="chapitreXIII.html" class="card">
-      <div class="card-num">13</div>
+      <div class="card-num">13<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
       <div class="card-info"><strong>Thalès</strong><span>Théorème de Thalès, réciproque, agrandissement-réduction, triangles semblables</span></div>
     </a>
     <a href="chapitreXIV.html" class="card">
-      <div class="card-num">14</div>
+      <div class="card-num">14<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
       <div class="card-info"><strong>Triangles rectangles</strong><span>Pythagore &amp; trigonométrie</span></div>
     </a>
     <a href="chapitreXV.html" class="card">
-      <div class="card-num">15</div>
+      <div class="card-num">15<sup class="star-final" title="Version finale testée" aria-label="Version finale testée">★</sup></div>
       <div class="card-info"><strong>Solides</strong><span>Perspective cavalière, volumes, sphère, sections, agrandissement-réduction et repérage</span></div>
     </a>
   </div><!-- fin grille Espace & Géométrie -->
+
+  <!-- ── ALGORITHMIQUE & PROGRAMMATION ── -->
+  <div class="section-head cat-algo">
+    <div class="section-icon">💻</div>
+    <div class="section-label">
+      <h2>Algorithmique &amp; programmation</h2>
+      <p>Algorithmes, Scratch</p>
+    </div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid grid-3 cat-algo">
+    <a href="algo1.html" class="card">
+      <div class="card-num">1</div>
+      <div class="card-info"><strong>Notion d’algorithme</strong><span>Activités débranchées : ordonner des consignes, ordre des opérations, arbres de calcul, puis Scratch</span></div>
+    </a>
+  </div><!-- fin grille Algorithmique & programmation -->
 
   <!-- ── AI CREDITS ── -->
   <div class="ai-credits">
